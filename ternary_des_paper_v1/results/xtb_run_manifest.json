@@ -1,0 +1,22 @@
+{
+  "method": "GFN2-xTB",
+  "xtb_version": "-----------------------------------------------------------      \n     |                   =====================                   |     \n     |                           x T B                           |     \n     |                   =====================                   |     \n     |                         S. Grimme                         |     \n     |          Mulliken Center for Theoretical Chemistry        |     \n     |                    University of Bonn                     |     \n      -----------------------------------------------------------      \n\n   * xtb version 6.7.1 (edcfbbe) compiled by 'conda@5dfe00f5fb80' on 2026-06-10\n\n\nnormal termination of xtb",
+  "rdkit_version": "2026.09.3",
+  "environment": "isolated gas-phase ligand microstates; no ALPB/GBSA solvent",
+  "conformer_generation": "RDKit ETKDGv3 followed by MMFF94s or UFF pre-optimization",
+  "requested_conformers_per_state": 3,
+  "requested_ligand_states": 40,
+  "jobs_attempted": 85,
+  "jobs_successful": 85,
+  "jobs_failed": 0,
+  "state_generation_failures": 0,
+  "scientific_scope": "No Cu complexes, ligand-exchange reactions, DES environment, or extraction free energies are calculated.",
+  "energy_interpretation": "Only conformer spreads within one ligand identity and one fixed charge state are reported; no cross-charge or cross-formula ranking.",
+  "results_files": [
+    "xtb_ligand_conformers.csv",
+    "xtb_ligand_state_summary.csv",
+    "xtb_generation_failures.json",
+    "xtb_version.txt",
+    "xtb_jobs/"
+  ]
+}

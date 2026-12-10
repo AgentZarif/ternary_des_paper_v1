@@ -1,0 +1,28 @@
+{
+  "ligand": "tartaric_acid",
+  "display_name": "Tartaric acid",
+  "state": "dianion",
+  "net_charge": -2,
+  "uhf_unpaired_electrons": 0,
+  "method": "GFN2-xTB",
+  "environment": "isolated gas-phase molecule; no ALPB/GBSA solvent",
+  "conformer_number": 2,
+  "command": [
+    "/home/runner/micromamba/envs/ternary-des-xtb/bin/xtb",
+    "input.xyz",
+    "--gfn",
+    "2",
+    "--opt",
+    "--chrg",
+    "-2",
+    "--uhf",
+    "0"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "elapsed_seconds": 0.14,
+  "optimization_converged": true,
+  "total_energy_hartree": -35.373186283377,
+  "successful": true,
+  "status": "success"
+}

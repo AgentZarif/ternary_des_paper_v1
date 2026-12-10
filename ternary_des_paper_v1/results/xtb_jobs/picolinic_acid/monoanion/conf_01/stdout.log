@@ -1,0 +1,683 @@
+      -----------------------------------------------------------      
+     |                   =====================                   |     
+     |                           x T B                           |     
+     |                   =====================                   |     
+     |                         S. Grimme                         |     
+     |          Mulliken Center for Theoretical Chemistry        |     
+     |                    University of Bonn                     |     
+      -----------------------------------------------------------      
+
+   * xtb version 6.7.1 (edcfbbe) compiled by 'conda@5dfe00f5fb80' on 2026-06-10
+
+   xtb is free software: you can redistribute it and/or modify it under
+   the terms of the GNU Lesser General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+   
+   xtb is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU Lesser General Public License for more details.
+   
+   Cite this work as:
+   * C. Bannwarth, E. Caldeweyher, S. Ehlert, A. Hansen, P. Pracht,
+     J. Seibert, S. Spicher, S. Grimme, WIREs Comput. Mol. Sci., 2020, 11,
+     e01493. DOI: 10.1002/wcms.1493
+   
+   for GFN2-xTB:
+   * C. Bannwarth, S. Ehlert and S. Grimme., J. Chem. Theory Comput., 2019,
+     15, 1652-1671. DOI: 10.1021/acs.jctc.8b01176
+   for GFN1-xTB:
+   * S. Grimme, C. Bannwarth, P. Shushkov, J. Chem. Theory Comput., 2017,
+     13, 1989-2009. DOI: 10.1021/acs.jctc.7b00118
+   for GFN0-xTB:
+   * P. Pracht, E. Caldeweyher, S. Ehlert, S. Grimme, ChemRxiv, 2019, preprint.
+     DOI: 10.26434/chemrxiv.8326202.v1
+   for GFN-FF:
+   * S. Spicher and S. Grimme, Angew. Chem. Int. Ed., 2020, 59, 15665-15673.
+     DOI: 10.1002/anie.202004239
+   
+   for ALPB and GBSA implicit solvation:
+   * S. Ehlert, M. Stahn, S. Spicher, S. Grimme, J. Chem. Theory Comput.,
+     2021, 17, 4250-4261. DOI: 10.1021/acs.jctc.1c00471
+   
+   for ddCOSMO and CPCM-X implicit solvation:
+   * M. Stahn, S. Ehlert, S. Grimme, J. Phys. Chem. A,
+     2023, XX, XXXX-XXXX. DOI: 10.1021/acs.jpca.3c04382
+   
+   for DFT-D4:
+   * E. Caldeweyher, C. Bannwarth and S. Grimme, J. Chem. Phys., 2017,
+     147, 034112. DOI: 10.1063/1.4993215
+   * E. Caldeweyher, S. Ehlert, A. Hansen, H. Neugebauer, S. Spicher,
+     C. Bannwarth and S. Grimme, J. Chem. Phys., 2019, 150, 154122.
+     DOI: 10.1063/1.5090222
+   * E. Caldeweyher, J.-M. Mewes, S. Ehlert and S. Grimme, Phys. Chem. Chem. Phys.
+     2020, 22, 8499-8512. DOI: 10.1039/D0CP00502A
+   
+   for sTDA-xTB:
+   * S. Grimme and C. Bannwarth, J. Chem. Phys., 2016, 145, 054103.
+     DOI: 10.1063/1.4959605
+   
+   in the mass-spec context:
+   * V. Asgeirsson, C. Bauer and S. Grimme, Chem. Sci., 2017, 8, 4879.
+     DOI: 10.1039/c7sc00601b
+   * J. Koopman and S. Grimme, ACS Omega 2019, 4, 12, 15120-15133.
+     DOI: 10.1021/acsomega.9b02011
+   
+   for metadynamics refer to:
+   * S. Grimme, J. Chem. Theory Comput., 2019, 155, 2847-2862
+     DOI: 10.1021/acs.jctc.9b00143
+   
+   for SPH calculations refer to:
+   * S. Spicher and S. Grimme, J. Chem. Theory Comput., 2021, 17, 1701-1714
+     DOI: 10.1021/acs.jctc.0c01306
+   
+   for ONIOM refer to:
+   * C. Plett, A. Katbashev, S. Ehlert, S. Grimme, M. Bursch,
+     Phys. Chem. Chem. Phys., 2023, 25, 17860-17868. DOI: 10.1039/D3CP02178E
+   
+   for DIPRO refer to:
+   * J. Kohn, N. Gildemeister, S. Grimme, D. Fazzi, A. Hansen,
+     J. Chem. Phys., 2023, just accepted.
+   
+   for PTB refer to:
+   * S. Grimme, M. Mueller, A. Hansen, J. Chem. Phys., 2023, 158, 124111.
+     DOI: 10.1063/5.0137838
+   
+   with help from (in alphabetical order)
+   P. Atkinson, C. Bannwarth, F. Bohle, G. Brandenburg, E. Caldeweyher
+   M. Checinski, S. Dohm, S. Ehlert, S. Ehrlich, I. Gerasimov, C. Hölzer
+   A. Katbashev, J. Kohn, J. Koopman, C. Lavigne, S. Lehtola, F. März, M. Müller,
+   F. Musil, H. Neugebauer, J. Pisarek, C. Plett, P. Pracht, F. Pultar,
+   J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
+   J. Stückrath, T. Rose, and J. Unsleber
+   
+ * started run on 2026/12/10 at 14:21:36.953     
+   ID    Z sym.   atoms
+    1    8 O      1, 3
+    2    6 C      2, 4-8
+    3    7 N      9
+    4    1 H      10-13
+
+           -------------------------------------------------
+          |                Calculation Setup                |
+           -------------------------------------------------
+
+          program call               : /home/runner/micromamba/envs/ternary-des-xtb/bin/xtb input.xyz --gfn 2 --opt --chrg -1 --uhf 0
+          coordinate file            : input.xyz
+          omp threads                :                     1
+
+
+           -------------------------------------------------
+          |                 G F N 2 - x T B                 |
+           -------------------------------------------------
+
+        Reference                      10.1021/acs.jctc.8b01176
+      * Hamiltonian:
+        H0-scaling (s, p, d)           1.850000    2.230000    2.230000
+        zeta-weighting                 0.500000
+      * Dispersion:
+        s8                             2.700000
+        a1                             0.520000
+        a2                             5.000000
+        s9                             5.000000
+      * Repulsion:
+        kExp                           1.500000    1.000000
+        rExp                           1.000000
+      * Coulomb:
+        alpha                          2.000000
+        third order                    shell-resolved
+        anisotropic                    true
+        a3                             3.000000
+        a5                             4.000000
+        cn-shift                       1.200000
+        cn-exp                         4.000000
+        max-rad                        5.000000
+
+
+          ...................................................
+          :                      SETUP                      :
+          :.................................................:
+          :  # basis functions                  40          :
+          :  # atomic orbitals                  40          :
+          :  # shells                           22          :
+          :  # electrons                        46          :
+          :  max. iterations                   250          :
+          :  Hamiltonian                  GFN2-xTB          :
+          :  restarted?                      false          :
+          :  GBSA solvation                  false          :
+          :  PC potential                    false          :
+          :  electronic temp.          300.0000000     K    :
+          :  accuracy                    1.0000000          :
+          :  -> integral cutoff          0.2500000E+02      :
+          :  -> integral neglect         0.1000000E-07      :
+          :  -> SCF convergence          0.1000000E-05 Eh   :
+          :  -> wf. convergence          0.1000000E-03 e    :
+          :  Broyden damping             0.4000000          :
+          :  net charge                         -1          :
+          :  unpaired electrons                  0          :
+          ...................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1    -26.3653097 -0.263653E+02  0.614E+00    2.83       0.0  T
+   2    -26.4342974 -0.689877E-01  0.330E+00    2.06       1.0  T
+   3    -26.4307697  0.352774E-02  0.180E+00    1.66       1.0  T
+   4    -26.4454720 -0.147024E-01  0.639E-01    1.31       1.0  T
+   5    -26.4480609 -0.258889E-02  0.171E-01    1.50       1.0  T
+   6    -26.4482841 -0.223189E-03  0.699E-02    1.56       1.0  T
+   7    -26.4482901 -0.599433E-05  0.217E-02    1.57       1.3  T
+   8    -26.4482920 -0.193014E-05  0.927E-03    1.58       3.0  T
+   9    -26.4482923 -0.262883E-06  0.453E-03    1.58       6.1  T
+  10    -26.4482924 -0.110857E-06  0.910E-04    1.58      30.5  T
+  11    -26.4482924 -0.212266E-08  0.457E-04    1.58      60.7  T
+
+   *** convergence criteria satisfied after 11 iterations ***
+
+         #    Occupation            Energy/Eh            Energy/eV
+      -------------------------------------------------------------
+         1        2.0000           -0.5256492             -14.3036
+       ...           ...                  ...                  ...
+        17        2.0000           -0.2991881              -8.1413
+        18        2.0000           -0.2933301              -7.9819
+        19        2.0000           -0.2727346              -7.4215
+        20        2.0000           -0.2311470              -6.2898
+        21        2.0000           -0.2003203              -5.4510
+        22        2.0000           -0.1862870              -5.0691
+        23        2.0000           -0.1815035              -4.9390 (HOMO)
+        24                         -0.1235783              -3.3627 (LUMO)
+        25                         -0.1077507              -2.9320
+        26                         -0.0110008              -0.2993
+        27                          0.0510161               1.3882
+        28                          0.2156225               5.8674
+       ...                                ...                  ...
+        40                          0.7801706              21.2295
+      -------------------------------------------------------------
+                  HL-Gap            0.0579253 Eh            1.5762 eV
+             Fermi-level           -0.1525409 Eh           -4.1508 eV
+
+ SCC (total)                   0 d,  0 h,  0 min,  0.009 sec
+ SCC setup                      ...        0 min,  0.000 sec (  2.148%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.834%)
+ classical contributions        ...        0 min,  0.000 sec (  0.269%)
+ integral evaluation            ...        0 min,  0.001 sec ( 14.760%)
+ iterations                     ...        0 min,  0.004 sec ( 48.814%)
+ molecular gradient             ...        0 min,  0.003 sec ( 31.159%)
+ printout                       ...        0 min,  0.000 sec (  1.883%)
+
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         ::                     SUMMARY                     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         :: total energy             -26.145797998048 Eh    ::
+         :: gradient norm              0.095217844230 Eh/a0 ::
+         :: HOMO-LUMO gap              1.576227300916 eV    ::
+         ::.................................................::
+         :: SCC energy               -26.448281710494 Eh    ::
+         :: -> isotropic ES            0.196090459883 Eh    ::
+         :: -> anisotropic ES          0.009725903366 Eh    ::
+         :: -> anisotropic XC          0.011833231102 Eh    ::
+         :: -> dispersion             -0.011224261390 Eh    ::
+         :: repulsion energy           0.302483712446 Eh    ::
+         :: add. restraining           0.000000000000 Eh    ::
+         :: total charge              -1.000000000000 e     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+      ----------------------------------------------------------- 
+     |                   =====================                   |
+     |                        A N C O P T                        |
+     |                   =====================                   |
+     |               Approximate Normal Coordinate               |
+     |                Rational Function Optimizer                |
+      ----------------------------------------------------------- 
+      ----------------------------------------------------------- 
+     |                   =====================                   |
+     |                        A N C O P T                        |
+     |                   =====================                   |
+     |               Approximate Normal Coordinate               |
+     |                Rational Function Optimizer                |
+      ----------------------------------------------------------- 
+
+          ...................................................
+          :                      SETUP                      :
+          :.................................................:
+          :   optimization level            normal          :
+          :   max. optcycles                   200          :
+          :   ANC micro-cycles                  20          :
+          :   degrees of freedom                33          :
+          :.................................................:
+          :   RF solver                   davidson          :
+          :   write xtbopt.log                true          :
+          :   linear?                        false          :
+          :   energy convergence         0.5000000E-05 Eh   :
+          :   grad. convergence          0.1000000E-02 Eh/α :
+          :   maxmium RF displ.          1.0000000          :
+          :   Hlow (freq-cutoff)         0.1000000E-01      :
+          :   Hmax (freq-cutoff)         5.0000000          :
+          :   S6 in model hess.         20.0000000          :
+          ...................................................
+
+generating ANC from exact Hessian ...
+Using Lindh-Hessian (1995)
+ Shifting diagonal of input Hessian by    4.6279378230670081E-003
+ Lowest  eigenvalues of input Hessian
+    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000
+    0.010000    0.013711    0.021169    0.022859    0.024390    0.044113
+    0.059647    0.071460    0.072069    0.099507    0.102806    0.111081
+ Highest eigenvalues
+    1.503778    1.663780    1.866233    1.944459    2.013301    2.175579
+
+
+........................................................................
+.............................. CYCLE    1 ..............................
+........................................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1    -26.4482924 -0.264483E+02  0.133E-04    1.58       0.0  T
+   2    -26.4482924 -0.847997E-10  0.816E-05    1.58     339.8  T
+   3    -26.4482924 -0.837979E-10  0.335E-05    1.58     826.9  T
+     SCC iter.                  ...        0 min,  0.001 sec
+     gradient                   ...        0 min,  0.003 sec
+ * total energy  :   -26.1457980 Eh     change       -0.3196590E-09 Eh
+   gradient norm :     0.0952199 Eh/α   predicted     0.0000000E+00 (-100.00%)
+   displ. norm   :     0.1841715 α      lambda       -0.9167829E-02
+   maximum displ.:     0.1392226 α      in ANC's #8, #12, #17, ...
+
+........................................................................
+.............................. CYCLE    2 ..............................
+........................................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1    -26.4772978 -0.264773E+02  0.260E-01    1.63       0.0  T
+   2    -26.4775338 -0.235975E-03  0.184E-01    1.67       1.0  T
+   3    -26.4775921 -0.582442E-04  0.936E-02    1.67       1.0  T
+   4    -26.4775950 -0.295119E-05  0.314E-02    1.69       1.0  T
+   5    -26.4776034 -0.838512E-05  0.742E-03    1.69       3.7  T
+   6    -26.4776034 -0.189466E-07  0.196E-03    1.68      14.2  T
+   7    -26.4776034 -0.216581E-07  0.943E-04    1.68      29.4  T
+   8    -26.4776034 -0.136078E-08  0.213E-04    1.68     130.2  T
+     SCC iter.                  ...        0 min,  0.003 sec
+     gradient                   ...        0 min,  0.003 sec
+ * total energy  :   -26.1517909 Eh     change       -0.5992890E-02 Eh
+   gradient norm :     0.0376171 Eh/α   predicted    -0.4739401E-02 ( -20.92%)
+   displ. norm   :     0.0754274 α      lambda       -0.1616020E-02
+   maximum displ.:     0.0492445 α      in ANC's #8, #29, #3, ...
+
+........................................................................
+.............................. CYCLE    3 ..............................
+........................................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1    -26.4875151 -0.264875E+02  0.111E-01    1.69       0.0  T
+   2    -26.4875737 -0.586044E-04  0.756E-02    1.73       1.0  T
+   3    -26.4875860 -0.122720E-04  0.398E-02    1.73       1.0  T
+   4    -26.4875860 -0.242148E-07  0.147E-02    1.74       1.9  T
+   5    -26.4875874 -0.145935E-05  0.378E-03    1.74       7.3  T
+   6    -26.4875875 -0.153621E-07  0.106E-03    1.74      26.3  T
+   7    -26.4875875 -0.459806E-08  0.440E-04    1.74      63.0  T
+   8    -26.4875875 -0.123455E-08  0.136E-04    1.74     203.3  T
+     SCC iter.                  ...        0 min,  0.003 sec
+     gradient                   ...        0 min,  0.003 sec
+ * total energy  :   -26.1526863 Eh     change       -0.8954231E-03 Eh
+   gradient norm :     0.0111778 Eh/α   predicted    -0.8126073E-03 (  -9.25%)
+   displ. norm   :     0.0248971 α      lambda       -0.2060317E-03
+   maximum displ.:     0.0122095 α      in ANC's #10, #22, #3, ...
+
+........................................................................
+.............................. CYCLE    4 ..............................
+........................................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1    -26.4869190 -0.264869E+02  0.440E-02    1.73       0.0  T
+   2    -26.4869230 -0.403864E-05  0.274E-02    1.75       1.0  T
+   3    -26.4869229  0.742174E-07  0.139E-02    1.75       2.0  T
+   4    -26.4869240 -0.108258E-05  0.447E-03    1.75       6.2  T
+   5    -26.4869241 -0.100809E-06  0.144E-03    1.75      19.3  T
+   6    -26.4869241 -0.129376E-07  0.593E-04    1.75      46.8  T
+   7    -26.4869241 -0.517584E-09  0.261E-04    1.75     106.4  T
+     SCC iter.                  ...        0 min,  0.003 sec
+     gradient                   ...        0 min,  0.003 sec
+ * total energy  :   -26.1528364 Eh     change       -0.1500917E-03 Eh
+   gradient norm :     0.0059484 Eh/α   predicted    -0.1030788E-03 ( -31.32%)
+   displ. norm   :     0.0257348 α      lambda       -0.1039641E-03
+   maximum displ.:     0.0160960 α      in ANC's #8, #22, #10, ...
+
+........................................................................
+.............................. CYCLE    5 ..............................
+........................................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1    -26.4856065 -0.264856E+02  0.411E-02    1.74       0.0  T
+   2    -26.4856114 -0.484304E-05  0.290E-02    1.75       1.0  T
+   3    -26.4856127 -0.134602E-05  0.146E-02    1.76       1.9  T
+   4    -26.4856134 -0.707192E-06  0.499E-03    1.76       5.6  T
+   5    -26.4856135 -0.861394E-07  0.130E-03    1.76      21.3  T
+   6    -26.4856135 -0.845982E-08  0.584E-04    1.76      47.5  T
+   7    -26.4856135 -0.505771E-09  0.251E-04    1.76     110.5  T
+     SCC iter.                  ...        0 min,  0.003 sec
+     gradient                   ...        0 min,  0.003 sec
+ * total energy  :   -26.1528932 Eh     change       -0.5680283E-04 Eh
+   gradient norm :     0.0017810 Eh/α   predicted    -0.5201558E-04 (  -8.43%)
+   displ. norm   :     0.0092540 α      lambda       -0.4291865E-05
+   maximum displ.:     0.0063282 α      in ANC's #8, #3, #17, ...
+
+........................................................................
+.............................. CYCLE    6 ..............................
+........................................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1    -26.4855619 -0.264856E+02  0.935E-03    1.76       0.0  T
+   2    -26.4855624 -0.448613E-06  0.787E-03    1.76       3.5  T
+   3    -26.4855626 -0.278123E-06  0.378E-03    1.76       7.3  T
+   4    -26.4855627 -0.755893E-09  0.136E-03    1.76      20.4  T
+   5    -26.4855627 -0.435973E-08  0.314E-04    1.76      88.2  T
+   6    -26.4855627 -0.818982E-09  0.105E-04    1.76     262.9  T
+     SCC iter.                  ...        0 min,  0.002 sec
+     gradient                   ...        0 min,  0.003 sec
+ * total energy  :   -26.1528965 Eh     change       -0.3305500E-05 Eh
+   gradient norm :     0.0004895 Eh/α   predicted    -0.2145264E-05 ( -35.10%)
+   displ. norm   :     0.0036221 α      lambda       -0.4618792E-06
+   maximum displ.:     0.0029433 α      in ANC's #3, #10, #13, ...
+
+   *** GEOMETRY OPTIMIZATION CONVERGED AFTER 6 ITERATIONS ***
+
+------------------------------------------------------------------------
+ total energy gain   :        -0.0070985 Eh       -4.4544 kcal/mol
+ total RMSD          :         0.0647180 a0        0.0342 Å
+ total power (kW/mol):        -3.1061907 (step) -426.6724 (real)
+------------------------------------------------------------------------
+
+ ANCopt (total)                0 d,  0 h,  0 min,  0.044 sec
+ optimizer setup                ...        0 min,  0.000 sec (  0.265%)
+ model hessian                  ...        0 min,  0.001 sec (  1.611%)
+ ANC generation                 ...        0 min,  0.000 sec (  0.538%)
+ coordinate transformation      ...        0 min,  0.000 sec (  0.147%)
+ single point calculation       ...        0 min,  0.041 sec ( 93.310%)
+ optimization log               ...        0 min,  0.000 sec (  0.664%)
+ hessian update                 ...        0 min,  0.000 sec (  0.112%)
+ rational function              ...        0 min,  0.001 sec (  1.196%)
+
+================
+ final structure:
+================
+13
+ xtb: 6.7.1 (edcfbbe)
+O            2.75472406926712       -1.75268925766243        0.00323127709878
+C            2.38053370798199       -0.57901083570218       -0.01538815905505
+O            3.04911475318289        0.46697474297345       -0.04324994121616
+C            0.82479539195735       -0.33162043662938       -0.00278806915308
+C            0.35909988423789        0.98679915656686       -0.02319598217685
+C           -0.99796746007574        1.23231959759034       -0.01277294204141
+C           -1.86575145069744        0.14840470721569        0.01800647828862
+C           -1.31043383477326       -1.12060813302223        0.03644921068594
+N           -0.01208640418116       -1.36231930643901        0.02661039938433
+H            1.09357920086794        1.77842077246819       -0.04680344908616
+H           -1.38584179759028        2.24597597736785       -0.02812842842571
+H           -2.93974849144321        0.28685305550426        0.02734059139410
+H           -1.95001756883409       -1.99950004023141        0.06068901420266
+
+ Bond Distances (Angstroems)
+ ---------------------------
+O1-C2=1.2320         C2-O1=1.2320         C2-O3=1.2417         C2-C4=1.5753         O3-C2=1.2417         C4-C2=1.5753         
+C4-C5=1.3984         C4-N9=1.3280         C5-C4=1.3984         C5-C6=1.3791         C5-H10=1.0801        C6-C5=1.3791         
+C6-C7=1.3888         C6-H11=1.0854        C7-C6=1.3888         C7-C8=1.3853         C7-H12=1.0829        C8-C7=1.3853         
+C8-N9=1.3207         C8-H13=1.0872        N9-C4=1.3280         N9-C8=1.3207         H10-C5=1.0801        H11-C6=1.0854        
+H12-C7=1.0829        H13-C8=1.0872        
+ C  H  Rav=1.0839 sigma=0.0027  Rmin=1.0801  Rmax=1.0872     4
+ C  C  Rav=1.4254 sigma=0.0752  Rmin=1.3791  Rmax=1.5753     5
+ N  C  Rav=1.3243 sigma=0.0037  Rmin=1.3207  Rmax=1.3280     2
+ O  C  Rav=1.2369 sigma=0.0048  Rmin=1.2320  Rmax=1.2417     2
+
+ selected bond angles (degree)
+ --------------------
+O3-C2-O1=129.74                C4-C2-O1=116.71                C4-C2-O3=113.55                C5-C4-C2=118.48                
+N9-C4-C2=120.04                N9-C4-C5=121.48                C6-C5-C4=119.70                H10-C5-C4=117.70               
+H10-C5-C6=122.60               C7-C6-C5=118.43                H11-C6-C5=121.18               H11-C6-C7=120.39               
+C8-C7-C6=117.69                H12-C7-C6=121.34               H12-C7-C8=120.97               N9-C8-C7=124.17                
+H13-C8-C7=120.33               H13-C8-N9=115.50               C8-N9-C4=118.53                
+
+ selected dihedral angles (degree)
+ ---------------------------------
+C5-C4-C2-O1=180.00            C5-C4-C2-O3=  0.00            N9-C4-C2-O1=  0.00            N9-C4-C2-O3=180.00            
+C6-C5-C4-C2=180.00            C6-C5-C4-N9=  0.00            H10-C5-C4-C2=  0.00           H10-C5-C4-N9=180.00           
+C7-C6-C5-C4=  0.00            C7-C6-C5-H10=180.00           H11-C6-C5-C4=180.00           H11-C6-C5-H10=  0.00          
+C8-C7-C6-C5=  0.00            C8-C7-C6-H11=180.00           H12-C7-C6-C5=180.00           H12-C7-C6-H11=  0.00          
+N9-C8-C7-C6=  0.00            N9-C8-C7-H12=180.00           H13-C8-C7-C6=180.00           H13-C8-C7-H12=  0.00          
+C8-N9-C4-C2=180.00            C8-N9-C4-C5=  0.00            C4-N9-C8-C7=  0.00            C4-N9-C8-H13=180.00           
+           -------------------------------------------------
+          |                Final Singlepoint                |
+           -------------------------------------------------
+
+          ...................................................
+          :                      SETUP                      :
+          :.................................................:
+          :  # basis functions                  40          :
+          :  # atomic orbitals                  40          :
+          :  # shells                           22          :
+          :  # electrons                        46          :
+          :  max. iterations                   250          :
+          :  Hamiltonian                  GFN2-xTB          :
+          :  restarted?                      false          :
+          :  GBSA solvation                  false          :
+          :  PC potential                    false          :
+          :  electronic temp.          300.0000000     K    :
+          :  accuracy                    1.0000000          :
+          :  -> integral cutoff          0.2500000E+02      :
+          :  -> integral neglect         0.1000000E-07      :
+          :  -> SCF convergence          0.1000000E-05 Eh   :
+          :  -> wf. convergence          0.1000000E-03 e    :
+          :  Broyden damping             0.4000000          :
+          :  net charge                         -1          :
+          :  unpaired electrons                  0          :
+          ...................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1    -26.4855627 -0.264856E+02  0.459E-05    1.76       0.0  T
+   2    -26.4855627 -0.866507E-11  0.224E-05    1.76    1237.5  T
+   3    -26.4855627 -0.374811E-11  0.146E-05    1.76    1905.8  T
+
+   *** convergence criteria satisfied after 3 iterations ***
+
+         #    Occupation            Energy/Eh            Energy/eV
+      -------------------------------------------------------------
+         1        2.0000           -0.5227238             -14.2240
+       ...           ...                  ...                  ...
+        17        2.0000           -0.2982216              -8.1150
+        18        2.0000           -0.2956862              -8.0460
+        19        2.0000           -0.2698147              -7.3420
+        20        2.0000           -0.2252222              -6.1286
+        21        2.0000           -0.2060687              -5.6074
+        22        2.0000           -0.1915621              -5.2127
+        23        2.0000           -0.1751926              -4.7672 (HOMO)
+        24                         -0.1104064              -3.0043 (LUMO)
+        25                         -0.1004976              -2.7347
+        26                          0.0039066               0.1063
+        27                          0.0668143               1.8181
+        28                          0.2280083               6.2044
+       ...                                ...                  ...
+        40                          0.9119737              24.8161
+      -------------------------------------------------------------
+                  HL-Gap            0.0647862 Eh            1.7629 eV
+             Fermi-level           -0.1427995 Eh           -3.8858 eV
+
+ SCC (total)                   0 d,  0 h,  0 min,  0.006 sec
+ SCC setup                      ...        0 min,  0.000 sec (  1.859%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.527%)
+ classical contributions        ...        0 min,  0.000 sec (  0.301%)
+ integral evaluation            ...        0 min,  0.001 sec ( 20.927%)
+ iterations                     ...        0 min,  0.002 sec ( 25.386%)
+ molecular gradient             ...        0 min,  0.003 sec ( 48.294%)
+ printout                       ...        0 min,  0.000 sec (  2.453%)
+
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         ::                     SUMMARY                     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         :: total energy             -26.152896511356 Eh    ::
+         :: gradient norm              0.000489547670 Eh/a0 ::
+         :: HOMO-LUMO gap              1.762922556334 eV    ::
+         ::.................................................::
+         :: SCC energy               -26.485551828094 Eh    ::
+         :: -> isotropic ES            0.192053891605 Eh    ::
+         :: -> anisotropic ES          0.009148479172 Eh    ::
+         :: -> anisotropic XC          0.010556480861 Eh    ::
+         :: -> dispersion             -0.011356836424 Eh    ::
+         :: repulsion energy           0.332655316738 Eh    ::
+         :: add. restraining           0.000000000000 Eh    ::
+         :: total charge              -1.000000000000 e     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+           -------------------------------------------------
+          |                Property Printout                |
+           -------------------------------------------------
+
+    * Orbital Energies and Occupations
+
+         #    Occupation            Energy/Eh            Energy/eV
+      -------------------------------------------------------------
+         1        2.0000           -0.5227238             -14.2240
+       ...           ...                  ...                  ...
+        11        2.0000           -0.3657457              -9.9524
+        12        2.0000           -0.3565796              -9.7030
+        13        2.0000           -0.3480241              -9.4702
+        14        2.0000           -0.3353409              -9.1251
+        15        2.0000           -0.3235021              -8.8029
+        16        2.0000           -0.3060693              -8.3286
+        17        2.0000           -0.2982216              -8.1150
+        18        2.0000           -0.2956862              -8.0460
+        19        2.0000           -0.2698147              -7.3420
+        20        2.0000           -0.2252222              -6.1286
+        21        2.0000           -0.2060687              -5.6074
+        22        2.0000           -0.1915621              -5.2127
+        23        2.0000           -0.1751926              -4.7672 (HOMO)
+        24                         -0.1104064              -3.0043 (LUMO)
+        25                         -0.1004976              -2.7347
+        26                          0.0039066               0.1063
+        27                          0.0668143               1.8181
+        28                          0.2280083               6.2044
+        29                          0.2429063               6.6098
+        30                          0.2844436               7.7401
+        31                          0.2940230               8.0008
+        32                          0.3157251               8.5913
+        33                          0.4365804              11.8800
+        34                          0.5096107              13.8672
+       ...                                ...                  ...
+        40                          0.9119737              24.8161
+      -------------------------------------------------------------
+                  HL-Gap            0.0647862 Eh            1.7629 eV
+             Fermi-level           -0.1427995 Eh           -3.8858 eV
+
+     #   Z          covCN         q      C6AA      α(0)
+     1   8 O        0.856    -0.557    25.080     6.714
+     2   6 C        2.682     0.362    20.860     7.474
+     3   8 O        0.857    -0.591    25.907     6.824
+     4   6 C        2.947     0.049    26.901     8.507
+     5   6 C        2.918    -0.038    28.948     8.823
+     6   6 C        2.925    -0.025    28.621     8.773
+     7   6 C        2.915    -0.056    29.397     8.891
+     8   6 C        2.908     0.052    26.843     8.495
+     9   7 N        1.837    -0.227    26.797     7.671
+    10   1 H        0.926     0.043     2.413     2.429
+    11   1 H        0.925    -0.005     3.144     2.773
+    12   1 H        0.925    -0.007     3.180     2.789
+    13   1 H        0.925     0.000     3.051     2.731
+
+ Mol. C6AA /au·bohr⁶  :       2817.383331
+ Mol. C8AA /au·bohr⁸  :      67635.155736
+ Mol. α(0) /au        :         82.895436
+
+
+Wiberg/Mayer (AO) data.
+largest (>0.10) Wiberg bond orders for each atom
+
+ ---------------------------------------------------------------------------
+     #   Z sym  total        # sym  WBO       # sym  WBO       # sym  WBO
+ ---------------------------------------------------------------------------
+     1   8 O    1.889 --     2 C    1.550     3 O    0.248
+     2   6 C    3.949 --     1 O    1.550     3 O    1.507     4 C    0.857
+     3   8 O    1.849 --     2 C    1.507     1 O    0.248
+     4   6 C    3.911 --     9 N    1.418     5 C    1.370     2 C    0.857
+                             7 C    0.115
+     5   6 C    3.989 --     6 C    1.475     4 C    1.370    10 H    0.965
+                             8 C    0.115
+     6   6 C    3.992 --     5 C    1.475     7 C    1.417    11 H    0.970
+     7   6 C    3.990 --     8 C    1.432     6 C    1.417    12 H    0.971
+                             4 C    0.115
+     8   6 C    3.987 --     9 N    1.445     7 C    1.432    13 H    0.963
+                             5 C    0.115
+     9   7 N    3.066 --     8 C    1.445     4 C    1.418
+    10   1 H    0.998 --     5 C    0.965
+    11   1 H    0.999 --     6 C    0.970
+    12   1 H    0.999 --     7 C    0.971
+    13   1 H    0.999 --     8 C    0.963
+ ---------------------------------------------------------------------------
+
+Topologies differ in total number of bonds
+Writing topology from bond orders to xtbtopo.mol
+
+molecular dipole:
+                 x           y           z       tot (Debye)
+ q only:       -4.367       1.343       0.023
+   full:       -4.904       1.787       0.020      13.267
+molecular quadrupole (traceless):
+                xx          xy          yy          xz          yz          zz
+ q only:      -24.193       8.271       6.655       0.307       0.119      17.538
+  q+dip:      -23.599       9.243       6.286       0.279       0.111      17.313
+   full:      -25.068       9.404       4.572       0.328       0.204      20.495
+
+           -------------------------------------------------
+          |                Geometry Summary                 |
+           -------------------------------------------------
+
+      molecular mass/u    :      122.1016914
+   center of mass at/Å    :        0.6563568      -0.2725855      -0.0020525
+  moments of inertia/u·Å² :        0.1243399E+03   0.3937391E+03   0.5180790E+03
+rotational constants/cm⁻¹ :        0.1355770E+00   0.4281422E-01   0.3253873E-01
+
+ * 12 selected distances
+
+     #   Z          #   Z                                           value/Å
+     1   8 O        2   6 C                                       1.2320253
+     2   6 C        3   8 O                                       1.2417178
+     4   6 C        5   6 C                                       1.3983989 (max)
+     5   6 C        6   6 C                                       1.3791378
+     6   6 C        7   6 C                                       1.3888370
+     7   6 C        8   6 C                                       1.3853201
+     4   6 C        9   7 N                                       1.3279969
+     8   6 C        9   7 N                                       1.3206920
+     5   6 C       10   1 H                                       1.0801306 (min)
+     6   6 C       11   1 H                                       1.0854408
+     7   6 C       12   1 H                                       1.0829243
+     8   6 C       13   1 H                                       1.0872470
+
+ * 4 distinct bonds (by element types)
+
+   Z      Z             #   av. dist./Å        max./Å        min./Å
+   1 H    6 C           4     1.0839357     1.0872470     1.0801306
+   6 C    6 C           4     1.3879234     1.3983989     1.3791378
+   6 C    7 N           2     1.3243445     1.3279969     1.3206920
+   6 C    8 O           2     1.2368716     1.2417178     1.2320253
+
+
+optimized geometry written to: xtbopt.xyz
+
+
+           -------------------------------------------------
+          | TOTAL ENERGY              -26.152896511356 Eh   |
+          | GRADIENT NORM               0.000489547670 Eh/α |
+          | HOMO-LUMO GAP               1.762922556334 eV   |
+           -------------------------------------------------
+
+------------------------------------------------------------------------
+ * finished run on 2026/12/10 at 14:21:37.020     
+------------------------------------------------------------------------
+ total:
+ * wall-time:     0 d,  0 h,  0 min,  0.067 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.067 sec
+ * ratio c/w:     0.999 speedup
+ SCF:
+ * wall-time:     0 d,  0 h,  0 min,  0.009 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.009 sec
+ * ratio c/w:     0.994 speedup
+ ANC optimizer:
+ * wall-time:     0 d,  0 h,  0 min,  0.051 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.051 sec
+ * ratio c/w:     1.000 speedup
+
