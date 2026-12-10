@@ -1,0 +1,63 @@
+{
+  "xTB_raw_output_audit": {
+    "jobs_in_csv": 189,
+    "jobs_audited": 189,
+    "manifest_jobs_attempted": 189,
+    "manifest_jobs_successful": 189,
+    "jobs_passing_raw_output_checks": 189,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "checks": [
+      "zero exit/no timeout",
+      "normal xTB termination",
+      "geometry convergence",
+      "metadata/CSV charge and energy agreement",
+      "finite XYZ coordinates",
+      "input/optimized atom identity and order"
+    ]
+  },
+  "ligand_count": 16,
+  "microstate_count": 40,
+  "optimization_count": 189,
+  "conformer_count_distribution": {
+    "1": 12,
+    "2": 3,
+    "3": 1,
+    "4": 3,
+    "5": 3,
+    "6": 2,
+    "7": 4,
+    "8": 8,
+    "9": 3,
+    "10": 1
+  },
+  "microstates_with_multiple_conformers": 28,
+  "energy_span_median_kcal_mol": 0.9077444380589337,
+  "energy_span_q75_kcal_mol": 4.772003034841642,
+  "energy_span_q90_kcal_mol": 12.94586211559165,
+  "energy_span_max_kcal_mol": 22.76320297044236,
+  "highest_span_state": {
+    "display_name": "Citric acid",
+    "state": "monoanion",
+    "energy_span_kcal_mol": 22.76320297044236
+  },
+  "tea_sensitivity_grid_rows": 304,
+  "tea_sensitivity_no_finite_break_even_rows": 89,
+  "tea_assumptions": {
+    "fresh_DES_cost_usd_per_kg": 3.2155935565402394,
+    "stoichiometric_capacity_g_Cu_per_kg_DES": 92.41132389917443,
+    "copper_benchmark_usd_per_kg": 9.0,
+    "OPEX_usd_per_kg_Cu": 1.5,
+    "model": "C_N = (c_DES/L) * (alpha + (1-alpha)/N) + OPEX",
+    "status": "illustrative assumptions; not observed process economics or supplier quotations"
+  },
+  "interpretation": [
+    "Never compare absolute electronic energies between distinct ligands or charge states.",
+    "RMSD uses fixed atom indexing and is not symmetry-corrected.",
+    "O-H...O contacts are geometric descriptors, not hydrogen-bond energies.",
+    "No Cu complexes, ligand-exchange energies, DES speciation, or extraction free energies are calculated.",
+    "Economic results are conditional on illustrative inputs, not measurements or quotations."
+  ]
+}
