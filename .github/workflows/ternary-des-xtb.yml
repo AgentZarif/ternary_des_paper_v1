@@ -8,6 +8,8 @@ on:
       - '.github/environment.yml'
       - '.github/patches/**'
       - 'restore_and_patch.sh'
+      - 'paper_analysis.py'
+      - 'tests/**'
   workflow_dispatch:
 
 permissions:
@@ -61,9 +63,15 @@ jobs:
         working-directory: ternary_des_paper_v1
         run: python -m pytest -q
 
+      - name: Test research analysis extensions
+        run: python -m pytest -q tests/test_paper_analysis.py
+
       - name: Run analytical, conformer, and GFN2-xTB workflows
         working-directory: ternary_des_paper_v1
-        run: python run_pipeline.py --mode all --outdir results --num-confs 3 --xtb-timeout 600 --require-xtb
+        run: python run_pipeline.py --mode all --outdir results --num-confs 10 --xtb-timeout 600 --require-xtb
+
+      - name: Run raw-output QC, geometry descriptors, and reuse-cost sensitivity
+        run: python paper_analysis.py --results-dir ternary_des_paper_v1/results --output-dir ternary_des_paper_v1/results/paper_analysis
 
       - name: Verify xTB calculation manifest
         working-directory: ternary_des_paper_v1
