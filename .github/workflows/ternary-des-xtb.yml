@@ -1,0 +1,103 @@
+name: DES audit and GFN2-xTB ligand screen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ternary-des-xtb.yml'
+      - '.github/environment.yml'
+      - '.github/patches/**'
+      - 'restore_and_patch.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ternary-des-xtb-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install xTB and scientific Python environment
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: .github/environment.yml
+          cache-environment: true
+          cache-downloads: true
+          init-shell: bash
+
+      - name: Restore source archive and apply current xTB patch
+        run: bash restore_and_patch.sh
+
+      - name: Install project in editable mode
+        working-directory: ternary_des_paper_v1
+        run: python -m pip install --no-deps -e .
+
+      - name: Record toolchain
+        run: |
+          python --version
+          xtb --version
+          python -c "import rdkit; print('RDKit', rdkit.__version__)"
+          python -c "import numpy, pandas, scipy, matplotlib; print('NumPy', numpy.__version__); print('pandas', pandas.__version__); print('SciPy', scipy.__version__); print('Matplotlib', matplotlib.__version__)"
+
+      - name: Run unit tests
+        working-directory: ternary_des_paper_v1
+        run: python -m pytest -q
+
+      - name: Run analytical, conformer, and GFN2-xTB workflows
+        working-directory: ternary_des_paper_v1
+        run: python run_pipeline.py --mode all --outdir results --num-confs 3 --xtb-timeout 600 --require-xtb
+
+      - name: Verify xTB calculation manifest
+        working-directory: ternary_des_paper_v1
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path('results/xtb_run_manifest.json')
+          if not path.exists():
+              raise SystemExit('xTB manifest missing: calculation stage did not execute')
+          manifest = json.loads(path.read_text())
+          print(json.dumps(manifest, indent=2))
+          if manifest['jobs_attempted'] < 1 or manifest['jobs_successful'] < 1:
+              raise SystemExit('No successful GFN2-xTB ligand optimizations were recorded')
+          PY
+
+      - name: Upload tables, raw logs, metadata, and optimized geometries
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ternary-des-xtb-results-${{ github.run_number }}
+          path: ternary_des_paper_v1/results/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Commit reproducible calculation outputs
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ternary_des_paper_v1/results/
+          if git diff --cached --quiet; then
+            echo 'No result changes to commit.'
+          else
+            git commit -m 'Add automated GFN2-xTB ligand conformer results'
+            git push
+          fi
