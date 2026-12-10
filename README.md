@@ -5,7 +5,6 @@ This repository hosts a critical audit, a limited isolated-ligand GFN2-xTB confo
 ## Manuscript
 
 - [Revised manuscript v0.4.0](manuscript.md.gz) — gzip-compressed Markdown. Decompress with `gzip -d manuscript.md.gz` to obtain `manuscript.md`.
-- [Local plain-Markdown version](https://github.com/AgentZarif/ternary_des_paper_v1/blob/main/manuscript.md.gz) — the repository stores the compressed manuscript to keep the Git history compact.
 
 ## Verified computation
 
