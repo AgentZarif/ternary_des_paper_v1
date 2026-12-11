@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: copper-competition-\${{ github.ref }}
+  group: copper-competition-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
       - name: Check out committed ligand dataset
         uses: actions/checkout@v4
         with:
-          token: \${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install GFN2-xTB and scientific Python
         uses: mamba-org/setup-micromamba@v2
@@ -66,10 +66,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ternary-des-copper-competition-\${{ github.run_number }}
+          name: ternary-des-copper-competition-${{ github.run_number }}
           path: |
             ternary_des_paper_v1/results/copper_competition/
-            /tmp/copper-pilot/
           if-no-files-found: warn
           retention-days: 90
 
