@@ -8,7 +8,7 @@ This repository contains a computational pre-assessment of a proposed choline ch
 
 ## Verified computation
 
-GitHub Actions run [`48600320324`](https://github.com/AgentZarif/ternary_des_paper_v1/actions/runs/48600320324) completed successfully on 10 December 2026. It used GFN2-xTB 6.7.1 and RDKit 2026.09.3 to perform 189 isolated-ligand geometry optimizations across 40 explicit ligand-state entries (16 ligand identities). An independent raw-output audit passed all 189 jobs. A follow-up run is checking the singleton-state reporting correction.
+GitHub Actions run [`48704419457`](https://github.com/AgentZarif/ternary_des_paper_v1/actions/runs/48704419457) completed successfully on 11 December 2026. It used GFN2-xTB 6.7.1 and RDKit 2026.09.3 to perform 189 isolated-ligand geometry optimizations across 40 explicit ligand-state entries (16 ligand identities). An independent raw-output audit passed all 189 jobs. Singleton states are marked as having an unestimable energy span and excluded from span statistics.
 
 The generated tables, manifest, optimized geometries, job metadata, and raw xTB logs are preserved under [`ternary_des_paper_v1/results/`](ternary_des_paper_v1/results/). The result commit is [`6dc17aa`](https://github.com/AgentZarif/ternary_des_paper_v1/commit/6dc17aaade28b99fd1043fe40b14aae5655dcbae).
 
