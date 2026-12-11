@@ -92,7 +92,7 @@ The scenario table uses an illustrative copper benchmark of 9.00 USD kg⁻¹ and
 
 The expanded workflow requested up to ten conformers for each of 40 formal-charge structures and produced 189 optimized geometries. The achieved sample size varied because the conformer-generation and pruning stage did not return ten distinct starting structures for every input. Twelve states produced one conformer, three produced two, one produced three, three produced four, three produced five, two produced six, four produced seven, eight produced eight, three produced nine, and one produced ten. Thus, 28 of the 40 states had at least two optimized conformers, while 12 remained singletons.
 
-All 189 xTB jobs returned code zero, were not marked as timed out, and were marked as converged by the pipeline. The independent raw-output check also found the normal-termination and geometry-convergence markers and verified matching input/output atom identities and consistency between the job metadata and aggregate CSV. It reported 189 jobs audited, 189 passing, and zero errors or warnings. The median optimization runtime recorded in job metadata was 0.184 s; the maximum was 1.148 s. These execution metrics describe this computational workflow on its hosted environment and are not a measure of scientific accuracy.
+All 189 xTB jobs returned code zero, were not marked as timed out, and were marked as converged by the pipeline. The independent raw-output check also found the normal-termination and geometry-convergence markers and verified matching input/output atom identities and consistency between the job metadata and aggregate CSV. It reported 189 jobs audited, 189 passing, and zero errors or warnings. The median optimization runtime recorded in job metadata was 0.140 s; the maximum was 0.884 s. These execution metrics describe this computational workflow on its hosted environment and are not a measure of scientific accuracy.
 
 **Table 1.** Achieved conformer sample size across 40 formal-charge structures.
 
@@ -190,7 +190,7 @@ The present results are a computational pre-assessment, not a demonstration of c
 
 ## Data and code availability
 
-The source code, tests, workflow definition, calculation manifests, per-job metadata, input and optimized coordinates, raw xTB logs, CSV result tables, publication metrics, publication figures, and the supplementary microstate table are stored in the associated GitHub repository: `https://github.com/AgentZarif/ternary_des_paper_v1`. The expanded calculation is recorded as GitHub Actions run `48600320324` (10 December 2026); the uploaded artifact is `ternary-des-xtb-results-4`. The run manifest records GFN2-xTB 6.7.1, RDKit 2026.09.3, 40 requested formal-charge structures, 189 attempted optimizations, and 189 successful optimizations. No Cu-complex or extraction-energy data are included.
+The source code, tests, workflow definition, calculation manifests, per-job metadata, input and optimized coordinates, raw xTB logs, CSV result tables, publication metrics, publication figures, and the supplementary microstate table are stored in the associated GitHub repository: `https://github.com/AgentZarif/ternary_des_paper_v1`. The expanded calculation is recorded as GitHub Actions run `48704419457` (11 December 2026); the uploaded artifact is `ternary-des-xtb-results-6`. The run manifest records GFN2-xTB 6.7.1, RDKit 2026.09.3, 40 requested formal-charge structures, 189 attempted optimizations, and 189 successful optimizations. No Cu-complex or extraction-energy data are included.
 
 ## References
 
