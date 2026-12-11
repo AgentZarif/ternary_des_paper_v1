@@ -173,7 +173,7 @@ def build_geometry_tables(results: Path, jobs: pd.DataFrame) -> tuple[pd.DataFra
             "net_charge": int(charge), "conformers": int(len(entries)),
             "min_energy_hartree": float(energies.min()),
             "max_energy_hartree": float(energies.max()),
-            "energy_span_kcal_mol": float(excess.max()),
+            "energy_span_kcal_mol": float(excess.max()) if len(entries) > 1 else float("nan"),
             "median_relative_energy_kcal_mol": float(np.median(excess)),
             "median_pairwise_heavy_atom_RMSD_A": float(np.median(rmsds)) if rmsds else np.nan,
             "max_pairwise_heavy_atom_RMSD_A": float(max(rmsds)) if rmsds else np.nan,
@@ -231,7 +231,7 @@ def make_figures(states: pd.DataFrame, grid: pd.DataFrame, out: Path) -> None:
     import matplotlib.pyplot as plt
     figdir = out/"figures"
     figdir.mkdir(parents=True, exist_ok=True)
-    ordered = states.sort_values("energy_span_kcal_mol")
+    ordered = states.loc[states["conformers"] > 1].sort_values("energy_span_kcal_mol")
     fig, ax = plt.subplots(figsize=(9, max(7, .22*len(ordered))))
     ax.barh([f"{r.display_name} ({r.state})" for r in ordered.itertuples()], ordered.energy_span_kcal_mol)
     ax.set_xlabel("Within-state sampled energy span (kcal mol$^{-1}$)")
@@ -279,6 +279,7 @@ def run_analysis(results: Path, out: Path) -> dict[str, Any]:
     (out/"xtb_raw_output_audit.json").write_text(json.dumps(qc, indent=2)+"\n")
     (out/"tea_assumptions.json").write_text(json.dumps(assumptions, indent=2)+"\n")
     make_figures(states, grid, out)
+    estimable_spans = states.loc[states["conformers"] > 1, "energy_span_kcal_mol"].dropna()
     report = {
         "xTB_raw_output_audit": qc,
         "ligand_count": int(jobs.ligand.nunique()),
@@ -286,10 +287,12 @@ def run_analysis(results: Path, out: Path) -> dict[str, Any]:
         "optimization_count": int(len(jobs)),
         "conformer_count_distribution": {str(k): int(v) for k, v in states.conformers.value_counts().sort_index().items()},
         "microstates_with_multiple_conformers": int((states.conformers > 1).sum()),
-        "energy_span_median_kcal_mol": float(states.energy_span_kcal_mol.median()),
-        "energy_span_q75_kcal_mol": float(states.energy_span_kcal_mol.quantile(.75)),
-        "energy_span_q90_kcal_mol": float(states.energy_span_kcal_mol.quantile(.90)),
-        "energy_span_max_kcal_mol": float(states.energy_span_kcal_mol.max()),
+        "microstates_with_single_conformer_span_not_estimable": int((states.conformers == 1).sum()),
+        "energy_span_statistics_n": int(estimable_spans.size),
+        "energy_span_median_kcal_mol": float(estimable_spans.median()),
+        "energy_span_q75_kcal_mol": float(estimable_spans.quantile(.75)),
+        "energy_span_q90_kcal_mol": float(estimable_spans.quantile(.90)),
+        "energy_span_max_kcal_mol": float(estimable_spans.max()),
         "highest_span_state": states.loc[states.energy_span_kcal_mol.idxmax(), ["display_name", "state", "energy_span_kcal_mol"]].to_dict(),
         "tea_sensitivity_grid_rows": int(len(grid)),
         "tea_sensitivity_no_finite_break_even_rows": int((~grid.break_even_possible).sum()),
