@@ -92,7 +92,7 @@
    J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
    J. Stückrath, T. Rose, and J. Unsleber
    
- * started run on 2026/12/11 at 03:16:21.881     
+ * started run on 2026/12/11 at 10:52:59.932     
    ID    Z sym.   atoms
     1    8 O      1, 3, 6, 8, 9, 12, 13
     2    6 C      2, 4, 5, 7, 10, 11
@@ -195,13 +195,13 @@
              Fermi-level           -0.0304835 Eh           -0.8295 eV
 
  SCC (total)                   0 d,  0 h,  0 min,  0.012 sec
- SCC setup                      ...        0 min,  0.000 sec (  1.124%)
- Dispersion                     ...        0 min,  0.000 sec (  0.785%)
- classical contributions        ...        0 min,  0.000 sec (  0.227%)
- integral evaluation            ...        0 min,  0.002 sec ( 15.352%)
- iterations                     ...        0 min,  0.006 sec ( 48.244%)
- molecular gradient             ...        0 min,  0.004 sec ( 32.954%)
- printout                       ...        0 min,  0.000 sec (  1.224%)
+ SCC setup                      ...        0 min,  0.000 sec (  1.064%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.936%)
+ classical contributions        ...        0 min,  0.000 sec (  0.215%)
+ integral evaluation            ...        0 min,  0.002 sec ( 15.326%)
+ iterations                     ...        0 min,  0.006 sec ( 48.708%)
+ molecular gradient             ...        0 min,  0.004 sec ( 32.455%)
+ printout                       ...        0 min,  0.000 sec (  1.208%)
 
          :::::::::::::::::::::::::::::::::::::::::::::::::::::
          ::                     SUMMARY                     ::
@@ -690,18 +690,18 @@ Using Lindh-Hessian (1995)
 ------------------------------------------------------------------------
  total energy gain   :        -0.0158325 Eh       -9.9350 kcal/mol
  total RMSD          :         0.6214636 a0        0.3289 Å
- total power (kW/mol):        -1.8894607 (step) -188.4885 (real)
+ total power (kW/mol):        -1.8894607 (step) -186.8956 (real)
 ------------------------------------------------------------------------
 
- ANCopt (total)                0 d,  0 h,  0 min,  0.221 sec
+ ANCopt (total)                0 d,  0 h,  0 min,  0.222 sec
  optimizer setup                ...        0 min,  0.000 sec (  0.039%)
- model hessian                  ...        0 min,  0.011 sec (  4.804%)
- ANC generation                 ...        0 min,  0.001 sec (  0.264%)
- coordinate transformation      ...        0 min,  0.000 sec (  0.056%)
- single point calculation       ...        0 min,  0.205 sec ( 93.128%)
- optimization log               ...        0 min,  0.001 sec (  0.419%)
- hessian update                 ...        0 min,  0.000 sec (  0.067%)
- rational function              ...        0 min,  0.002 sec (  0.744%)
+ model hessian                  ...        0 min,  0.011 sec (  4.798%)
+ ANC generation                 ...        0 min,  0.001 sec (  0.270%)
+ coordinate transformation      ...        0 min,  0.000 sec (  0.059%)
+ single point calculation       ...        0 min,  0.207 sec ( 93.105%)
+ optimization log               ...        0 min,  0.001 sec (  0.436%)
+ hessian update                 ...        0 min,  0.000 sec (  0.069%)
+ rational function              ...        0 min,  0.002 sec (  0.733%)
 
 ================
  final structure:
@@ -819,13 +819,13 @@ H19-C10-C5-C4= 80.80          H19-C10-C5-O6=320.31          H19-C10-C5-C7=202.09
              Fermi-level           -0.0241721 Eh           -0.6578 eV
 
  SCC (total)                   0 d,  0 h,  0 min,  0.008 sec
- SCC setup                      ...        0 min,  0.000 sec (  1.237%)
- Dispersion                     ...        0 min,  0.000 sec (  0.824%)
- classical contributions        ...        0 min,  0.000 sec (  0.277%)
- integral evaluation            ...        0 min,  0.002 sec ( 22.103%)
- iterations                     ...        0 min,  0.002 sec ( 24.290%)
- molecular gradient             ...        0 min,  0.004 sec ( 49.710%)
- printout                       ...        0 min,  0.000 sec (  1.415%)
+ SCC setup                      ...        0 min,  0.000 sec (  1.187%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.630%)
+ classical contributions        ...        0 min,  0.000 sec (  0.266%)
+ integral evaluation            ...        0 min,  0.002 sec ( 21.829%)
+ iterations                     ...        0 min,  0.002 sec ( 24.606%)
+ molecular gradient             ...        0 min,  0.004 sec ( 49.193%)
+ printout                       ...        0 min,  0.000 sec (  1.796%)
 
          :::::::::::::::::::::::::::::::::::::::::::::::::::::
          ::                     SUMMARY                     ::
@@ -994,18 +994,18 @@ optimized geometry written to: xtbopt.xyz
            -------------------------------------------------
 
 ------------------------------------------------------------------------
- * finished run on 2026/12/11 at 03:16:22.129     
+ * finished run on 2026/12/11 at 10:53:00.182     
 ------------------------------------------------------------------------
  total:
- * wall-time:     0 d,  0 h,  0 min,  0.248 sec
- *  cpu-time:     0 d,  0 h,  0 min,  0.248 sec
+ * wall-time:     0 d,  0 h,  0 min,  0.250 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.250 sec
  * ratio c/w:     1.000 speedup
  SCF:
  * wall-time:     0 d,  0 h,  0 min,  0.012 sec
  *  cpu-time:     0 d,  0 h,  0 min,  0.012 sec
  * ratio c/w:     1.000 speedup
  ANC optimizer:
- * wall-time:     0 d,  0 h,  0 min,  0.229 sec
- *  cpu-time:     0 d,  0 h,  0 min,  0.229 sec
+ * wall-time:     0 d,  0 h,  0 min,  0.231 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.231 sec
  * ratio c/w:     1.000 speedup
 
