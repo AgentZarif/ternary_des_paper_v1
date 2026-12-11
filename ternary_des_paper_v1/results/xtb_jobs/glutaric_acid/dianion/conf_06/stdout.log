@@ -92,7 +92,7 @@
    J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
    J. Stückrath, T. Rose, and J. Unsleber
    
- * started run on 2026/12/10 at 17:03:29.470     
+ * started run on 2026/12/11 at 03:16:08.937     
    ID    Z sym.   atoms
     1    8 O      1, 3, 8, 9
     2    6 C      2, 4-7
@@ -193,14 +193,14 @@
                   HL-Gap            0.1788888 Eh            4.8678 eV
              Fermi-level            0.0309176 Eh            0.8413 eV
 
- SCC (total)                   0 d,  0 h,  0 min,  0.006 sec
- SCC setup                      ...        0 min,  0.000 sec (  2.226%)
- Dispersion                     ...        0 min,  0.000 sec (  1.002%)
- classical contributions        ...        0 min,  0.000 sec (  0.331%)
- integral evaluation            ...        0 min,  0.001 sec ( 13.655%)
- iterations                     ...        0 min,  0.003 sec ( 50.889%)
- molecular gradient             ...        0 min,  0.002 sec ( 29.696%)
- printout                       ...        0 min,  0.000 sec (  2.039%)
+ SCC (total)                   0 d,  0 h,  0 min,  0.007 sec
+ SCC setup                      ...        0 min,  0.000 sec (  2.109%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.847%)
+ classical contributions        ...        0 min,  0.000 sec (  0.283%)
+ integral evaluation            ...        0 min,  0.001 sec ( 14.809%)
+ iterations                     ...        0 min,  0.003 sec ( 48.951%)
+ molecular gradient             ...        0 min,  0.002 sec ( 30.790%)
+ printout                       ...        0 min,  0.000 sec (  2.061%)
 
          :::::::::::::::::::::::::::::::::::::::::::::::::::::
          ::                     SUMMARY                     ::
@@ -805,18 +805,18 @@ Using Lindh-Hessian (1995)
 ------------------------------------------------------------------------
  total energy gain   :        -0.0052342 Eh       -3.2845 kcal/mol
  total RMSD          :         0.5200809 a0        0.2752 Å
- total power (kW/mol):        -0.4738728 (step) -101.2284 (real)
+ total power (kW/mol):        -0.4738728 (step)  -86.4032 (real)
 ------------------------------------------------------------------------
 
- ANCopt (total)                0 d,  0 h,  0 min,  0.136 sec
- optimizer setup                ...        0 min,  0.000 sec (  0.057%)
- model hessian                  ...        0 min,  0.003 sec (  2.402%)
- ANC generation                 ...        0 min,  0.000 sec (  0.280%)
- coordinate transformation      ...        0 min,  0.000 sec (  0.101%)
- single point calculation       ...        0 min,  0.125 sec ( 92.075%)
- optimization log               ...        0 min,  0.001 sec (  0.806%)
- hessian update                 ...        0 min,  0.000 sec (  0.124%)
- rational function              ...        0 min,  0.002 sec (  1.409%)
+ ANCopt (total)                0 d,  0 h,  0 min,  0.159 sec
+ optimizer setup                ...        0 min,  0.000 sec (  0.062%)
+ model hessian                  ...        0 min,  0.003 sec (  2.180%)
+ ANC generation                 ...        0 min,  0.000 sec (  0.256%)
+ coordinate transformation      ...        0 min,  0.000 sec (  0.087%)
+ single point calculation       ...        0 min,  0.148 sec ( 93.222%)
+ optimization log               ...        0 min,  0.001 sec (  0.675%)
+ hessian update                 ...        0 min,  0.000 sec (  0.114%)
+ rational function              ...        0 min,  0.002 sec (  1.285%)
 
 ================
  final structure:
@@ -925,14 +925,14 @@ O9-C7-C6-H14=337.23           O9-C7-C6-H15= 90.85
                   HL-Gap            0.1875859 Eh            5.1045 eV
              Fermi-level            0.0353915 Eh            0.9631 eV
 
- SCC (total)                   0 d,  0 h,  0 min,  0.004 sec
- SCC setup                      ...        0 min,  0.000 sec (  2.119%)
- Dispersion                     ...        0 min,  0.000 sec (  0.707%)
- classical contributions        ...        0 min,  0.000 sec (  0.373%)
- integral evaluation            ...        0 min,  0.001 sec ( 19.449%)
- iterations                     ...        0 min,  0.001 sec ( 29.891%)
- molecular gradient             ...        0 min,  0.002 sec ( 44.710%)
- printout                       ...        0 min,  0.000 sec (  2.494%)
+ SCC (total)                   0 d,  0 h,  0 min,  0.005 sec
+ SCC setup                      ...        0 min,  0.000 sec (  1.904%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.711%)
+ classical contributions        ...        0 min,  0.000 sec (  0.342%)
+ integral evaluation            ...        0 min,  0.001 sec ( 20.645%)
+ iterations                     ...        0 min,  0.001 sec ( 27.779%)
+ molecular gradient             ...        0 min,  0.002 sec ( 46.080%)
+ printout                       ...        0 min,  0.000 sec (  2.293%)
 
          :::::::::::::::::::::::::::::::::::::::::::::::::::::
          ::                     SUMMARY                     ::
@@ -1092,18 +1092,18 @@ optimized geometry written to: xtbopt.xyz
            -------------------------------------------------
 
 ------------------------------------------------------------------------
- * finished run on 2026/12/10 at 17:03:29.622     
+ * finished run on 2026/12/11 at 03:16:09.114     
 ------------------------------------------------------------------------
  total:
- * wall-time:     0 d,  0 h,  0 min,  0.152 sec
- *  cpu-time:     0 d,  0 h,  0 min,  0.152 sec
+ * wall-time:     0 d,  0 h,  0 min,  0.177 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.177 sec
  * ratio c/w:     1.000 speedup
  SCF:
- * wall-time:     0 d,  0 h,  0 min,  0.006 sec
- *  cpu-time:     0 d,  0 h,  0 min,  0.006 sec
+ * wall-time:     0 d,  0 h,  0 min,  0.007 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.007 sec
  * ratio c/w:     1.000 speedup
  ANC optimizer:
- * wall-time:     0 d,  0 h,  0 min,  0.140 sec
- *  cpu-time:     0 d,  0 h,  0 min,  0.140 sec
+ * wall-time:     0 d,  0 h,  0 min,  0.164 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.164 sec
  * ratio c/w:     1.000 speedup
 

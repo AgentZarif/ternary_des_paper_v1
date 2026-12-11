@@ -92,7 +92,7 @@
    J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
    J. Stückrath, T. Rose, and J. Unsleber
    
- * started run on 2026/12/10 at 17:03:51.539     
+ * started run on 2026/12/11 at 03:16:34.583     
    ID    Z sym.   atoms
     1    8 O      1, 3
     2    6 C      2, 4-8
@@ -195,14 +195,14 @@
                   HL-Gap            0.0579253 Eh            1.5762 eV
              Fermi-level           -0.1525409 Eh           -4.1508 eV
 
- SCC (total)                   0 d,  0 h,  0 min,  0.006 sec
- SCC setup                      ...        0 min,  0.000 sec (  2.426%)
- Dispersion                     ...        0 min,  0.000 sec (  1.005%)
- classical contributions        ...        0 min,  0.000 sec (  0.300%)
- integral evaluation            ...        0 min,  0.001 sec ( 13.648%)
- iterations                     ...        0 min,  0.003 sec ( 51.339%)
- molecular gradient             ...        0 min,  0.002 sec ( 29.206%)
- printout                       ...        0 min,  0.000 sec (  1.888%)
+ SCC (total)                   0 d,  0 h,  0 min,  0.007 sec
+ SCC setup                      ...        0 min,  0.000 sec (  2.146%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.966%)
+ classical contributions        ...        0 min,  0.000 sec (  0.280%)
+ integral evaluation            ...        0 min,  0.001 sec ( 14.819%)
+ iterations                     ...        0 min,  0.003 sec ( 49.979%)
+ molecular gradient             ...        0 min,  0.002 sec ( 29.790%)
+ printout                       ...        0 min,  0.000 sec (  1.860%)
 
          :::::::::::::::::::::::::::::::::::::::::::::::::::::
          ::                     SUMMARY                     ::
@@ -382,18 +382,18 @@ Using Lindh-Hessian (1995)
 ------------------------------------------------------------------------
  total energy gain   :        -0.0070985 Eh       -4.4544 kcal/mol
  total RMSD          :         0.0647180 a0        0.0342 Å
- total power (kW/mol):        -3.1061907 (step) -704.9431 (real)
+ total power (kW/mol):        -3.1061907 (step) -594.8293 (real)
 ------------------------------------------------------------------------
 
- ANCopt (total)                0 d,  0 h,  0 min,  0.026 sec
- optimizer setup                ...        0 min,  0.000 sec (  0.289%)
- model hessian                  ...        0 min,  0.001 sec (  2.009%)
- ANC generation                 ...        0 min,  0.000 sec (  0.597%)
- coordinate transformation      ...        0 min,  0.000 sec (  0.134%)
- single point calculation       ...        0 min,  0.025 sec ( 93.111%)
- optimization log               ...        0 min,  0.000 sec (  0.781%)
- hessian update                 ...        0 min,  0.000 sec (  0.109%)
- rational function              ...        0 min,  0.000 sec (  1.457%)
+ ANCopt (total)                0 d,  0 h,  0 min,  0.031 sec
+ optimizer setup                ...        0 min,  0.000 sec (  0.256%)
+ model hessian                  ...        0 min,  0.001 sec (  1.838%)
+ ANC generation                 ...        0 min,  0.000 sec (  0.529%)
+ coordinate transformation      ...        0 min,  0.000 sec (  0.115%)
+ single point calculation       ...        0 min,  0.029 sec ( 93.857%)
+ optimization log               ...        0 min,  0.000 sec (  0.757%)
+ hessian update                 ...        0 min,  0.000 sec (  0.094%)
+ rational function              ...        0 min,  0.000 sec (  1.242%)
 
 ================
  final structure:
@@ -498,14 +498,14 @@ C8-N9-C4-C2=180.00            C8-N9-C4-C5=  0.00            C4-N9-C8-C7=  0.00  
                   HL-Gap            0.0647862 Eh            1.7629 eV
              Fermi-level           -0.1427995 Eh           -3.8858 eV
 
- SCC (total)                   0 d,  0 h,  0 min,  0.003 sec
- SCC setup                      ...        0 min,  0.000 sec (  2.286%)
- Dispersion                     ...        0 min,  0.000 sec (  0.649%)
- classical contributions        ...        0 min,  0.000 sec (  0.324%)
- integral evaluation            ...        0 min,  0.001 sec ( 20.301%)
- iterations                     ...        0 min,  0.001 sec ( 28.833%)
- molecular gradient             ...        0 min,  0.002 sec ( 44.736%)
- printout                       ...        0 min,  0.000 sec (  2.599%)
+ SCC (total)                   0 d,  0 h,  0 min,  0.004 sec
+ SCC setup                      ...        0 min,  0.000 sec (  2.105%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.612%)
+ classical contributions        ...        0 min,  0.000 sec (  0.301%)
+ integral evaluation            ...        0 min,  0.001 sec ( 24.017%)
+ iterations                     ...        0 min,  0.001 sec ( 25.915%)
+ molecular gradient             ...        0 min,  0.002 sec ( 44.102%)
+ printout                       ...        0 min,  0.000 sec (  2.688%)
 
          :::::::::::::::::::::::::::::::::::::::::::::::::::::
          ::                     SUMMARY                     ::
@@ -666,18 +666,18 @@ optimized geometry written to: xtbopt.xyz
            -------------------------------------------------
 
 ------------------------------------------------------------------------
- * finished run on 2026/12/10 at 17:03:51.580     
+ * finished run on 2026/12/11 at 03:16:34.631     
 ------------------------------------------------------------------------
  total:
- * wall-time:     0 d,  0 h,  0 min,  0.041 sec
- *  cpu-time:     0 d,  0 h,  0 min,  0.041 sec
+ * wall-time:     0 d,  0 h,  0 min,  0.049 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.049 sec
  * ratio c/w:     1.000 speedup
  SCF:
- * wall-time:     0 d,  0 h,  0 min,  0.006 sec
- *  cpu-time:     0 d,  0 h,  0 min,  0.006 sec
+ * wall-time:     0 d,  0 h,  0 min,  0.007 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.007 sec
  * ratio c/w:     1.000 speedup
  ANC optimizer:
- * wall-time:     0 d,  0 h,  0 min,  0.031 sec
- *  cpu-time:     0 d,  0 h,  0 min,  0.031 sec
+ * wall-time:     0 d,  0 h,  0 min,  0.036 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.036 sec
  * ratio c/w:     1.000 speedup
 

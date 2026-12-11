@@ -92,7 +92,7 @@
    J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
    J. Stückrath, T. Rose, and J. Unsleber
    
- * started run on 2026/12/10 at 17:03:49.066     
+ * started run on 2026/12/11 at 03:16:31.636     
    ID    Z sym.   atoms
     1    6 C      1, 2, 4
     2    8 O      3, 5, 6
@@ -193,14 +193,14 @@
                   HL-Gap            0.1806693 Eh            4.9163 eV
              Fermi-level           -0.0903062 Eh           -2.4574 eV
 
- SCC (total)                   0 d,  0 h,  0 min,  0.003 sec
- SCC setup                      ...        0 min,  0.000 sec (  5.596%)
- Dispersion                     ...        0 min,  0.000 sec (  1.121%)
- classical contributions        ...        0 min,  0.000 sec (  0.443%)
- integral evaluation            ...        0 min,  0.000 sec ( 13.514%)
- iterations                     ...        0 min,  0.002 sec ( 49.915%)
- molecular gradient             ...        0 min,  0.001 sec ( 26.215%)
- printout                       ...        0 min,  0.000 sec (  2.913%)
+ SCC (total)                   0 d,  0 h,  0 min,  0.004 sec
+ SCC setup                      ...        0 min,  0.000 sec (  2.949%)
+ Dispersion                     ...        0 min,  0.000 sec (  1.283%)
+ classical contributions        ...        0 min,  0.000 sec (  0.386%)
+ integral evaluation            ...        0 min,  0.001 sec ( 14.449%)
+ iterations                     ...        0 min,  0.002 sec ( 49.360%)
+ molecular gradient             ...        0 min,  0.001 sec ( 28.115%)
+ printout                       ...        0 min,  0.000 sec (  3.202%)
 
          :::::::::::::::::::::::::::::::::::::::::::::::::::::
          ::                     SUMMARY                     ::
@@ -449,18 +449,18 @@ Using Lindh-Hessian (1995)
 ------------------------------------------------------------------------
  total energy gain   :        -0.0043207 Eh       -2.7112 kcal/mol
  total RMSD          :         0.2188958 a0        0.1158 Å
- total power (kW/mol):        -1.1343868 (step) -440.9593 (real)
+ total power (kW/mol):        -1.1343868 (step) -355.9645 (real)
 ------------------------------------------------------------------------
 
- ANCopt (total)                0 d,  0 h,  0 min,  0.026 sec
- optimizer setup                ...        0 min,  0.000 sec (  0.295%)
- model hessian                  ...        0 min,  0.001 sec (  3.236%)
- ANC generation                 ...        0 min,  0.000 sec (  0.511%)
- coordinate transformation      ...        0 min,  0.000 sec (  0.170%)
- single point calculation       ...        0 min,  0.023 sec ( 88.481%)
- optimization log               ...        0 min,  0.000 sec (  1.112%)
- hessian update                 ...        0 min,  0.000 sec (  0.194%)
- rational function              ...        0 min,  0.000 sec (  1.806%)
+ ANCopt (total)                0 d,  0 h,  0 min,  0.032 sec
+ optimizer setup                ...        0 min,  0.000 sec (  0.256%)
+ model hessian                  ...        0 min,  0.001 sec (  3.018%)
+ ANC generation                 ...        0 min,  0.000 sec (  0.447%)
+ coordinate transformation      ...        0 min,  0.000 sec (  0.151%)
+ single point calculation       ...        0 min,  0.029 sec ( 89.728%)
+ optimization log               ...        0 min,  0.000 sec (  1.040%)
+ hessian update                 ...        0 min,  0.000 sec (  0.166%)
+ rational function              ...        0 min,  0.001 sec (  1.747%)
 
 ================
  final structure:
@@ -560,14 +560,14 @@ O6-C4-C2-O3=182.52            O6-C4-C2-H10=300.83
                   HL-Gap            0.1905018 Eh            5.1838 eV
              Fermi-level           -0.0840034 Eh           -2.2858 eV
 
- SCC (total)                   0 d,  0 h,  0 min,  0.002 sec
- SCC setup                      ...        0 min,  0.000 sec (  3.056%)
- Dispersion                     ...        0 min,  0.000 sec (  0.734%)
- classical contributions        ...        0 min,  0.000 sec (  0.411%)
- integral evaluation            ...        0 min,  0.000 sec ( 18.430%)
- iterations                     ...        0 min,  0.001 sec ( 31.238%)
- molecular gradient             ...        0 min,  0.001 sec ( 41.778%)
- printout                       ...        0 min,  0.000 sec (  3.925%)
+ SCC (total)                   0 d,  0 h,  0 min,  0.003 sec
+ SCC setup                      ...        0 min,  0.000 sec (  2.956%)
+ Dispersion                     ...        0 min,  0.000 sec (  1.308%)
+ classical contributions        ...        0 min,  0.000 sec (  0.415%)
+ integral evaluation            ...        0 min,  0.001 sec ( 20.211%)
+ iterations                     ...        0 min,  0.001 sec ( 28.925%)
+ molecular gradient             ...        0 min,  0.001 sec ( 42.175%)
+ printout                       ...        0 min,  0.000 sec (  3.615%)
 
          :::::::::::::::::::::::::::::::::::::::::::::::::::::
          ::                     SUMMARY                     ::
@@ -716,18 +716,18 @@ optimized geometry written to: xtbopt.xyz
            -------------------------------------------------
 
 ------------------------------------------------------------------------
- * finished run on 2026/12/10 at 17:03:49.102     
+ * finished run on 2026/12/11 at 03:16:31.680     
 ------------------------------------------------------------------------
  total:
- * wall-time:     0 d,  0 h,  0 min,  0.036 sec
- *  cpu-time:     0 d,  0 h,  0 min,  0.036 sec
+ * wall-time:     0 d,  0 h,  0 min,  0.044 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.044 sec
  * ratio c/w:     1.000 speedup
  SCF:
- * wall-time:     0 d,  0 h,  0 min,  0.003 sec
- *  cpu-time:     0 d,  0 h,  0 min,  0.003 sec
+ * wall-time:     0 d,  0 h,  0 min,  0.004 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.004 sec
  * ratio c/w:     1.000 speedup
  ANC optimizer:
- * wall-time:     0 d,  0 h,  0 min,  0.028 sec
- *  cpu-time:     0 d,  0 h,  0 min,  0.028 sec
+ * wall-time:     0 d,  0 h,  0 min,  0.035 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.035 sec
  * ratio c/w:     1.000 speedup
 
