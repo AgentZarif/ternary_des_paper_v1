@@ -1,0 +1,28 @@
+{
+  "method": "GFN2-xTB 6.7.1; ALPB(water); geometry optimization; Cu(II) doublet UHF=1",
+  "ligand_microstates_processed": 40,
+  "candidate_donor_site_count": 172,
+  "successful_aqua_complexes": 153,
+  "successful_chloride_complexes": 155,
+  "aqua_sites_retained": 151,
+  "chloride_sites_retained": 140,
+  "reference_species_successful": {
+    "reference_Cu_H2O4_2plus": true,
+    "reference_CuCl4_2minus": true,
+    "free_water": true,
+    "free_chloride": true
+  },
+  "reaction_aqua": "[Cu(H2O)4]2+ + L(q) -> [CuL(H2O)3](q+2) + H2O",
+  "reaction_chloride": "[CuCl4]2- + L(q) -> [CuLCl3](q-1) + Cl-",
+  "deltaE_formula_aqua": "E[CuL(H2O)3] + E[H2O] - E[Cu(H2O)4] - E[L]",
+  "deltaE_formula_chloride": "E[CuLCl3] + E[Cl-] - E[CuCl4] - E[L]",
+  "limitations": [
+    "The tetraaqua reference is a truncated four-coordinate Cu(II) model, not a complete aqueous hydration-shell model.",
+    "The two substitution reactions are balanced separately; their difference is not a concentration-dependent selectivity or equilibrium constant.",
+    "ALPB(water) omits explicit ionic strength, chloride activity, DES components, and water activity.",
+    "GFN2-xTB electronic energies omit thermal, entropic, and standard-state corrections.",
+    "Only monodentate O/N starting sites were screened; chelation and alternative coordination numbers were not exhaustively explored.",
+    "Lowest sampled gas-phase ligand conformers are starting structures, not proven global solution minima.",
+    "No extraction yield, experimental loading, or process performance is predicted."
+  ]
+}
