@@ -1,0 +1,62 @@
+{
+  "dataset_audit": {
+    "job_count": 189,
+    "ligand_identity_count": 16,
+    "microstate_count": 40,
+    "successful_jobs": 189,
+    "failed_jobs": 0,
+    "singleton_microstates": 12,
+    "multi_conformer_microstates": 28,
+    "conformer_count_distribution": {
+      "1": 12,
+      "2": 3,
+      "3": 1,
+      "4": 3,
+      "5": 3,
+      "6": 2,
+      "7": 4,
+      "8": 8,
+      "9": 3,
+      "10": 1
+    },
+    "median_runtime_seconds": 0.14,
+    "maximum_runtime_seconds": 0.884
+  },
+  "rarefaction": {
+    "method": "exhaustive enumeration of all k-subsets within each microstate",
+    "states_used": 28,
+    "states_omitted_as_singletons": 12,
+    "primary_metric": "mean subset range / full observed within-state range",
+    "k2_median_recovery_pct": 48.20175894333916,
+    "k4_median_recovery_pct": 84.74887428827962,
+    "k6_median_recovery_pct": 96.67580375396734,
+    "k6_q25_q75_pct": [
+      87.5296251565391,
+      97.77723729705731
+    ],
+    "caveat": "The denominator is the observed range of the generated sample, not a converged global conformational range."
+  },
+  "economic_feasibility": {
+    "fresh_medium_cost_usd_per_kg": 3.2155935565402394,
+    "bookkeeping_capacity_g_cu_per_kg_medium": 92.41132389917443,
+    "copper_benchmark_usd_per_kg": 9.0,
+    "variable_opex_usd_per_kg_cu": 1.5,
+    "minimum_loading_formula_g_per_kg": "1000 * c_medium * alpha / (P_Cu - c_op)",
+    "loss_ceiling_formula": "alpha_max = (P_Cu - c_op) / C1; finite solution requires alpha < alpha_max",
+    "scope": "conditional arithmetic from illustrative assumptions; not a measured process model",
+    "sensitivity_grid_cases": 304,
+    "finite_break_even_cases": 215,
+    "no_finite_break_even_cases": 89,
+    "median_finite_cycle_threshold": 13.0,
+    "maximum_finite_cycle_threshold": 8586,
+    "minimum_loading_at_5pct_loss_g_per_kg": 21.43729037693493,
+    "minimum_loading_at_8pct_loss_g_per_kg": 34.299664603095884,
+    "strict_inequality_note": "At the boundary itself the asymptotic cost equals the benchmark, so no finite cycle count reaches or beats it."
+  },
+  "claims_not_made": [
+    "No claim that the candidate composition is an experimentally validated deep eutectic solvent.",
+    "No claim of copper binding, extraction yield, or measured loading.",
+    "No global conformational convergence claim from at most ten generated conformers.",
+    "No probabilistic economic forecast from illustrative price, loss, loading, or OPEX inputs."
+  ]
+}
