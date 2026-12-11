@@ -1,6 +1,7 @@
 # Conformer Sampling and Conditional Reuse-Cost Analysis of a Proposed Choline Chloride–Glutaric Acid–Glycerol Medium
 
 **Hasanul H. Zarif**  
+Independent Researcher, Sylhet, Bangladesh  
 
 ## Abstract
 
@@ -28,9 +29,9 @@ The objectives of this work are therefore: (i) to generate and optimize a reprod
 
 The notional composition is 1 mol ChCl, 0.5 mol glutaric acid, and 1.5 mol glycerol. Using molar masses of 139.623, 132.115, and 92.094 g mol⁻¹, respectively, the mass associated with one nominal composition unit is
 
-\[
+$
  m_{\mathrm{unit}}=139.623+0.5(132.115)+1.5(92.094)=343.8215\ \mathrm{g}.
-\]
+$
 
 This is a compositional bookkeeping unit, not evidence of a discrete molecular complex or an experimentally established eutectic structure.
 
@@ -42,47 +43,47 @@ The generated geometries were optimized with GFN2-xTB using xTB version 6.7.1 [6
 
 For a given structure identity and fixed formal charge, the sampled energy span was defined as
 
-\[
+$
  \Delta E_{\mathrm{span}}=\max_i(E_i)-\min_i(E_i),
-\]
+$
 
-where the set of \(E_i\) values contains only the optimized conformers of that same input structure and charge state. Energies were converted from Hartree to kcal mol⁻¹ using 627.509474 kcal mol⁻¹ Hartree⁻¹. No absolute-energy comparison was made between different molecular identities or different formal charges. A span is undefined for a state with only one optimized conformer; such singleton states are excluded from the distributional statistics rather than being assigned a physically meaningful zero span.
+where the set of $E_i$ values contains only the optimized conformers of that same input structure and charge state. Energies were converted from Hartree to kcal mol⁻¹ using 627.509474 kcal mol⁻¹ Hartree⁻¹. No absolute-energy comparison was made between different molecular identities or different formal charges. A span is undefined for a state with only one optimized conformer; such singleton states are excluded from the distributional statistics rather than being assigned a physically meaningful zero span.
 
 ### 2.3. Calculation and data-integrity checks
 
-The GitHub Actions workflow records the xTB and RDKit versions, the requested conformer count, each job's input and optimized coordinates, job metadata, standard output and standard error, and a machine-readable run manifest. A separate analysis program checks, for every job, the return code, timeout flag, normal-termination message, geometry-optimization convergence marker, atom identity and order, finite coordinates, and consistency of the total energy and charge between job metadata and the result table. The analysis also calculates within-state relative energies and geometric descriptors. Heavy-atom RMSD is evaluated after rigid-body Kabsch alignment while preserving atom order; it is not symmetry-corrected. O–H···O contacts are counted using geometric distance and angle cutoffs and are not interpreted as hydrogen-bond energies.
+The GitHub Actions workflow records the xTB and RDKit versions, the requested conformer count, each job's input and optimized coordinates, job metadata, standard output and standard error, and a machine-readable run manifest. A separate analysis program checks, for every job, the return code, timeout flag, normal-termination message, geometry-optimization convergence marker, atom identity and order, finite coordinates, and consistency of the total energy and charge between job metadata and the result table. The analysis also calculates within-state relative energies and geometric descriptors. Heavy-atom RMSD is evaluated after rigid-body Kabsch alignment while preserving atom order; it is not symmetry-corrected. O···H–O contacts are counted using geometric distance and angle cutoffs and are not interpreted as hydrogen-bond energies.
 
 ### 2.4. Loss-aware solvent-reuse model
 
 The illustrative component-price assumptions are 2.00 USD kg⁻¹ for ChCl, 10.00 USD kg⁻¹ for glutaric acid, and 1.20 USD kg⁻¹ for glycerol. Applying these assumed prices to the mass fractions in the nominal composition gives a fresh-medium cost of
 
-\[
+$
  c_{\mathrm{med}}=3.2155936\ \mathrm{USD\ kg^{-1}}.
-\]
+$
 
 These are model inputs, not dated supplier quotations. A notional capacity of 92.411 g Cu kg⁻¹ medium follows if one mole of Cu is assigned per mole of the 0.5 mol glutaric-acid component per composition unit. This is only a bookkeeping ceiling under that specified stoichiometric assumption. It is not measured loading, demonstrated Cu coordination, or an estimate of actual extraction capacity.
 
-Let \(L\) denote the assumed Cu loading in kg Cu per kg medium per cycle, \(\alpha\) the fractional inventory loss per cycle, and \(c_{\mathrm{op}}\) the assumed variable operating cost in USD kg⁻¹ Cu. If the process is operated for \(N\) cycles and each cycle requires make-up of fraction \(\alpha\) of the initial medium inventory, the total make-up cost divided by total Cu processed is
+Let $L$ denote the assumed Cu loading in kg Cu per kg medium per cycle, $\alpha$ the fractional inventory loss per cycle, and $c_{\mathrm{op}}$ the assumed variable operating cost in USD kg⁻¹ Cu. If the process is operated for $N$ cycles and each cycle requires make-up of fraction $\alpha$ of the initial medium inventory, the total make-up cost divided by total Cu processed is
 
-\[
+$
  C_N=\frac{c_{\mathrm{med}}}{L}\left(\alpha+\frac{1-\alpha}{N}\right)+c_{\mathrm{op}}.
 \tag{1}
-\]
+$
 
-Defining \(C_1=c_{\mathrm{med}}/L\), the asymptotic cost as \(N\to\infty\) is
+Defining $C_1=c_{\mathrm{med}}/L$, the asymptotic cost as $N\to\infty$ is
 
-\[
+$
  C_\infty=\alpha C_1+c_{\mathrm{op}}.
 \tag{2}
-\]
+$
 
-For a chosen benchmark price \(P_{\mathrm{Cu}}\), a finite reuse-cycle break-even exists only if \(C_\infty<P_{\mathrm{Cu}}\). When this condition is satisfied, the minimum integer cycle count meeting or beating the benchmark is
+For a chosen benchmark price $P_{\mathrm{Cu}}$, a finite reuse-cycle break-even exists only if $C_\infty<P_{\mathrm{Cu}}$. When this condition is satisfied, the minimum integer cycle count meeting or beating the benchmark is
 
-\[
+$
  N^*=\left\lceil\frac{(1-\alpha)C_1}
  {P_{\mathrm{Cu}}-c_{\mathrm{op}}-\alpha C_1}\right\rceil.
 \tag{3}
-\]
+$
 
 The scenario table uses an illustrative copper benchmark of 9.00 USD kg⁻¹ and variable OPEX values of 0 or 1.50 USD kg⁻¹ Cu. The loading values are 92.411, 45, and 25 g Cu kg⁻¹ medium; the inventory-loss assumptions are 0%, 5%, and 8%. A grid of 19 loading-utilization levels (10–100% of the bookkeeping ceiling in 5-percentage-point increments) and 16 loss levels (0–15% in 1-percentage-point increments) was evaluated at the 9.00 USD kg⁻¹ benchmark and 1.50 USD kg⁻¹ OPEX. The loss and cost inputs are scenario variables, not measured process parameters.
 
@@ -124,15 +125,17 @@ The 12 singleton structures cannot contribute to a within-state span distributio
 
 At the nominal 1:0.5:1.5 composition and the assumed component prices, the calculated fresh-medium cost was 3.2156 USD kg⁻¹. Under the 1:1 Cu:glutaric-acid bookkeeping assumption, the notional capacity was 92.411 g Cu kg⁻¹ medium. The corresponding initial solvent cost per kg of Cu at this loading is 34.80 USD kg⁻¹ Cu.
 
-**Table 2.** Reuse-cost model outputs under illustrative assumptions. The benchmark is 9.00 USD kg⁻¹ Cu. Values are model outputs, not measured operating costs.
+\newpage
 
-| Scenario | Loading (g Cu kg⁻¹ medium) | Inventory loss per cycle | OPEX (USD kg⁻¹ Cu) | Initial solvent cost \(C_1\) | Asymptotic cost \(C_\infty\) | Minimum cycles \(N^*\) |
+**Table 2.** Reuse-cost model outputs under illustrative assumptions. Benchmark: 9.00 USD kg⁻¹ Cu. Loading is g Cu kg⁻¹ medium; loss is inventory loss per cycle; OPEX, $C_1$, and $C_\infty$ are USD kg⁻¹ Cu; $N^*$ is cycles. Values are model outputs, not measured operating costs.
+
+| Scenario | Loading | Loss | OPEX | $C_1$ | $C_\infty$ | $N^*$ |
 |---|---:|---:|---:|---:|---:|---:|
-| Idealized bookkeeping lower bound | 92.411 | 0% | 0.00 | 34.80 | 0.00 | 4 |
-| Full bookkeeping loading | 92.411 | 5% | 1.50 | 34.80 | 3.24 | 6 |
+| Idealized lower bound | 92.411 | 0% | 0.00 | 34.80 | 0.00 | 4 |
+| Full loading | 92.411 | 5% | 1.50 | 34.80 | 3.24 | 6 |
 | Intermediate loading | 45.000 | 5% | 1.50 | 71.46 | 5.07 | 18 |
-| Lower loading | 25.000 | 5% | 1.50 | 128.62 | 7.93 | 115 |
-| Lower loading, higher loss | 25.000 | 8% | 1.50 | 128.62 | 11.79 | No finite solution |
+| Low loading | 25.000 | 5% | 1.50 | 128.62 | 7.93 | 115 |
+| Low loading, high loss | 25.000 | 8% | 1.50 | 128.62 | 11.79 | No finite solution |
 
 The four-cycle result is an idealized lower bound: it assumes the full bookkeeping capacity, zero medium loss, and zero operating cost. With 5% inventory loss and 1.50 USD kg⁻¹ Cu OPEX, the model requires 6 cycles at the full bookkeeping loading, 18 cycles at 45 g kg⁻¹, and 115 cycles at 25 g kg⁻¹. At 25 g kg⁻¹ and 8% loss, the asymptotic model cost is 11.79 USD kg⁻¹ Cu, which remains above the chosen benchmark; therefore no finite reuse count meets the threshold.
 
