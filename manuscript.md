@@ -1,210 +1,203 @@
-# Critical Audit and Loss-Adjusted Techno-Economic Analysis of a Proposed Choline-Chloride–Glutaric-Acid–Glycerol Solvent for Copper Recovery
+# Conformer Sampling and Conditional Reuse-Cost Analysis of a Proposed Choline Chloride–Glutaric Acid–Glycerol Medium
 
-**Author:** Hasanul H. Zarif  
-**Affiliation:** To be completed by the author  
-**Manuscript type:** Computational-data audit and parametric process-economics study  
-**Version:** 0.4.0 (10 December 2026)
+**Hasanul H. Zarif**  
 
 ## Abstract
 
-Deep eutectic solvents (DESs) are being investigated for metal separation and recovery, including from waste printed circuit boards. Their use should not, however, be equated automatically with environmental benignity or practical process performance. This work critically audits a proposed choline chloride (ChCl)–glutaric acid–glycerol formulation, adds an exploratory gas-phase GFN2-xTB conformer screen for isolated ligand microstates, and develops a transparent cyclic solvent-cost model. The five-candidate Cu-binding energies and orbital gaps examined in the earlier draft remain transcribed baseline values because their original molecular geometries and calculation inputs were unavailable; they are not reproduced here. Separately, GitHub Actions executed 85 GFN2-xTB geometry optimizations across 40 explicit ligand-state entries from 16 screen-retained ligand identities. All 85 jobs returned successfully and were recorded as converged. The calculations used isolated gas-phase molecules without ALPB/GBSA solvent, and their energy differences are interpreted only within the same ligand identity and formal charge state. Among entries with at least two sampled conformers, the largest observed within-state energy span was 18.13 kcal mol⁻¹ for malic-acid monoanion; the sampling yielded only one to three conformers per entry and is not a thermodynamic ensemble. No Cu-containing complex, chloride competition, ligand-exchange free energy, or extraction free energy was calculated. Across the five earlier reported candidates, the gap-collapse descriptor has the same rank ordering as the free-ligand HOMO–LUMO gap (Spearman ρ = 1.00), while its rank correlation with the magnitude of the reported ALPB binding energy is 0.60; this selected data set is descriptive only. A negative reported solvent shift for glycerol (−15.22 kcal mol⁻¹) remains unresolved because matched original geometries are unavailable. A 2026 experimental and molecular-dynamics study of a different ChCl–malonic-acid DES reports predominantly chloride-driven [CuCl₄]²⁻ coordination and negligible direct coordination by malonic acid, illustrating why chloride competition must be represented before assigning a Cu-chelating role to an HBD. For a 1:0.5:1.5 ChCl:glutaric-acid:glycerol molar formulation, the illustrative fresh-solvent cost is 3.2156 USD kg⁻¹ and the 1:1 Cu:HBD bookkeeping capacity is 92.411 g Cu kg⁻¹ DES. Under selected loading, solvent-loss, and operating-cost assumptions, the reuse model gives break-even cycle counts from 4 to 115; the 25 g kg⁻¹ loading, 8% loss case does not reach the illustrative copper-price benchmark at any cycle count. These are sensitivity results, not verified market economics or measured process outcomes. The combined results improve computational traceability but do not establish glutaric acid as the operative Cu(II) chelator or demonstrate process viability.
+Deep eutectic solvents (DESs) are being investigated as media for metal separation, but a proposed formulation should not be treated as a validated DES or an effective extraction medium before its phase behaviour, metal speciation, and reuse performance are established. This study presents a reproducible computational pre-assessment and a loss-aware solvent-reuse cost model for a proposed choline chloride–glutaric acid–glycerol composition. A conformer workflow combining RDKit ETKDGv3 generation with GFN2-xTB geometry optimization (xTB 6.7.1) was executed for 40 explicitly encoded formal-charge structures across 16 molecular structure identities. Ten conformers per state were requested; the embedding and pruning stages yielded 1–10 structures per state and 189 optimizations in total. All 189 jobs completed with zero nonzero exits, timeouts, or raw-output consistency errors. Among the 28 states with more than one optimized conformer, the median sampled within-state energy span was 3.03 kcal mol⁻¹, the 90th percentile was 15.18 kcal mol⁻¹, and the maximum was 22.76 kcal mol⁻¹. These are gas-phase electronic-energy ranges within a fixed structure and formal charge, not conformational free energies or evidence of metal binding. No Cu complex, chloride competition, solvent-phase speciation, or extraction free energy was calculated. A separate cyclic cost model gives an illustrative fresh-medium cost of 3.2156 USD kg⁻¹ and a bookkeeping loading ceiling of 92.411 g Cu kg⁻¹ medium under a stated 1:1 Cu:glutaric-acid assumption. At 5% inventory loss per cycle, the model requires 6, 18, and 115 reuse cycles at assumed loadings of 92.411, 45, and 25 g Cu kg⁻¹, respectively; at 25 g kg⁻¹ and 8% loss, the selected benchmark cannot be reached at any cycle count. The results establish a reproducible ligand-geometry dataset and transparent economic thresholds, but do not demonstrate copper recovery or validate the proposed ternary mixture as a DES.
 
-**Keywords:** deep eutectic solvents; copper recovery; electronic waste; GFN2-xTB; ALPB; ligand-exchange thermodynamics; solvent reuse; techno-economic analysis.
+**Keywords:** deep eutectic solvents; copper recovery; conformer sampling; GFN2-xTB; reproducible computation; solvent reuse; techno-economic model.
 
 ---
 
 ## 1. Introduction
 
-Waste electrical and electronic equipment is a growing source of both recoverable metals and environmental contaminants. The *Global E-waste Monitor 2024* country profile reports that Bangladesh generated 367 kt of e-waste in 2022, corresponding to 2.2 kg per capita; the same profile lists formally collected e-waste as 0 kt. These figures describe the monitor's standardized estimates and should not be interpreted as a complete mass balance of every informal recycling stream [1]. Measurements from informal e-waste recycling shops in Dhaka have reported elevated metal concentrations in indoor dust and air, providing local evidence of occupational and environmental concerns [2].
+The recovery of metals from secondary resources is an important component of resource efficiency and circular-materials research. Deep eutectic solvents (DESs) have attracted interest because their compositions can be varied through combinations of hydrogen-bond acceptors and donors, creating media with tunable acidity, viscosity, water response, and metal-ion interactions [1,2]. Their use in separation processes is not determined by the component list alone. Metal speciation, the availability of coordinating anions, solvent composition, and process losses all affect the behaviour and economics of a DES-based process [2].
 
-DESs have attracted attention as alternative media for extraction and metal recovery. Reviews emphasize that DES behaviour depends on composition, water content, viscosity, acidity, and metal speciation, and that the label “deep eutectic solvent” does not by itself establish that a formulation is green, non-toxic, recyclable, or economically viable [3,4]. ChCl–carboxylic-acid systems also require stability assessment: esterification involving the carboxylic acid and the alcohol functionality of the cholinium component has been reported during thermal or long-term exposure [7]. This evidence motivates treating solvent loss and composition drift as explicit process variables rather than assuming perfect reuse.
+Choline chloride (ChCl) is a common hydrogen-bond acceptor in DES formulations. Carboxylic acids and polyols are frequently investigated as hydrogen-bond donors, and binary ChCl systems containing carboxylic acids or glycerol have substantial prior literature [1,3]. The present study concerns a proposed ternary composition containing ChCl, glutaric acid, and glycerol at a nominal molar ratio of 1:0.5:1.5. The available data do not include a phase diagram, differential-scanning-calorimetry measurement, or other experimental evidence that this exact ternary composition forms a deep eutectic phase. It is therefore referred to below as a *proposed medium* or *candidate formulation*, rather than as an experimentally validated DES.
 
-An earlier project draft proposed a ternary ChCl–glutaric-acid–glycerol mixture and ranked hydrogen-bond donors (HBDs) partly through GFN2-xTB/ALPB binding energies to an isolated Cu(II) ion. That approach raises a central speciation issue. In a ChCl-rich medium, chloride is present at substantial concentration and can be part of the metal's first coordination shell. A 2026 study of a *different* binary ChCl–malonic-acid DES reported stable \([\mathrm{CuCl}_4]^{2-}\) complexes, strong first-shell chloride coordination, and negligible direct Cu(II) interaction with malonic acid after leaching [11]. The result cannot be transferred quantitatively to the proposed ternary solvent, but it is a directly relevant warning against assuming that the carboxylic-acid HBD is necessarily the dominant Cu ligand.
+An important mechanistic question for ChCl-containing media is whether the organic donor directly coordinates the metal ion or whether chloride is the dominant ligand. This cannot be answered by calculating the interaction of an isolated metal ion with an isolated organic molecule alone. A 2026 experimental and molecular-dynamics study of a different binary ChCl–malonic-acid formulation reported a maximum Cu recovery of 89.5% under its own optimized conditions and identified chloride-rich Cu(II) coordination, with negligible direct coordination by malonic acid under the studied conditions [4]. Those results belong to that binary system and are not quantitatively transferable to the ternary formulation considered here; they do, however, demonstrate why chloride must be included in any future metal-speciation model. Separately, long-term and thermal degradation through esterification has been reported for ChCl–carboxylic-acid DES families, making solvent stability and inventory loss relevant to reuse economics [5].
 
-The present study has three deliberately limited aims: (i) audit the arithmetic and interpretation of the five-candidate Cu-binding data reported in the earlier draft; (ii) carry out an exploratory GFN2-xTB conformer screen on isolated ligand microstates, without treating it as a Cu-binding calculation; and (iii) replace the earlier idealized zero-loss reuse calculation with a transparent parametric model. It does **not** report new Cu-complex energies, balanced ligand-exchange free energies, experimental extraction yields, or a validated process design.
+Molecular conformer screening can help establish whether the isolated molecular inputs produce reproducible optimized geometries and whether a small number of starting structures adequately samples the conformational landscape. It cannot, by itself, predict the dominant protonation state in a DES, metal-binding selectivity, or extraction yield. The GFN2-xTB method provides a computationally efficient semiempirical approach for molecular structures [6], while ETKDG methods provide a reproducible route to generate starting conformers from molecular graphs [7]. Their use here is intentionally limited to isolated-molecule geometry analysis.
 
-## 2. Data and methods
+The objectives of this work are therefore: (i) to generate and optimize a reproducible set of isolated-molecule structures across explicitly encoded formal-charge states; (ii) to quantify the achieved conformer sampling and the distribution of within-state electronic-energy spans without ranking unlike molecules or charge states; and (iii) to derive transparent solvent-reuse cost thresholds under explicitly stated, illustrative assumptions. The paper does not claim an optimized extraction recipe, demonstrate Cu(II) complex formation, or establish process performance.
 
-### 2.1 Provenance and limits of the reported quantum-chemical data
+## 2. Computational and economic methods
 
-The five-candidate table reproduced in Section 3 was supplied in the earlier project draft. It contains gas-phase and ALPB binding energies, free-ligand and complex HOMO–LUMO gaps, and an oxygen-only proximity count described there as denticity. The raw XYZ coordinates, conformer files, xTB logs, exact software version, optimization settings, and input charge/spin files were not present in the material available for this revision. Consequently:
+### 2.1. Definition of the proposed composition
 
-1. the listed electronic energies and gaps are **reported baseline values**, not recalculated or independently reproduced results;
-2. the reported O-only proximity count is not a validated denticity assignment;
-3. no value in the table is used as proof of extraction performance or selectivity in a bulk DES; and
-4. the new GFN2-xTB calculations described in Section 3.2 are a separate, ligand-only gas-phase conformer screen. They do not reproduce the earlier Cu-binding table or validate its energies.
-
-The method references are distinguished carefully. The 2017 Grimme–Bannwarth–Shushkov paper is the GFN1-xTB reference [8]. The GFN2-xTB method is described by Bannwarth, Ehlert, and Grimme (2019) [9], while the ALPB implicit-solvation model is described by Ehlert and co-workers (2021) [10]. A calculation described as GFN2-xTB/ALPB should cite the latter two method papers, not use the 2017 GFN1-xTB paper as its GFN2 citation.
-
-### 2.2 Arithmetic diagnostics
-
-For each reported candidate, the solvent shift and gap-collapse quantity are recalculated as
+The notional composition is 1 mol ChCl, 0.5 mol glutaric acid, and 1.5 mol glycerol. Using molar masses of 139.623, 132.115, and 92.094 g mol⁻¹, respectively, the mass associated with one nominal composition unit is
 
 \[
-\Delta\Delta E_{\mathrm{solv}} = \Delta E_{\mathrm{ALPB}}-\Delta E_{\mathrm{gas}},
-\qquad
-\Delta E_{\mathrm{gap}}=E_{\mathrm{gap,free}}-E_{\mathrm{gap,complex}}.
+ m_{\mathrm{unit}}=139.623+0.5(132.115)+1.5(92.094)=343.8215\ \mathrm{g}.
 \]
 
-Spearman rank correlations are calculated across the five reported finalists. Because the candidates were selected in a prior screening and \(n=5\), these statistics are descriptive only; they are not treated as inferential evidence of a general relationship. The software records the correlations but does not compute or emphasize p-values for this selected, very small data set.
+This is a compositional bookkeeping unit, not evidence of a discrete molecular complex or an experimentally established eutectic structure.
 
-### 2.3 Parametric cyclic techno-economic model
+### 2.2. Conformer generation and GFN2-xTB optimization
 
-The assumed formulation is 1 mol ChCl : 0.5 mol glutaric acid : 1.5 mol glycerol. With molar masses \(M_{\mathrm{ChCl}}=139.623\), \(M_{\mathrm{GA}}=132.115\), and \(M_{\mathrm{Gly}}=92.094\) g mol\(^{-1}\), the formula-unit mass is
+The computational dataset contains 40 explicitly encoded formal-charge structures across 16 molecular structure identities. The formal-charge labels describe the structures supplied to the calculation; they are not predictions of solution pKa values or of the dominant species in the proposed medium. Candidate geometries were generated using RDKit 2026.09.3 and its ETKDGv3 distance-geometry procedure [7]. Where available, MMFF94s was used for preliminary geometry cleanup; UFF was used when MMFF94s parameters were unavailable. Up to ten conformers were requested for each formal-charge structure.
+
+The generated geometries were optimized with GFN2-xTB using xTB version 6.7.1 [6]. Formal molecular charges were taken from the input structures, and the calculations used UHF = 0. The calculations were isolated-molecule, gas-phase geometry optimizations: no implicit solvent model, counterions, explicit ChCl, glycerol matrix, water, or copper species were included. The calculations did not include vibrational corrections, thermal corrections, configurational entropy, or Boltzmann population estimates.
+
+For a given structure identity and fixed formal charge, the sampled energy span was defined as
 
 \[
-m_{\mathrm{unit}}=M_{\mathrm{ChCl}}+0.5M_{\mathrm{GA}}+1.5M_{\mathrm{Gly}}=343.8215\ \mathrm{g}.
+ \Delta E_{\mathrm{span}}=\max_i(E_i)-\min_i(E_i),
 \]
 
-Illustrative component-price inputs are 2.00, 10.00, and 1.20 USD kg\(^{-1}\) for ChCl, glutaric acid, and glycerol, respectively. They are user-selected scenario assumptions; no dated supplier quotations are supplied. The resulting fresh-solvent cost is
+where the set of \(E_i\) values contains only the optimized conformers of that same input structure and charge state. Energies were converted from Hartree to kcal mol⁻¹ using 627.509474 kcal mol⁻¹ Hartree⁻¹. No absolute-energy comparison was made between different molecular identities or different formal charges. A span is undefined for a state with only one optimized conformer; such singleton states are excluded from the distributional statistics rather than being assigned a physically meaningful zero span.
+
+### 2.3. Calculation and data-integrity checks
+
+The GitHub Actions workflow records the xTB and RDKit versions, the requested conformer count, each job's input and optimized coordinates, job metadata, standard output and standard error, and a machine-readable run manifest. A separate analysis program checks, for every job, the return code, timeout flag, normal-termination message, geometry-optimization convergence marker, atom identity and order, finite coordinates, and consistency of the total energy and charge between job metadata and the result table. The analysis also calculates within-state relative energies and geometric descriptors. Heavy-atom RMSD is evaluated after rigid-body Kabsch alignment while preserving atom order; it is not symmetry-corrected. O–H···O contacts are counted using geometric distance and angle cutoffs and are not interpreted as hydrogen-bond energies.
+
+### 2.4. Loss-aware solvent-reuse model
+
+The illustrative component-price assumptions are 2.00 USD kg⁻¹ for ChCl, 10.00 USD kg⁻¹ for glutaric acid, and 1.20 USD kg⁻¹ for glycerol. Applying these assumed prices to the mass fractions in the nominal composition gives a fresh-medium cost of
 
 \[
-c_{\mathrm{DES}}=\frac{\sum_i m_i p_i}{m_{\mathrm{unit}}}=3.2156\ \mathrm{USD\ kg^{-1}\ DES}.
+ c_{\mathrm{med}}=3.2155936\ \mathrm{USD\ kg^{-1}}.
 \]
 
-Assuming one mole Cu per mole HBD solely for a bookkeeping upper-bound calculation gives
+These are model inputs, not dated supplier quotations. A notional capacity of 92.411 g Cu kg⁻¹ medium follows if one mole of Cu is assigned per mole of the 0.5 mol glutaric-acid component per composition unit. This is only a bookkeeping ceiling under that specified stoichiometric assumption. It is not measured loading, demonstrated Cu coordination, or an estimate of actual extraction capacity.
+
+Let \(L\) denote the assumed Cu loading in kg Cu per kg medium per cycle, \(\alpha\) the fractional inventory loss per cycle, and \(c_{\mathrm{op}}\) the assumed variable operating cost in USD kg⁻¹ Cu. If the process is operated for \(N\) cycles and each cycle requires make-up of fraction \(\alpha\) of the initial medium inventory, the total make-up cost divided by total Cu processed is
 
 \[
-L_{\mathrm{stoich}}=\frac{0.5M_{\mathrm{Cu}}}{m_{\mathrm{unit}}}
-=0.092411\ \mathrm{kg\ Cu\ kg^{-1}\ DES}
-=92.411\ \mathrm{g\ Cu\ kg^{-1}\ DES}.
+ C_N=\frac{c_{\mathrm{med}}}{L}\left(\alpha+\frac{1-\alpha}{N}\right)+c_{\mathrm{op}}.
+\tag{1}
 \]
 
-This is not an experimentally demonstrated capacity and does not establish that the HBD is the Cu-binding species. Let \(L_{\mathrm{eff}}\) be the assumed Cu recovered per kg DES per cycle, \(\alpha\in[0,1)\) the fractional make-up loss per reuse cycle, and \(c_{\mathrm{op}}\) the assumed variable operating cost in USD kg\(^{-1}\) Cu. The first-cycle solvent cost per kg Cu is
+Defining \(C_1=c_{\mathrm{med}}/L\), the asymptotic cost as \(N\to\infty\) is
 
 \[
-C_1=\frac{c_{\mathrm{DES}}}{L_{\mathrm{eff}}},
+ C_\infty=\alpha C_1+c_{\mathrm{op}}.
+\tag{2}
 \]
 
-where \(L_{\mathrm{eff}}\) is expressed in kg Cu per kg DES. If each subsequent cycle requires make-up equal to fraction \(\alpha\) of the initial DES inventory, the cumulative make-up cost after \(N\) cycles is \(c_{\mathrm{DES}}[1+(N-1)\alpha]\), and total Cu recovered is \(NL_{\mathrm{eff}}\). Thus,
+For a chosen benchmark price \(P_{\mathrm{Cu}}\), a finite reuse-cycle break-even exists only if \(C_\infty<P_{\mathrm{Cu}}\). When this condition is satisfied, the minimum integer cycle count meeting or beating the benchmark is
 
 \[
-C_{\mathrm{eff}}(N)=C_1\left(\alpha+\frac{1-\alpha}{N}\right)+c_{\mathrm{op}}.
+ N^*=\left\lceil\frac{(1-\alpha)C_1}
+ {P_{\mathrm{Cu}}-c_{\mathrm{op}}-\alpha C_1}\right\rceil.
+\tag{3}
 \]
 
-The asymptotic cost floor is
+The scenario table uses an illustrative copper benchmark of 9.00 USD kg⁻¹ and variable OPEX values of 0 or 1.50 USD kg⁻¹ Cu. The loading values are 92.411, 45, and 25 g Cu kg⁻¹ medium; the inventory-loss assumptions are 0%, 5%, and 8%. A grid of 19 loading-utilization levels (10–100% of the bookkeeping ceiling in 5-percentage-point increments) and 16 loss levels (0–15% in 1-percentage-point increments) was evaluated at the 9.00 USD kg⁻¹ benchmark and 1.50 USD kg⁻¹ OPEX. The loss and cost inputs are scenario variables, not measured process parameters.
 
-\[
-C_\infty=\alpha C_1+c_{\mathrm{op}}.
-\]
+## 3. Results
 
-For an illustrative copper benchmark \(P_{\mathrm{Cu}}\), the strict loss ceiling is
+### 3.1. Conformer sampling and optimization completion
 
-\[
-\alpha_{\max}=\frac{P_{\mathrm{Cu}}-c_{\mathrm{op}}}{C_1}.
-\]
+The expanded workflow requested up to ten conformers for each of 40 formal-charge structures and produced 189 optimized geometries. The achieved sample size varied because the conformer-generation and pruning stage did not return ten distinct starting structures for every input. Twelve states produced one conformer, three produced two, one produced three, three produced four, three produced five, two produced six, four produced seven, eight produced eight, three produced nine, and one produced ten. Thus, 28 of the 40 states had at least two optimized conformers, while 12 remained singletons.
 
-When \(C_\infty<P_{\mathrm{Cu}}\), the smallest integer cycle count for which the modelled cost is at or below the benchmark is
+All 189 xTB jobs returned code zero, were not marked as timed out, and were marked as converged by the pipeline. The independent raw-output check also found the normal-termination and geometry-convergence markers and verified matching input/output atom identities and consistency between the job metadata and aggregate CSV. It reported 189 jobs audited, 189 passing, and zero errors or warnings. The median optimization runtime recorded in the job table was 0.122 s; the maximum was 0.724 s. These execution metrics describe this computational workflow on its hosted environment and are not a measure of scientific accuracy.
 
-\[
-N^*=\left\lceil\frac{(1-\alpha)C_1}
-{P_{\mathrm{Cu}}-c_{\mathrm{op}}-\alpha C_1}\right\rceil.
-\]
+**Table 1.** Achieved conformer sample size across 40 formal-charge structures.
 
-If \(C_\infty\ge P_{\mathrm{Cu}}\), no finite cycle count reaches the benchmark. The code includes explicit input validation and this boundary condition.
+| Optimized conformers per structure | Number of structures | Number of xTB jobs |
+|---:|---:|---:|
+| 1 | 12 | 12 |
+| 2 | 3 | 6 |
+| 3 | 1 | 3 |
+| 4 | 3 | 12 |
+| 5 | 3 | 15 |
+| 6 | 2 | 12 |
+| 7 | 4 | 28 |
+| 8 | 8 | 64 |
+| 9 | 3 | 27 |
+| 10 | 1 | 10 |
+| **Total** | **40** | **189** |
 
-The numerical scenarios use \(P_{\mathrm{Cu}}=9.00\) USD kg\(^{-1}\), loadings of 92.411, 45, and 25 g Cu kg\(^{-1}\) DES, loss fractions of 0%, 5%, and 8%, and OPEX of 0 or 1.50 USD kg\(^{-1}\) Cu. These values are **illustrative sensitivity inputs**, not current market quotations or measured operating values. In particular, the 5% and 8% loss values are not claimed to be universal esterification rates; published degradation work establishes a stability concern but does not justify treating one fixed loss fraction as universal [7].
+### 3.2. Within-state electronic-energy spans
 
-### 2.4 Computational support code and GFN2-xTB protocol
+The energy-span distribution was calculated only for the 28 formal-charge structures with at least two optimized conformers. The median observed span was 3.03 kcal mol⁻¹, the 75th percentile was 6.21 kcal mol⁻¹, the 90th percentile was 15.18 kcal mol⁻¹, and the maximum was 22.76 kcal mol⁻¹. These values describe the range of electronic energies among the conformers actually sampled; they are not estimates of conformational free-energy differences. In particular, the largest observed range may reflect incomplete sampling of higher-energy starting structures rather than a converged description of a conformational ensemble.
 
-The reproducible workflow contains the analytical model, reported-data audit, preliminary candidate-flag filter, RDKit conformer generation, and a batch GFN2-xTB execution stage. For the new ligand-only screen, RDKit ETKDGv3 was used to generate candidate geometries, followed by MMFF94s optimization where parameters were available and UFF otherwise. Three conformers were requested per explicit ligand-state SMILES; RDKit pruning and embedding outcomes resulted in one to three structures for each state. The workflow then ran GFN2-xTB 6.7.1 geometry optimizations with the formal molecular charge encoded by the SMILES state and UHF = 0. No ALPB or GBSA solvent model was used. The recorded energy spread for each state is the maximum minus minimum optimized electronic energy among the sampled conformers of that same ligand identity and formal charge state. No cross-ligand or cross-charge energy ranking is performed.
+The 12 singleton structures cannot contribute to a within-state span distribution. Assigning them a value of zero would conflate “only one structure was generated” with “no alternative conformations exist,” so they were omitted from the distributional statistics. Figure 1 therefore displays only states with two or more optimized conformers. The median state-level pairwise heavy-atom RMSD was 1.14 Å (interquartile range 1.00–1.28 Å), using fixed atom indexing and no symmetry correction. This supports the conclusion that the generated structures include geometrically distinct conformers, while the numerical RMSD remains dependent on atom mapping and should not be interpreted as a universal measure of molecular flexibility. The observed variation motivates improved sampling and structure-level validation before any selected geometry is used in a more complex physical model.
 
-The microstate labels (neutral, monoanion, and dianion) describe the specific structures encoded in the supplied SMILES. They are not a prediction of the dominant species in the DES: the formulation's acidity, water content, temperature, and ion activities were not modelled. The calculations are geometry-optimization jobs, not a conformational free-energy calculation; no vibrational/thermal corrections or Boltzmann populations were computed. A single conformer in a state cannot establish conformational uniqueness, and the limited one-to-three conformers per state are not an exhaustive search.
+![Figure 1. Within-state energy spans](ternary_des_paper_v1/results/paper_analysis/figures/within_state_energy_spans.png)
 
-The original draft's proposed end-to-end QM stage was not retained as a validated Cu-binding workflow. Its runner evaluated a complex and an isolated Cu(II) reference but passed zero for the free-ligand energy, did not calculate a balanced ligand-exchange cycle, and discarded the computed intermediate. Its output therefore could not support the reported binding energies. The new xTB stage fixes the narrower software-execution gap for isolated ligand geometries only; it does not fix the absent Cu-complex reference protocol. A Cu-containing study still requires chemically defensible coordination structures, chloride-containing reference species, justified protonation and spin states, balanced reactions, and a solvent/speciation treatment appropriate to the DES.
+**Figure 1.** Observed GFN2-xTB electronic-energy spans for the 28 multi-conformer microstates. Singleton states are omitted because a within-state span is not estimable from one geometry. Each bar is restricted to conformers of the same molecular identity and formal charge; the spans are sampling ranges, not free-energy differences.
 
-## 3. Results and discussion
+### 3.3. Reuse-cost thresholds
 
-### 3.1 Audit of the five reported quantum-chemical candidates
+At the nominal 1:0.5:1.5 composition and the assumed component prices, the calculated fresh-medium cost was 3.2156 USD kg⁻¹. Under the 1:1 Cu:glutaric-acid bookkeeping assumption, the notional capacity was 92.411 g Cu kg⁻¹ medium. The corresponding initial solvent cost per kg of Cu at this loading is 34.80 USD kg⁻¹ Cu.
 
-**Table 1.** Values transcribed from the earlier draft and arithmetic diagnostics recalculated in this work. They are not new xTB results.
+**Table 2.** Reuse-cost model outputs under illustrative assumptions. The benchmark is 9.00 USD kg⁻¹ Cu. Values are model outputs, not measured operating costs.
 
-| Candidate | Reported gas binding energy (kcal mol\(^{-1}\)) | Reported ALPB binding energy (kcal mol\(^{-1}\)) | Recalculated solvent shift (kcal mol\(^{-1}\)) | Reported free gap (eV) | Reported complex gap (eV) | Recalculated gap collapse (eV) |
+| Scenario | Loading (g Cu kg⁻¹ medium) | Inventory loss per cycle | OPEX (USD kg⁻¹ Cu) | Initial solvent cost \(C_1\) | Asymptotic cost \(C_\infty\) | Minimum cycles \(N^*\) |
 |---|---:|---:|---:|---:|---:|---:|
-| Glutaric acid | -198.69 | -175.26 | +23.43 | 7.40 | 1.45 | 5.95 |
-| Glycerol | -158.23 | -173.45 | **-15.22** | 8.22 | 1.73 | 6.49 |
-| Iminodiacetic acid | -200.33 | -170.40 | +29.93 | 6.26 | 0.94 | 5.32 |
-| Mandelic acid | -220.56 | -166.11 | +54.45 | 6.24 | 1.04 | 5.20 |
-| Citric acid | -209.63 | -159.41 | +50.22 | 7.06 | 1.25 | 5.81 |
+| Idealized bookkeeping lower bound | 92.411 | 0% | 0.00 | 34.80 | 0.00 | 4 |
+| Full bookkeeping loading | 92.411 | 5% | 1.50 | 34.80 | 3.24 | 6 |
+| Intermediate loading | 45.000 | 5% | 1.50 | 71.46 | 5.07 | 18 |
+| Lower loading | 25.000 | 5% | 1.50 | 128.62 | 7.93 | 115 |
+| Lower loading, higher loss | 25.000 | 8% | 1.50 | 128.62 | 11.79 | No finite solution |
 
-The glycerol solvent shift is negative, whereas those of the four acids are positive. This discrepancy should trigger a geometry-resolved check. It does **not**, by itself, prove that conformational switching occurred: that diagnosis requires access to the gas and ALPB geometries and consistent single-point calculations on matched structures. Without those structures and energies, the cause remains unresolved.
+The four-cycle result is an idealized lower bound: it assumes the full bookkeeping capacity, zero medium loss, and zero operating cost. With 5% inventory loss and 1.50 USD kg⁻¹ Cu OPEX, the model requires 6 cycles at the full bookkeeping loading, 18 cycles at 45 g kg⁻¹, and 115 cycles at 25 g kg⁻¹. At 25 g kg⁻¹ and 8% loss, the asymptotic model cost is 11.79 USD kg⁻¹ Cu, which remains above the chosen benchmark; therefore no finite reuse count meets the threshold.
 
-The reported gap-collapse values have the same rank ordering as the free-ligand gaps across these five rows (\(\rho=1.00\)); the rank correlation with the absolute ALPB energy is 0.60. The gap-collapse descriptor therefore adds no independent ranking information within this particular selected table beyond the free-gap ordering. This observation is a warning against using the descriptor as an independent measure of Cu–ligand bond strength. It is not a general theorem about frontier-orbital gaps, nor does it establish a causal relation.
+Across the 304 combinations in the loading-loss grid, 215 have a finite break-even reuse count and 89 do not, at the fixed 9.00 USD kg⁻¹ Cu benchmark and 1.50 USD kg⁻¹ Cu OPEX. Among the finite cases, the median threshold is 13 cycles; the range is 5 to 8,586 cycles. The upper extreme occurs where the modelled asymptotic cost approaches the benchmark from below, so the cycle count becomes very large. Figure 2 displays this sensitivity on a logarithmic cycle scale, and Figure 3 shows the five named scenarios as cost trajectories. This grid is a mathematical sensitivity study: it does not estimate the real inventory loss, achievable loading, or market value for the proposed formulation.
 
-The earlier table's O-only cutoff also cannot establish true denticity. Nitrogen-containing ligands may coordinate through N as well as O, and O/N proximity should be reviewed against the ligand's protonation state, orbital/electronic structure, and optimized geometry. The revised code makes this limitation explicit and reports heteroatom contacts rather than claiming to infer denticity from a distance cutoff.
+![Figure 2. Reuse-cycle sensitivity over loading and loss assumptions](ternary_des_paper_v1/results/paper_analysis/figures/tea_break_even_sensitivity.png)
 
-### 3.2 Exploratory GFN2-xTB conformer screen of isolated ligand microstates
+**Figure 2.** Minimum reuse cycles required to reach the illustrative 9.00 USD kg⁻¹ Cu benchmark across the loading-utilization and inventory-loss grid. The colour scale is logarithmic because finite thresholds range from 5 to 8,586 cycles. The loading-utilization denominator is the glutaric-acid-based bookkeeping ceiling defined in Section 2.4; crosses indicate cases with no finite threshold.
 
-The automated GitHub Actions workflow ran GFN2-xTB 6.7.1 optimizations for 40 ligand-state entries drawn from 16 screen-retained ligand identities. The explicit structures covered the neutral, monoanionic, and/or dianionic SMILES states available for each candidate; neutral glycerol and urea were represented only in their neutral forms. Three conformers were requested per state, but ETKDGv3 embedding and RMS pruning produced a variable sample: 17 state entries had three conformers, 11 had two, and 12 had one. This yielded 85 xTB geometry optimizations. The manifest records 85 successful jobs, zero failed jobs, zero timed-out jobs, and zero state-generation failures; each job was marked as a completed optimization. The full metadata, input coordinates, xTB stdout/stderr, optimized coordinates, and ancillary xTB files are preserved under `ternary_des_paper_v1/results/xtb_jobs/`.
+![Figure 3. Conditional reuse-cost trajectories](ternary_des_paper_v1/results/tea_cost_scenarios.png)
 
-All calculations used isolated gas-phase molecules with no ALPB/GBSA solvent. The energies are therefore not solution-phase ligand energies and do not describe the ChCl–glutaric-acid–glycerol liquid. The only reported comparison is the conformer-energy span within a fixed ligand identity and fixed formal charge state. Table 2 lists the five largest observed spans. The largest sampled span was 18.13 kcal mol⁻¹ for malic-acid monoanion, followed by 8.40 kcal mol⁻¹ for citric-acid monoanion. Among the 28 state entries with at least two conformers, the median span was 1.14 kcal mol⁻¹. The 12 single-conformer entries have a formally zero span in the summary file only because no within-state comparison is possible for a singleton; they do not show that those molecules have no accessible alternative conformations.
+**Figure 3.** Modelled solvent-plus-variable-OPEX cost as a function of reuse cycles for the five cases in Table 2. Both axes are logarithmic; the dashed horizontal line is the illustrative copper-price benchmark. Scenario E approaches an asymptote above the benchmark, while the other scenarios cross it at the cycle counts listed in Table 2.
 
-**Table 2.** Five largest sampled within-state GFN2-xTB conformer-energy spans. Each span is calculated only among conformers of the same ligand and same formal charge state; it must not be used to compare different ligands or protonation states.
+## 4. Discussion
 
-| Ligand microstate | Conformers optimized | Sampled energy span (kcal mol⁻¹) |
-|---|---:|---:|
-| Malic acid, monoanion | 3 | 18.13 |
-| Citric acid, monoanion | 3 | 8.40 |
-| Tartaric acid, dianion | 3 | 6.33 |
-| Malic acid, dianion | 3 | 6.17 |
-| Glutaric acid, monoanion | 3 | 5.11 |
+### 4.1. What the molecular calculations establish
 
-These results show that the sampled starting geometries can relax to minima with appreciably different electronic energies for some fixed microstates. They do not show which protonation state is populated in the DES, which ligand binds Cu(II), or whether the conformers are thermally populated in solution. The high spans, particularly for malic-acid monoanion, are a reason to increase conformer sampling and inspect the corresponding optimized structures before using any single optimized geometry in a metal-complex calculation. The new screen is thus a reproducible geometry-screening result, not evidence of Cu extraction or a candidate-ligand ranking.
+The computational result is a reproducible set of isolated-molecule optimized geometries with complete job-level records. The use of a fixed formal charge for each within-state comparison prevents an invalid interpretation in which absolute energies from different charge states are directly subtracted. Likewise, the conformer-span statistic is restricted to one molecular identity and one formal charge. These controls make the reported energy ranges interpretable as a property of the sampled geometry set rather than as a ranking of unlike chemical species.
 
-### 3.3 Metal speciation in ChCl-containing solvents
+The energy spans are not solution-phase conformational free energies. No solvent stabilization, counterion effect, temperature-dependent population, or vibrational contribution was evaluated. The formal-charge structures are input models, not predictions of the composition's acid-base equilibrium. For those reasons, the conformer screen cannot identify a dominant species in the proposed medium or establish its interaction with Cu(II). The nonuniform conformer counts are also important: a state with a single optimized structure has no measured within-state span, and the observed span for a state with multiple structures is only the range of the sampled set. Across the 28 multi-conformer structures, the number of conformers and the observed energy span were positively rank-correlated (Spearman ρ = 0.655). This is interpreted only as a sampling-count diagnostic: the maximum-minus-minimum range is expected to grow as more structures are sampled, so the correlation is not evidence that a particular molecule is intrinsically less stable.
 
-The largest interpretive problem is the use of an isolated Cu(II) ion as the sole binding reference for a ChCl-containing solvent. Bare-ion association energies are strongly affected by electrostatics and do not directly represent the free energy of ligand exchange in a medium containing water, chloride, and competing solvent components. In 2026, Bedrodian, Karimi, and Esmailzadeh reported experimental and molecular-dynamics evidence for stable \([\mathrm{CuCl}_4]^{2-}\) formation in a ChCl–malonic-acid DES, with chloride making the dominant first-shell contribution and malonic acid interacting only weakly with Cu(II) [11]. This is a different HBD and formulation, so it does not determine speciation in ChCl–glutaric-acid–glycerol. It does establish that chloride competition is a material hypothesis that cannot be omitted.
+The software validation result should also be interpreted narrowly. A zero exit code, a convergence marker, and consistent files establish that the requested geometry-optimization jobs ran to completion and that the data are internally traceable. These checks do not validate the GFN2-xTB approximation for every chemical environment, demonstrate that the lowest sampled geometry is the global minimum, or establish agreement with experimental structure or energy measurements.
 
-Accordingly, the earlier ranking of glutaric acid as the “best Cu chelator” is not retained. At most, the reported table makes it a candidate for further investigation in a formulation where acidity, hydrogen-bond-network structure, viscosity, and metal speciation may all matter. Establishing a metal-binding role would require balanced exchange calculations and/or experiments that compare chloride-containing Cu species with the relevant HBD-containing complexes under the same medium and protonation conditions.
+### 4.2. Why isolated-ligand energies do not establish copper coordination
 
-### 3.4 Loss-adjusted solvent-reuse scenarios
+Copper coordination in a ChCl-containing medium is a multicomponent speciation problem. Chloride, water, the organic components, and their protonation states can all affect the coordination environment. The 2026 ChCl–malonic-acid study provides direct evidence, for that specific binary system, of chloride-rich Cu(II) coordination and weak direct malonic-acid contribution [4]. It is therefore not scientifically justified to interpret an isolated-organic-molecule energy span as an indicator of Cu-binding strength or as evidence that a hydrogen-bond donor is the primary coordinating ligand.
 
-**Table 3.** Analytical results from the closed-form model. All component prices, copper benchmark, loading levels, losses, and OPEX values are illustrative inputs rather than measured or quoted process data.
+The present manuscript intentionally does not report new Cu-binding energies. The 2026 ChCl–malonic-acid report provides a useful mechanistic comparator, but it does not remove the need to characterize the glutaric-acid/glycerol-containing formulation independently. A meaningful future metal-speciation calculation would need balanced chemical transformations and reference states that include the relevant chloride-containing species, appropriate protonation states, charge balance, spin-state treatment, and a solvent model consistent with the medium. Such calculations would also require validation against independent structural or spectroscopic evidence. Until these pieces are available, neither metal-binding mechanism nor extraction performance is established.
 
-| Scenario | Loading (g Cu kg\(^{-1}\) DES) | Loss per cycle | OPEX (USD kg\(^{-1}\) Cu) | \(C_1\) (USD kg\(^{-1}\) Cu) | Strict loss ceiling (%) | \(C_{\mathrm{eff}}(4)\) | \(C_{\mathrm{eff}}(20)\) | \(C_\infty\) | Break-even cycles \(N^*\) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| A: idealized stoichiometric lower bound | 92.411 | 0% | 0.00 | 34.80 | 25.86 | 8.70 | 1.74 | 0.00 | 4 |
-| B: stoichiometric loading | 92.411 | 5% | 1.50 | 34.80 | 21.55 | 11.50 | 4.89 | 3.24 | 6 |
-| C: moderate loading | 45.000 | 5% | 1.50 | 71.46 | 10.50 | 22.04 | 8.47 | 5.07 | 18 |
-| D: low loading | 25.000 | 5% | 1.50 | 128.62 | 5.83 | 38.48 | 14.04 | 7.93 | 115 |
-| E: low loading, higher loss | 25.000 | 8% | 1.50 | 128.62 | 5.83 | 41.37 | 17.71 | 11.79 | No finite solution |
+### 4.3. Interpretation of the reuse-cost model
 
-The idealized four-cycle result follows only when the assumed capacity is fully realized and solvent loss and operating cost are both zero. Under the model's selected 25 g kg\(^{-1}\) loading, 5% loss, and 1.50 USD kg\(^{-1}\) OPEX assumptions, the cost approaches 7.93 USD kg\(^{-1}\) Cu and reaches the 9.00 USD kg\(^{-1}\) benchmark at 115 cycles. Raising the assumed loss to 8% lifts the asymptotic cost to 11.79 USD kg\(^{-1}\), above the benchmark, so no number of cycles can meet it. These calculations identify which assumed variables dominate the result; they do not show that the system achieves these loadings, losses, or operating costs.
+The model isolates two variables that strongly affect the solvent contribution to unit metal cost: the effective loading per cycle and the fraction of solvent inventory that must be replaced. It shows why a high theoretical loading does not by itself guarantee economic performance. At low loading, the initial solvent cost per kg Cu increases; when inventory loss is also high, the asymptotic cost floor can exceed the benchmark, making additional reuse cycles ineffective within the model.
 
-The model is intentionally simple. It omits solvent inventory financing, discounting, fixed capital, labour, water management, impurity removal, separation and purification losses, corrosion, waste treatment, process heat integration, and changes in solvent composition other than the single make-up fraction. It should therefore be read as a solvent-cost sensitivity model, not a complete techno-economic assessment.
+The model is not a complete techno-economic analysis. It omits capital costs, financing, labour, heat and electricity, solvent purification, water management, impurity accumulation, product recovery losses, waste treatment, solvent composition drift, and time value of money. It also assumes a constant loading and loss fraction across cycles. The selected component prices, copper benchmark, and OPEX are assumptions rather than current quotations or measured operating data. Consequently, the computed cycle counts are conditional thresholds, not forecasts.
 
-## 4. Limitations and requirements for a stronger study
+The 2019 report of degradation in ChCl–carboxylic-acid solvent families further supports treating long-term composition stability as a variable requiring direct measurement [5]. It does not justify adopting a universal 5% or 8% loss rate for this ternary composition. Those percentages are used only to show how the mathematical model responds to different inventory-loss assumptions.
 
-1. **The earlier Cu-binding table remains unverified.** Its original geometries, input decks, xTB logs, and calculation settings were not supplied. The new calculations do not reproduce those Cu-binding energies.
-2. **The new xTB screen is ligand-only and gas-phase.** It contains no Cu complexes, chloride, ChCl/glycerol environment, ALPB/GBSA solvent, balanced ligand-exchange reaction, or extraction free energy.
-3. **Conformer sampling is limited.** Each state produced only one to three xTB-optimized conformers. The observed spans are sample ranges, not converged conformational free-energy distributions; the higher spans warrant additional sampling and geometry inspection.
-4. **The explicit charge states are model inputs, not predicted DES speciation.** Protonation equilibria, water activity, acidity, chloride concentration, counterions, and Cu coordination structures must be represented before interpreting metal-binding behaviour.
-5. **Semiempirical results need validation.** GFN2-xTB is used here for exploratory isolated-ligand geometry optimization. Any future transition-metal coordination energies should be benchmarked against appropriate higher-level methods and/or experimentally constrained structures. Method selection alone does not validate a result.
-6. **The preliminary exclusion flags are not a formal safety assessment.** The 20-candidate list's tags must be independently checked against current safety data, exposure pathways, and the hazards of the complete formulation. “Retained for screening” does not mean “safe” or “green.”
-7. **Economic inputs are assumptions.** No dated supplier quotations, copper price series, measured loading, solvent loss, or operating-cost dataset accompanies the current model.
-8. **No experimental process validation exists in this work.** Solvent composition stability, viscosity, phase behaviour, metal selectivity, copper recovery, and reuse performance remain unmeasured for the proposed ternary formulation.
+### 4.4. Scope of the proposed composition
 
-## 5. Conclusions
+The calculations do not establish that the nominal 1:0.5:1.5 composition forms a deep eutectic phase. Nor do they measure viscosity, density, water content, thermal properties, acidity, or solvent stability. In addition, the literature example in [4] concerns a different binary hydrogen-bond-donor system; it is used only to motivate chloride-aware speciation and is not evidence for the performance or molecular mechanism of the present formulation. Those are separate physical and chemical properties that cannot be inferred from isolated-molecule xTB optimizations. The term “proposed medium” is therefore used throughout the paper to avoid implying that a DES phase or an extraction process has already been experimentally demonstrated.
 
-This revision does not substantiate a claim that glutaric acid is the dominant Cu(II) chelator in a ChCl–glutaric-acid–glycerol DES, and it does not demonstrate industrial or laboratory process viability. The original isolated-ion binding-energy ranking is not an adequate proxy for ligand exchange in a chloride-containing solvent. The new GFN2-xTB jobs establish that the isolated-ligand geometry-optimization workflow can be run and that 85 recorded optimizations completed successfully across 40 explicit ligand-state entries. Their gas-phase, within-state conformer spans are useful for identifying geometries that merit more sampling, but they do not rank Cu-binding ability or predict DES speciation. The 2026 ChCl–malonic-acid study provides a concrete reason to include chloride-driven Cu speciation in future work, while remaining a different formulation whose quantitative results should not be transferred directly.
+## 5. Limitations
 
-The revised software and workflow make the reported-data audit, ligand-only conformer screen, and cyclic cost assumptions reproducible. Under the specified illustrative economic inputs, the break-even cycle requirement increases from 4 cycles in the idealized lower bound to 6, 18, and 115 cycles in selected scenarios, while the higher-loss low-loading case never reaches the chosen benchmark. The practical next step is to expand conformer sampling, inspect high-span structures, and then construct balanced chloride-versus-HBD Cu-speciation reactions with justified protonation/spin states, solvent treatment, and independent validation. Until those calculations or corresponding experiments are complete, the work should remain framed as an audit plus exploratory ligand geometry screen and parametric economics study.
+The study has five principal limitations. First, its molecular calculations are isolated-molecule, gas-phase geometry optimizations rather than solution-phase or metal-complex calculations. Second, conformer generation is incomplete and uneven: 12 of 40 formal-charge structures have only one optimized conformer. Third, the chosen formal-charge inputs do not represent a calculated acid-base distribution in the proposed mixture. Fourth, the economic model is conditional on assumed prices, loading, loss, and OPEX, with important process-cost categories omitted. Fifth, no experimental phase-behaviour, copper-loading, extraction, selectivity, or solvent-reuse measurements are available for this specific composition.
+
+These limitations define the valid scope of the results. The work provides a reproducible molecular-geometry dataset and a closed-form reuse-cost sensitivity model; it does not establish a Cu-binding mechanism, extraction yield, or process viability.
+
+## 6. Conclusions
+
+A reproducible RDKit/GFN2-xTB workflow was executed for 40 explicitly encoded formal-charge structures across 16 molecular structure identities. The expanded run requested up to ten conformers per state and produced 189 optimized geometries. All 189 jobs completed successfully, and an independent audit of their raw outputs reported zero errors. Among the 28 states with at least two conformers, the median sampled within-state energy span was 3.03 kcal mol⁻¹ and the 90th percentile was 15.18 kcal mol⁻¹. These gas-phase spans describe only the structures sampled within each fixed input and formal charge.
+
+A separate cyclic cost model gives an illustrative fresh-medium cost of 3.2156 USD kg⁻¹ and a bookkeeping capacity of 92.411 g Cu kg⁻¹ under an explicit 1:1 Cu:glutaric-acid assumption. At 5% inventory loss, the model requires 6, 18, and 115 cycles at assumed loadings of 92.411, 45, and 25 g Cu kg⁻¹, respectively. At 25 g kg⁻¹ loading and 8% loss, the model's asymptotic cost exceeds the selected copper benchmark, so no finite reuse count reaches it.
+
+The present results are a computational pre-assessment, not a demonstration of copper recovery. The proposed ternary formulation has not been established as a DES by phase-behaviour measurements, and no Cu-containing complex, chloride competition, ligand-exchange energy, or extraction free energy has been calculated. The conclusions should therefore be restricted to the reproducibility of the isolated-molecule calculations and the conditional implications of the stated economic model.
 
 ## Data and code availability
 
-The source package and tests are preserved in the source archive and reconstructed under `ternary_des_paper_v1/` by `restore_and_patch.sh`; the workflow configuration is stored under `.github/workflows/`. `ternary_des_paper_v1/data/reported_top5.csv` records the five-candidate values transcribed from the earlier draft. `ternary_des_paper_v1/results/xtb_ligand_conformers.csv` contains the 85 individual GFN2-xTB job records; `ternary_des_paper_v1/results/xtb_ligand_state_summary.csv` contains the 40 ligand-state summaries; `ternary_des_paper_v1/results/xtb_run_manifest.json` records the method and scope; and `ternary_des_paper_v1/results/xtb_jobs/` preserves input structures, optimized geometries, metadata, and raw xTB logs. The automated runs are recorded as GitHub Actions runs `48566641030` and `48572530651` (10 December 2026); the latter produced the current committed result set. No Cu-complex quantum-chemical dataset or Cu-binding energy is included. All new xTB geometries are isolated ligand structures and must not be represented as metal-complex results.
+The source code, tests, workflow definition, calculation manifests, per-job metadata, input and optimized coordinates, raw xTB logs, CSV result tables, publication metrics, publication figures, and the supplementary microstate table are stored in the associated GitHub repository: `https://github.com/AgentZarif/ternary_des_paper_v1`. The expanded calculation is recorded as GitHub Actions run `48600320324` (10 December 2026); the uploaded artifact is `ternary-des-xtb-results-4`. The run manifest records GFN2-xTB 6.7.1, RDKit 2026.09.3, 40 requested formal-charge structures, 189 attempted optimizations, and 189 successful optimizations. No Cu-complex or extraction-energy data are included.
 
 ## References
 
-1. Baldé, C. P.; Kuehr, R.; Yamamoto, T.; McDonald, R.; D'Angelo, E.; et al. *The Global E-waste Monitor 2024*. UNITAR and ITU, 2024. Bangladesh country statistics for 2022: 367 kt generated and 0 kt documented as formally collected. https://globalewaste.org/statistics/country/bangladesh/2022/.
-2. Mowla, M.; Rahman, E.; Islam, N.; Aich, N. Assessment of Heavy Metal Contamination and Health Risk from Indoor Dust and Air of Informal E-waste Recycling Shops in Dhaka, Bangladesh. *J. Hazard. Mater. Adv.* **2021**, *4*, 100025. https://doi.org/10.1016/j.hazadv.2021.100025.
-3. Smith, E. L.; Abbott, A. P.; Ryder, K. S. Deep Eutectic Solvents (DESs) and Their Applications. *Chem. Rev.* **2014**, *114*(21), 11060–11082. https://doi.org/10.1021/cr300162p.
-4. Yuan, Z.; Liu, H.; Yong, W. F.; She, Q.; Esteban, J. Status and Advances of Deep Eutectic Solvents for Metal Separation and Recovery. *Green Chem.* **2022**, *24*, 1895–1929. https://doi.org/10.1039/D1GC03851F.
-5. Abbott, A. P.; Capper, G.; Davies, D. L.; McKenzie, K. J.; Obi, S. U. Solubility of Metal Oxides in Deep Eutectic Solvents Based on Choline Chloride. *J. Chem. Eng. Data* **2006**, *51*(4), 1280–1282. https://doi.org/10.1021/je060038c.
-6. Florindo, C.; Oliveira, F. S.; Rebelo, L. P. N.; Fernandes, A. M.; Marrucho, I. M. Insights into the Synthesis and Properties of Deep Eutectic Solvents Based on Cholinium Chloride and Carboxylic Acids. *ACS Sustainable Chem. Eng.* **2014**, *2*(10), 2416–2425. https://doi.org/10.1021/sc500439w.
-7. Rodriguez Rodriguez, N.; van den Bruinhorst, A.; Kollau, L. J. B. M.; Kroon, M. C.; Binnemans, K. Degradation of Deep-Eutectic Solvents Based on Choline Chloride and Carboxylic Acids. *ACS Sustainable Chem. Eng.* **2019**, *7*(13), 11521–11528. https://doi.org/10.1021/acssuschemeng.9b01378.
-8. Grimme, S.; Bannwarth, C.; Shushkov, P. A Robust and Accurate Tight-Binding Quantum Chemical Method for Structures, Vibrational Frequencies, and Noncovalent Interactions of Large Molecular Systems Parametrized for All spd-Block Elements (Z = 1–86). *J. Chem. Theory Comput.* **2017**, *13*(5), 1989–2009. https://doi.org/10.1021/acs.jctc.7b00118. (GFN1-xTB.)
-9. Bannwarth, C.; Ehlert, S.; Grimme, S. GFN2-xTB—An Accurate and Broadly Parametrized Self-Consistent Tight-Binding Quantum Chemical Method with Multipole Electrostatics and Density-Dependent Dispersion Contributions. *J. Chem. Theory Comput.* **2019**, *15*(3), 1652–1671. https://doi.org/10.1021/acs.jctc.8b01176.
-10. Ehlert, S.; Stahn, M.; Spicher, S.; Grimme, S. Robust and Efficient Implicit Solvation Model for Fast Semiempirical Methods. *J. Chem. Theory Comput.* **2021**, *17*(7), 4250–4261. https://doi.org/10.1021/acs.jctc.1c00471.
-11. Bedrodian, P.; Karimi, S.; Esmailzadeh, M. Copper Recovery from Printed Circuit Boards Using an Oxidant-Free Deep Eutectic Solvent: Experimental and Molecular Dynamics Approach. *Sci. Rep.* **2026**, *16*, 19984. https://doi.org/10.1038/s41598-026-42446-7.
-12. RDKit: Open-Source Cheminformatics Software. https://www.rdkit.org/ (accessed 10 December 2026).
+1. Smith, E. L.; Abbott, A. P.; Ryder, K. S. Deep Eutectic Solvents (DESs) and Their Applications. *Chemical Reviews* **2014**, *114*(21), 11060–11082. https://doi.org/10.1021/cr300162p.
+2. Yuan, Z.; Liu, H.; Yong, W. F.; She, Q.; Esteban, J. Status and Advances of Deep Eutectic Solvents for Metal Separation and Recovery. *Green Chemistry* **2022**, *24*, 1895–1929. https://doi.org/10.1039/D1GC03851F.
+3. Abbott, A. P.; Capper, G.; Davies, D. L.; McKenzie, K. J.; Obi, S. U. Solubility of Metal Oxides in Deep Eutectic Solvents Based on Choline Chloride. *Journal of Chemical & Engineering Data* **2006**, *51*(4), 1280–1282. https://doi.org/10.1021/je060038c.
+4. Bedrodian, P.; Karimi, S.; Esmailzadeh, M. Copper Recovery from Printed Circuit Boards Using an Oxidant-Free Deep Eutectic Solvent: Experimental and Molecular Dynamics Approach. *Scientific Reports* **2026**, *16*, 19984. https://doi.org/10.1038/s41598-026-42446-7.
+5. Rodriguez Rodriguez, N.; van den Bruinhorst, A.; Kollau, L. J. B. M.; Kroon, M. C.; Binnemans, K. Degradation of Deep-Eutectic Solvents Based on Choline Chloride and Carboxylic Acids. *ACS Sustainable Chemistry & Engineering* **2019**, *7*(13), 11521–11528. https://doi.org/10.1021/acssuschemeng.9b01378.
+6. Bannwarth, C.; Ehlert, S.; Grimme, S. GFN2-xTB—An Accurate and Broadly Parametrized Self-Consistent Tight-Binding Quantum Chemical Method with Multipole Electrostatics and Density-Dependent Dispersion Contributions. *Journal of Chemical Theory and Computation* **2019**, *15*(3), 1652–1671. https://doi.org/10.1021/acs.jctc.8b01176.
+7. Riniker, S.; Landrum, G. A. Better Informed Distance Geometry: Using What We Know To Improve Conformation Generation. *Journal of Chemical Information and Modeling* **2015**, *55*(12), 2562–2574. https://doi.org/10.1021/acs.jcim.5b00654.
