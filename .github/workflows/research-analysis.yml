@@ -1,0 +1,68 @@
+name: Extended conformer rarefaction and economic analysis
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'extended_research_analysis.py'
+      - 'tests/test_extended_research_analysis.py'
+      - 'manuscript.md'
+      - 'README.md'
+      - '.github/workflows/research-analysis.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extended-research-analysis-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  extended-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install analysis dependencies
+        run: python -m pip install numpy pandas matplotlib pytest
+
+      - name: Run extended-analysis regression tests
+        run: python -m pytest -q tests/test_extended_research_analysis.py
+
+      - name: Recompute rarefaction and economic-feasibility outputs
+        run: |
+          python extended_research_analysis.py \
+            --results-dir ternary_des_paper_v1/results \
+            --output-dir ternary_des_paper_v1/results/extended_research_analysis
+
+      - name: Upload tables, summary, and figures
+        uses: actions/upload-artifact@v4
+        with:
+          name: ternary-des-extended-analysis-${{ github.run_number }}
+          path: ternary_des_paper_v1/results/extended_research_analysis/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Commit reproducible analysis outputs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ternary_des_paper_v1/results/extended_research_analysis/
+          if git diff --cached --quiet; then
+            echo 'Analysis outputs already match the committed results.'
+          else
+            git commit -m 'Add exhaustive conformer rarefaction and economic-boundary results'
+            git pull --rebase origin main
+            git push
+          fi
