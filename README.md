@@ -1,14 +1,14 @@
 # Ternary DES copper-recovery study
 
-This repository hosts a critical audit, a limited isolated-ligand GFN2-xTB conformer screen, and a parametric solvent-reuse cost analysis for a proposed choline chloride–glutaric acid–glycerol formulation.
+This repository contains a computational pre-assessment of a proposed choline chloride–glutaric acid–glycerol medium. The research article combines an isolated-molecule conformer dataset with a conditional solvent-reuse cost model; it does not claim to demonstrate copper extraction.
 
 ## Manuscript
 
-- [`manuscript.md`](manuscript.md) — current revised manuscript (v0.4.0; 10 December 2026).
+- [`manuscript.md`](manuscript.md) — research manuscript; the repository version is the primary text.
 
 ## Verified computation
 
-GitHub Actions run [`48572530651`](https://github.com/AgentZarif/ternary_des_paper_v1/actions/runs/48572530651) completed successfully on 10 December 2026. The workflow used GFN2-xTB 6.7.1 and RDKit 2026.09.3 to perform 85 isolated-ligand geometry optimizations across 40 explicit ligand-state entries (16 retained ligand identities). All 85 jobs were marked successful/converged; there were no failed jobs, timeouts, or state-generation failures.
+GitHub Actions run [`48600320324`](https://github.com/AgentZarif/ternary_des_paper_v1/actions/runs/48600320324) completed successfully on 10 December 2026. It used GFN2-xTB 6.7.1 and RDKit 2026.09.3 to perform 189 isolated-ligand geometry optimizations across 40 explicit ligand-state entries (16 ligand identities). An independent raw-output audit passed all 189 jobs. A follow-up run is checking the singleton-state reporting correction.
 
 The generated tables, manifest, optimized geometries, job metadata, and raw xTB logs are preserved under [`ternary_des_paper_v1/results/`](ternary_des_paper_v1/results/). The result commit is [`6dc17aa`](https://github.com/AgentZarif/ternary_des_paper_v1/commit/6dc17aaade28b99fd1043fe40b14aae5655dcbae).
 
