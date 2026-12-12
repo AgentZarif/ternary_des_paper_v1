@@ -103,7 +103,7 @@ The scenario table uses an illustrative copper benchmark of 9.00 USD kg⁻¹ and
 
 A separate coordination screen was performed for 16 molecular identities represented by 40 explicitly encoded ligand microstates and 172 candidate monodentate O/N donor sites. The ligand geometries were taken from the lowest-energy conformers retained in the preceding isolated-molecule dataset. Each donor-site candidate was used to construct two Cu(II) starting complexes: a water-rich model, [CuL(H2O)3], and a chloride-rich model, [CuLCl3]. In both starting structures, the selected ligand donor atom was placed 2.05 Å from Cu. Cu(II) calculations used GFN2-xTB 6.7.1 with the ALPB water model, charge specified for each complex, and UHF = 1 (doublet). Free-ligand, water, chloride, [Cu(H2O)4]2+, and [CuCl4]2− reference calculations were also performed with ALPB(water).
 
-The two substitution reactions were evaluated separately, using the signed net ligand charge \(z_L\):
+The two substitution reactions were evaluated separately, using the signed net ligand charge $z_L$:
 
 $$
 [\mathrm{Cu(H_2O)_4}]^{2+}+L^{z_L}\rightarrow
