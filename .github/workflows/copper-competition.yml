@@ -83,8 +83,17 @@ jobs:
           git add ternary_des_paper_v1/results/copper_competition/
           if ! git diff --cached --quiet; then
             git commit -m "Run complete GFN2-xTB ALPB water Cu(II) coordination screen"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase -X theirs origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Concurrent main update on attempt ${attempt}; retrying."
+              sleep 2
+            done
+            echo "Unable to commit Cu coordination data after five attempts."
+            exit 1
           else
             echo "Cu coordination outputs already match main."
           fi
