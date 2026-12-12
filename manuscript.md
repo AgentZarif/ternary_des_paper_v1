@@ -131,9 +131,9 @@ The energy-span distribution was calculated only for the 28 formal-charge struct
 
 The 12 singleton structures cannot contribute to a within-state span distribution. Assigning them a value of zero would conflate “only one structure was generated” with “no alternative conformations exist,” so they were omitted from the distributional statistics. Figure 1 therefore displays only states with two or more optimized conformers. The median state-level pairwise heavy-atom RMSD was 1.14 Å (interquartile range 1.00–1.28 Å), using fixed atom indexing and no symmetry correction. This supports the conclusion that the generated structures include geometrically distinct conformers, while the numerical RMSD remains dependent on atom mapping and should not be interpreted as a universal measure of molecular flexibility. The observed variation motivates improved sampling and structure-level validation before any selected geometry is used in a more complex physical model.
 
-![Figure 1. Within-state energy spans](ternary_des_paper_v1/results/paper_analysis/figures/within_state_energy_spans.png)
+![Within-state energy spans](ternary_des_paper_v1/results/paper_analysis/figures/within_state_energy_spans.png)
 
-**Figure 1.** Observed GFN2-xTB electronic-energy spans for the 28 multi-conformer microstates. Singleton states are omitted because a within-state span is not estimable from one geometry. Each bar is restricted to conformers of the same molecular identity and formal charge; the spans are sampling ranges, not free-energy differences.
+Observed GFN2-xTB electronic-energy spans for the 28 multi-conformer microstates. Singleton states are omitted because a within-state span is not estimable from one geometry. Each bar is restricted to conformers of the same molecular identity and formal charge; the spans are sampling ranges, not free-energy differences.
 
 ### 3.3. Conformer-sampling rarefaction
 
@@ -150,9 +150,9 @@ The median state-level observed-range recovery was 48.2% for two-conformer subse
 | 6 | 18 | 716 | 96.7% | 87.5–97.8% | 13/18 |
 | 7 | 16 | 296 | 99.1% | 92.8–100.0% | 16/16 |
 
-![Figure 2. Exhaustive conformer-sampling rarefaction](ternary_des_paper_v1/results/extended_research_analysis/conformer_sampling_rarefaction.png)
+![Exhaustive conformer-sampling rarefaction](ternary_des_paper_v1/results/extended_research_analysis/conformer_sampling_rarefaction.png)
 
-**Figure 2.** Median state-level fraction of each microstate’s full observed energy range recovered by every possible size-$k$ subset. Shading shows the interquartile range across eligible microstates; labels give the number of states contributing at each $k$. This is a finite-sample range-recovery diagnostic, not a convergence curve for the full conformational landscape.
+Median state-level fraction of each microstate’s full observed energy range recovered by every possible size-$k$ subset. Shading shows the interquartile range across eligible microstates; labels give the number of states contributing at each $k$. This is a finite-sample range-recovery diagnostic, not a convergence curve for the full conformational landscape.
 
 ### 3.4. Reuse-cost thresholds
 
@@ -184,13 +184,13 @@ The asymptotic condition provides a more direct way to interpret the grid. At th
 | 45.000 | 71.46 | <10.50% | Yes | Yes |
 | 92.411 | 34.80 | <21.55% | Yes | Yes |
 
-![Figure 3. Full-range reuse-cycle sensitivity over loading and loss assumptions](ternary_des_paper_v1/results/extended_research_analysis/tea_sensitivity_full_range.png)
+![Full-range reuse-cycle sensitivity over loading and loss assumptions](ternary_des_paper_v1/results/extended_research_analysis/tea_sensitivity_full_range.png)
 
-**Figure 3.** Minimum reuse cycles required to reach the illustrative 9.00 USD kg⁻¹ Cu benchmark across the loading-utilization and inventory-loss grid. The colour scale is logarithmic because finite thresholds range from 5 to 8,586 cycles. The loading-utilization denominator is the glutaric-acid-based bookkeeping ceiling defined in Section 2.5; crosses indicate cases with no finite threshold.
+Minimum reuse cycles required to reach the illustrative 9.00 USD kg⁻¹ Cu benchmark across the loading-utilization and inventory-loss grid. The colour scale is logarithmic because finite thresholds range from 5 to 8,586 cycles. The loading-utilization denominator is the glutaric-acid-based bookkeeping ceiling defined in Section 2.5; crosses indicate cases with no finite threshold.
 
-![Figure 4. Conditional reuse-cost trajectories](ternary_des_paper_v1/results/tea_cost_scenarios.png)
+![Conditional reuse-cost trajectories](ternary_des_paper_v1/results/tea_cost_scenarios.png)
 
-**Figure 4.** Modelled solvent-plus-variable-OPEX cost as a function of reuse cycles for the five cases in Table 3. Both axes are logarithmic; the dashed horizontal line is the illustrative copper-price benchmark. Scenario E approaches an asymptote above the benchmark, while the other scenarios cross it at the cycle counts listed in Table 3.
+Modelled solvent-plus-variable-OPEX cost as a function of reuse cycles for the five cases in Table 3. Both axes are logarithmic; the dashed horizontal line is the illustrative copper-price benchmark. Scenario E approaches an asymptote above the benchmark, while the other scenarios cross it at the cycle counts listed in Table 3.
 
 ## 4. Discussion
 
