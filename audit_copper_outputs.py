@@ -46,7 +46,7 @@ def parse_job(job_dir: Path, cutoff: float = 2.60):
                                  "donor_atom_index_1based": di+1, "donor_element": atoms[di].upper(),
                                  "distance_A": d})
     converged = (job_dir / ".xtboptok").exists()
-    normal = "normal termination of xtb" in log.lower()
+    normal = ("normal termination of xtb" in log.lower()) or ("finished run on" in log.lower())
     status = "converged" if converged and normal and em else ("not_converged" if not converged else "incomplete_log")
     return {"job_id": job_dir.name, "status": status,
             "total_energy_hartree": float(em[-1]) if em else None,
