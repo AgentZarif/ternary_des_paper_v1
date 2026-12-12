@@ -1,0 +1,72 @@
+name: Validate and build manuscript PDF
+on:
+  push:
+    branches: [main]
+    paths:
+      - "manuscript.md"
+      - "scripts/validate_manuscript.py"
+      - "tests/test_manuscript_validation.py"
+      - ".github/workflows/build-manuscript-pdf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manuscript-pdf-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install Pandoc and XeLaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-dejavu-core
+
+      - name: Validate manuscript source
+        run: |
+          python scripts/validate_manuscript.py manuscript.md
+          python -m pytest -q tests/test_manuscript_validation.py
+
+      - name: Compile PDF
+        run: |
+          pandoc manuscript.md \
+            --from=markdown+tex_math_dollars+pipe_tables+raw_tex \
+            --standalone \
+            --pdf-engine=xelatex \
+            --pdf-engine-opt=-halt-on-error \
+            --resource-path=. \
+            -V papersize=a4 \
+            -V geometry:margin=1in \
+            -V mainfont="DejaVu Serif" \
+            -V sansfont="DejaVu Sans" \
+            -V monofont="DejaVu Sans Mono" \
+            -o manuscript.pdf
+          test -s manuscript.pdf
+          pdfinfo manuscript.pdf | grep -E "^(Pages|Page size|File size):"
+
+      - name: Upload compiled manuscript
+        uses: actions/upload-artifact@v4
+        with:
+          name: ternary-des-manuscript-pdf-${{ github.run_number }}
+          path: manuscript.pdf
+          retention-days: 90
+
+      - name: Commit compiled PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manuscript.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Build updated computational chemistry manuscript PDF"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
