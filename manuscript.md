@@ -103,29 +103,29 @@ The scenario table uses an illustrative copper benchmark of 9.00 USD kg⁻¹ and
 
 A separate coordination screen was performed for 16 molecular identities represented by 40 explicitly encoded ligand microstates and 172 candidate monodentate O/N donor sites. The ligand geometries were taken from the lowest-energy conformers retained in the preceding isolated-molecule dataset. Each donor-site candidate was used to construct two Cu(II) starting complexes: a water-rich model, [CuL(H2O)3], and a chloride-rich model, [CuLCl3]. In both starting structures, the selected ligand donor atom was placed 2.05 Å from Cu. Cu(II) calculations used GFN2-xTB 6.7.1 with the ALPB water model, charge specified for each complex, and UHF = 1 (doublet). Free-ligand, water, chloride, [Cu(H2O)4]2+, and [CuCl4]2− reference calculations were also performed with ALPB(water).
 
-The two substitution reactions were evaluated separately:
+The two substitution reactions were evaluated separately, using the signed net ligand charge \(z_L\):
 
-$
-[\mathrm{Cu(H_2O)_4}]^{2+}+L^{q-}\rightarrow
-[\mathrm{CuL(H_2O)_3}]^{(q+2)-}+\mathrm{H_2O},
-$
+$$
+[\mathrm{Cu(H_2O)_4}]^{2+}+L^{z_L}\rightarrow
+[\mathrm{CuL(H_2O)_3}]^{(z_L+2)}+\mathrm{H_2O},
+$$
 
-$
-[\mathrm{CuCl_4}]^{2-}+L^{q-}\rightarrow
-[\mathrm{CuLCl_3}]^{(q-1)-}+\mathrm{Cl^-}.
-$
+$$
+[\mathrm{CuCl_4}]^{2-}+L^{z_L}\rightarrow
+[\mathrm{CuLCl_3}]^{(z_L-1)}+\mathrm{Cl^-}.
+$$
 
-Here, $q$ denotes the magnitude of the ligand's negative charge for anionic input states; neutral ligands have $q=0$. In the calculation input, the ligand charge is represented by its signed net charge, and the product charges follow direct charge conservation. The corresponding electronic substitution energies were calculated as
+The corresponding electronic substitution energies were calculated as
 
-$
+$$
 \Delta E_{\mathrm{aq}}=E[\mathrm{CuL(H_2O)_3}]+E[\mathrm{H_2O}]
 -E[\mathrm{Cu(H_2O)_4}]-E[L],
-$
+$$
 
-$
+$$
 \Delta E_{\mathrm{Cl}}=E[\mathrm{CuLCl_3}]+E[\mathrm{Cl^-}]
 -E[\mathrm{CuCl_4}]-E[L].
-$
+$$
 
 All terms in each expression were computed with the same GFN2-xTB/ALPB(water) setup. These are balanced electronic-energy differences for the specified model reactions, not Gibbs free energies, binding constants, or directly comparable solution selectivities. The tetraaqua reference is a truncated four-coordinate model rather than a complete hydration shell. ALPB(water) does not represent the DES matrix, explicit solvent structure, ionic strength, or ion activities. No vibrational, thermal, entropic, or standard-state corrections were applied.
 
