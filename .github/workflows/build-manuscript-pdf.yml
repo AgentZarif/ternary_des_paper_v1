@@ -6,6 +6,8 @@ on:
       - "manuscript.md"
       - "scripts/validate_manuscript.py"
       - "tests/test_manuscript_validation.py"
+      - "audit_copper_outputs.py"
+      - "ternary_des_paper_v1/results/copper_competition/audit/copper_job_audit_summary.json"
       - ".github/workflows/build-manuscript-pdf.yml"
   workflow_dispatch:
 
