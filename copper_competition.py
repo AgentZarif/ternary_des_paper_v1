@@ -255,7 +255,7 @@ def run_xtb_job(
         stdout, stderr = proc.stdout, proc.stderr
         (workdir / "stdout.log").write_text(stdout)
         (workdir / "stderr.log").write_text(stderr)
-        normal = "normal termination of xtb" in (stdout + stderr).lower()
+        normal = ("finished run on" in (stdout + stderr).lower())
         converged = (not optimize) or bool(
             re.search(r"GEOMETRY OPTIMIZATION CONVERGED", stdout, re.I)
         )
@@ -401,6 +401,8 @@ def optimize_copper_screen(
                     for contact in cu_on_contacts(job["output_atoms"], final_xyz, cu_i, cutoff=2.60):
                         row = {"ligand": st["ligand"], "state": st["state"], "net_charge": st["net_charge"],
                                "model": model_name, "job_id": job["job_id"],
+                               "ligand_atom_count": len(st["atoms"]),
+                               "is_ligand_donor": contact["donor_atom_index_1based"] <= len(st["atoms"]),
                                "selected_donor_atom_index_1based": donor_idx + 1, **contact}
                         contact_rows.append(row)
                         target.append(row)
@@ -424,6 +426,10 @@ def optimize_copper_screen(
                 "Cu_N_contacts_aqua_le_2p60A": sum(x["donor_element"] == "N" for x in aqua_contacts),
                 "Cu_O_contacts_chloride_le_2p60A": sum(x["donor_element"] == "O" for x in chloride_contacts),
                 "Cu_N_contacts_chloride_le_2p60A": sum(x["donor_element"] == "N" for x in chloride_contacts),
+                "ligand_Cu_O_contacts_aqua_le_2p60A": sum(x["donor_element"] == "O" and x["donor_atom_index_1based"] <= len(st["atoms"]) for x in aqua_contacts),
+                "ligand_Cu_N_contacts_aqua_le_2p60A": sum(x["donor_element"] == "N" and x["donor_atom_index_1based"] <= len(st["atoms"]) for x in aqua_contacts),
+                "ligand_Cu_O_contacts_chloride_le_2p60A": sum(x["donor_element"] == "O" and x["donor_atom_index_1based"] <= len(st["atoms"]) for x in chloride_contacts),
+                "ligand_Cu_N_contacts_chloride_le_2p60A": sum(x["donor_element"] == "N" and x["donor_atom_index_1based"] <= len(st["atoms"]) for x in chloride_contacts),
                 "deltaE_aqua_exchange_kcal_mol": de_a * HARTREE_TO_KCAL_MOL if math.isfinite(de_a) else math.nan,
                 "deltaE_chloride_exchange_kcal_mol": de_c * HARTREE_TO_KCAL_MOL if math.isfinite(de_c) else math.nan,
                 "delta_deltaE_chloride_minus_aqua_kcal_mol": (
