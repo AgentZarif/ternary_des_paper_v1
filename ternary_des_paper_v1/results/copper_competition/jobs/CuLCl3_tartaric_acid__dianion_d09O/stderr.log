@@ -1,2 +1,12 @@
-normal termination of xtb
-Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+abnormal termination of xtb
+Note: The following floating-point exceptions are signalling: IEEE_INVALID_FLAG IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+ERROR STOP 
+
+Error termination. Backtrace:
+#0  0x7152409c8286 in ???
+#1  0x58cb012eb05b in ???
+#2  0x58cb012d7262 in ???
+#3  0x71524002a8c0 in ???
+#4  0x71524002a9d7 in ???
+#5  0x58cb012d7306 in ???
+#6  0xffffffffffffffff in ???

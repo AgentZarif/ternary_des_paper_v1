@@ -92,7 +92,7 @@
    J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
    J. Stückrath, T. Rose, and J. Unsleber
    
- * started run on 2026/12/12 at 13:36:41.784     
+ * started run on 2026/12/12 at 14:26:45.892     
    ID    Z sym.   atoms
     1    8 O      1
     2    1 H      2, 3
@@ -149,6 +149,8 @@
         Ion screening                  false
         Surface tension                    1.0000E-05 Eh       1.5569E+01 dyn/cm
         Grid points                               230 per atom
+q/qsh data taken from xtbrestart
+CAMM data taken from xtbrestart
 
           ...................................................
           :                      SETUP                      :
@@ -159,7 +161,7 @@
           :  # electrons                         8          :
           :  max. iterations                   250          :
           :  Hamiltonian                  GFN2-xTB          :
-          :  restarted?                      false          :
+          :  restarted?                       true          :
           :  GBSA solvation                   true          :
           :  PC potential                    false          :
           :  electronic temp.          300.0000000     K    :
@@ -174,17 +176,11 @@
           ...................................................
 
  iter      E             dE          RMSdq      gap      omega  full diag
-   1     -5.1127289 -0.511273E+01  0.471E+00   15.45       0.0  T
-   2     -5.1151696 -0.244071E-02  0.259E+00   14.99       1.0  T
-   3     -5.1159338 -0.764199E-03  0.485E-01   14.48       1.0  T
-   4     -5.1159655 -0.316982E-04  0.203E-01   14.66       1.0  T
-   5     -5.1159810 -0.154985E-04  0.673E-02   14.58       1.0  T
-   6     -5.1159827 -0.168430E-05  0.702E-04   14.60      82.3  T
-   7     -5.1159827  0.526366E-09  0.121E-03   14.60      47.9  T
-   8     -5.1159827 -0.530274E-09  0.109E-05   14.60    5320.2  T
-   9     -5.1159827 -0.444089E-13  0.326E-07   14.60  100000.0  T
+   1     -5.1159827 -0.511598E+01  0.233E-08   14.60       0.0  T
+   2     -5.1159827 -0.355271E-14  0.107E-08   14.60  100000.0  T
+   3     -5.1159827  0.444089E-14  0.300E-09   14.60  100000.0  T
 
-   *** convergence criteria satisfied after 9 iterations ***
+   *** convergence criteria satisfied after 3 iterations ***
 
          #    Occupation            Energy/Eh            Energy/eV
       -------------------------------------------------------------
@@ -199,31 +195,31 @@
              Fermi-level           -0.1666123 Eh           -4.5338 eV
 
  SCC (total)                   0 d,  0 h,  0 min,  0.001 sec
- SCC setup                      ...        0 min,  0.000 sec ( 13.354%)
- Dispersion                     ...        0 min,  0.000 sec (  1.502%)
- classical contributions        ...        0 min,  0.000 sec (  0.406%)
- integral evaluation            ...        0 min,  0.000 sec (  6.940%)
- iterations                     ...        0 min,  0.000 sec ( 61.177%)
- molecular gradient             ...        0 min,  0.000 sec (  9.966%)
- printout                       ...        0 min,  0.000 sec (  6.142%)
+ SCC setup                      ...        0 min,  0.000 sec ( 12.361%)
+ Dispersion                     ...        0 min,  0.000 sec (  1.400%)
+ classical contributions        ...        0 min,  0.000 sec (  0.445%)
+ integral evaluation            ...        0 min,  0.000 sec (  5.585%)
+ iterations                     ...        0 min,  0.001 sec ( 57.160%)
+ molecular gradient             ...        0 min,  0.000 sec ( 12.439%)
+ printout                       ...        0 min,  0.000 sec ( 10.001%)
 
          :::::::::::::::::::::::::::::::::::::::::::::::::::::
          ::                     SUMMARY                     ::
          :::::::::::::::::::::::::::::::::::::::::::::::::::::
          :: total energy              -5.084836841544 Eh    ::
-         :: total w/o Gsasa/hb        -5.073123896696 Eh    ::
-         :: gradient norm              0.028821826095 Eh/a0 ::
-         :: HOMO-LUMO gap             14.597166567798 eV    ::
+         :: total w/o Gsasa/hb        -5.073123896602 Eh    ::
+         :: gradient norm              0.028821827515 Eh/a0 ::
+         :: HOMO-LUMO gap             14.597166548484 eV    ::
          ::.................................................::
          :: SCC energy                -5.115982660766 Eh    ::
-         :: -> isotropic ES            0.049541822474 Eh    ::
-         :: -> anisotropic ES         -0.000973043718 Eh    ::
-         :: -> anisotropic XC         -0.000143163531 Eh    ::
+         :: -> isotropic ES            0.049541822345 Eh    ::
+         :: -> anisotropic ES         -0.000973043787 Eh    ::
+         :: -> anisotropic XC         -0.000143163532 Eh    ::
          :: -> dispersion             -0.000127262150 Eh    ::
-         :: -> Gsolv                  -0.019466997513 Eh    ::
-         ::    -> Gelec               -0.007754052666 Eh    ::
+         :: -> Gsolv                  -0.019466997656 Eh    ::
+         ::    -> Gelec               -0.007754052715 Eh    ::
          ::    -> Gsasa                0.001950105585 Eh    ::
-         ::    -> Ghb                 -0.014743810131 Eh    ::
+         ::    -> Ghb                 -0.014743810224 Eh    ::
          ::    -> Gshift               0.001080759698 Eh    ::
          :: repulsion energy           0.031145819222 Eh    ::
          :: add. restraining           0.000000000000 Eh    ::
@@ -275,29 +271,29 @@ Writing topology from bond orders to xtbtopo.mol
 molecular dipole:
                  x           y           z       tot (Debye)
  q only:        0.494       0.637       0.000
-   full:        0.615       0.794       0.000       2.552
+   full:        0.615       0.794      -0.000       2.552
 molecular quadrupole (traceless):
                 xx          xy          yy          xz          yz          zz
  q only:        0.717      -0.439       0.490       0.000       0.000      -1.207
-  q+dip:        0.849      -0.498       0.592       0.000       0.000      -1.441
+  q+dip:        0.849      -0.498       0.592       0.000      -0.000      -1.441
    full:        0.993      -0.571       0.697       0.000      -0.000      -1.689
 
 
            -------------------------------------------------
           | TOTAL ENERGY               -5.084836841544 Eh   |
-          | GRADIENT NORM               0.028821826095 Eh/α |
-          | HOMO-LUMO GAP              14.597166567798 eV   |
+          | GRADIENT NORM               0.028821827515 Eh/α |
+          | HOMO-LUMO GAP              14.597166548484 eV   |
            -------------------------------------------------
 
 ------------------------------------------------------------------------
- * finished run on 2026/12/12 at 13:36:41.787     
+ * finished run on 2026/12/12 at 14:26:45.897     
 ------------------------------------------------------------------------
  total:
- * wall-time:     0 d,  0 h,  0 min,  0.003 sec
- *  cpu-time:     0 d,  0 h,  0 min,  0.003 sec
- * ratio c/w:     1.000 speedup
+ * wall-time:     0 d,  0 h,  0 min,  0.006 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.005 sec
+ * ratio c/w:     0.985 speedup
  SCF:
  * wall-time:     0 d,  0 h,  0 min,  0.001 sec
  *  cpu-time:     0 d,  0 h,  0 min,  0.001 sec
- * ratio c/w:     1.000 speedup
+ * ratio c/w:     0.931 speedup
 
