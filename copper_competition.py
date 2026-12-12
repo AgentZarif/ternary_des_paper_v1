@@ -193,10 +193,10 @@ def build_mono_complex(
 
 def read_homo_lumo_gap(stdout: str) -> float:
     """Extract the xTB HOMO--LUMO gap in eV from its orbital summary."""
-    matches = re.findall(r"HOMO[- ]LUMO GAP\\s+([-+0-9.Ee]+)\\s+eV", stdout, re.I)
+    matches = re.findall(r"HOMO[- ]LUMO GAP\s+([-+0-9.Ee]+)\s+eV", stdout, re.I)
     if matches:
         return float(matches[-1])
-    matches = re.findall(r"HL-Gap\\s+[-+0-9.Ee]+\\s+Eh\\s+([-+0-9.Ee]+)\\s+eV", stdout, re.I)
+    matches = re.findall(r"HL-Gap\s+[-+0-9.Ee]+\s+Eh\s+([-+0-9.Ee]+)\s+eV", stdout, re.I)
     return float(matches[-1]) if matches else math.nan
 
 
