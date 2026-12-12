@@ -48,6 +48,8 @@ def parse_job(job_dir: Path, cutoff: float = 2.60):
     converged = (job_dir / ".xtboptok").exists()
     normal = ("normal termination of xtb" in log.lower()) or ("finished run on" in log.lower())
     status = "converged" if converged and normal and em else ("not_converged" if not converged else "incomplete_log")
+    for contact in contacts:
+        contact["status"] = status
     return {"job_id": job_dir.name, "status": status,
             "total_energy_hartree": float(em[-1]) if em else None,
             "homo_lumo_gap_eV": float(gm[-1]) if gm else None,
@@ -65,12 +67,21 @@ def run(results_dir: Path, output_dir: Path):
         keys = sorted({k for r in data for k in r})
         with (output_dir/name).open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(data)
+    converged_contacts = [c for c in contacts if c["status"] == "converged"]
+    nonconverged_contacts = [c for c in contacts if c["status"] != "converged"]
+    def contact_counts(items):
+        return {"total": len(items), "O": sum(c["donor_element"] == "O" for c in items),
+                "N": sum(c["donor_element"] == "N" for c in items)}
     summary = {
         "job_directories_found": len(rows),
         "converged_jobs": sum(r["status"] == "converged" for r in rows),
-        "not_converged_or_incomplete": sum(r["status"] != "converged" for r in rows),
+        "missing_optimized_xyz_jobs": sum(r["status"] == "missing_optimized_xyz" for r in rows),
+        "not_converged_jobs": sum(r["status"] == "not_converged" for r in rows),
+        "incomplete_log_jobs": sum(r["status"] == "incomplete_log" for r in rows),
         "jobs_with_missing_homo_lumo_gap": sum(r.get("homo_lumo_gap_eV") is None for r in rows),
-        "Cu_O_N_contacts_within_2p60A": len(contacts),
+        "Cu_O_N_contacts_all_available_optimized_xyz_within_2p60A": contact_counts(contacts),
+        "Cu_O_N_contacts_converged_jobs_within_2p60A": contact_counts(converged_contacts),
+        "Cu_O_N_contacts_nonconverged_or_incomplete_jobs_within_2p60A": contact_counts(nonconverged_contacts),
         "cutoff_A": 2.60,
         "distance_method": "Euclidean distances recomputed from xTB optimized XYZ; all Cu atoms against every O and N atom",
         "caveat": "Post-processing of committed outputs only; this audit does not establish global minima, solution speciation, or extraction performance."
