@@ -92,7 +92,7 @@
    J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
    J. Stückrath, T. Rose, and J. Unsleber
    
- * started run on 2026/12/12 at 14:31:29.485     
+ * started run on 2026/12/12 at 14:57:35.782     
    ID    Z sym.   atoms
     1    8 O      1, 3, 6, 8, 9, 17, 20, 23
     2    6 C      2, 4, 5, 7
@@ -237,14 +237,14 @@ constraining FC (au)   :  0.0500
                   HL-Gap            0.1603155 Eh            4.3624 eV
              Fermi-level           -0.4152544 Eh          -11.2996 eV
 
- SCC (total)                   0 d,  0 h,  0 min,  0.034 sec
- SCC setup                      ...        0 min,  0.000 sec (  1.419%)
- Dispersion                     ...        0 min,  0.000 sec (  0.628%)
- classical contributions        ...        0 min,  0.000 sec (  0.108%)
- integral evaluation            ...        0 min,  0.003 sec (  7.820%)
- iterations                     ...        0 min,  0.024 sec ( 68.764%)
- molecular gradient             ...        0 min,  0.007 sec ( 20.583%)
- printout                       ...        0 min,  0.000 sec (  0.659%)
+ SCC (total)                   0 d,  0 h,  0 min,  0.031 sec
+ SCC setup                      ...        0 min,  0.000 sec (  1.425%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.352%)
+ classical contributions        ...        0 min,  0.000 sec (  0.097%)
+ integral evaluation            ...        0 min,  0.002 sec (  7.632%)
+ iterations                     ...        0 min,  0.022 sec ( 69.049%)
+ molecular gradient             ...        0 min,  0.006 sec ( 20.757%)
+ printout                       ...        0 min,  0.000 sec (  0.669%)
 
          :::::::::::::::::::::::::::::::::::::::::::::::::::::
          ::                     SUMMARY                     ::
@@ -323,7 +323,7 @@ Using Lindh-Hessian (1995)
    2    -50.7896774  0.355013E-06  0.397E-03    4.36       5.0  T
    3    -50.7896778 -0.357324E-06  0.182E-05    4.36    1101.3  T
    4    -50.7896778 -0.601830E-11  0.636E-06    4.36    3143.4  T
-     SCC iter.                  ...        0 min,  0.004 sec
+     SCC iter.                  ...        0 min,  0.003 sec
      gradient                   ...        0 min,  0.006 sec
  * total energy  :   -50.4114426 Eh     change       -0.1211910E-07 Eh
    gradient norm :     0.2187653 Eh/α   predicted     0.0000000E+00 (-100.00%)
@@ -353,8 +353,8 @@ Using Lindh-Hessian (1995)
   16    -50.7983991 -0.378548E-06  0.150E-03    4.35      13.3  T
   17    -50.7983991 -0.309809E-07  0.839E-04    4.35      23.8  T
   18    -50.7983991 -0.143716E-07  0.124E-04    4.35     160.8  T
-     SCC iter.                  ...        0 min,  0.014 sec
-     gradient                   ...        0 min,  0.007 sec
+     SCC iter.                  ...        0 min,  0.013 sec
+     gradient                   ...        0 min,  0.006 sec
  * total energy  :   -50.4362146 Eh     change       -0.2477198E-01 Eh
    gradient norm :     0.1210894 Eh/α   predicted    -0.1692374E-01 ( -31.68%)
    displ. norm   :     0.3093462 α      lambda       -0.2432781E-01
@@ -471,7 +471,7 @@ Using Lindh-Hessian (1995)
   13    -50.8105320  0.436211E-06  0.526E-03    4.27       3.8  T
   14    -50.8105325 -0.448777E-06  0.698E-04    4.27      28.7  T
   15    -50.8105325 -0.786817E-08  0.202E-04    4.27      98.8  T
-     SCC iter.                  ...        0 min,  0.012 sec
+     SCC iter.                  ...        0 min,  0.011 sec
      gradient                   ...        0 min,  0.006 sec
  * total energy  :   -50.4732424 Eh     change       -0.5143104E-02 Eh
    gradient norm :     0.0289041 Eh/α   predicted    -0.3998282E-02 ( -22.26%)
@@ -498,8 +498,8 @@ Using Lindh-Hessian (1995)
   13    -50.8198879  0.622701E-07  0.254E-03    4.28       7.9  T
   14    -50.8198880 -0.787431E-07  0.100E-03    4.28      20.0  T
   15    -50.8198880 -0.122366E-07  0.549E-04    4.28      36.4  T
-     SCC iter.                  ...        0 min,  0.012 sec
-     gradient                   ...        0 min,  0.007 sec
+     SCC iter.                  ...        0 min,  0.011 sec
+     gradient                   ...        0 min,  0.006 sec
  * total energy  :   -50.4774945 Eh     change       -0.4252125E-02 Eh
    gradient norm :     0.0318294 Eh/α   predicted    -0.4058831E-02 (  -4.55%)
    displ. norm   :     0.5276860 α      lambda       -0.5197466E-02
@@ -531,7 +531,7 @@ Using Lindh-Hessian (1995)
   19    -50.8197688  0.190210E-06  0.340E-03    4.33       5.9  T
   20    -50.8197689 -0.121268E-06  0.218E-03    4.33       9.2  T
   21    -50.8197690 -0.816855E-07  0.291E-04    4.33      68.7  T
-     SCC iter.                  ...        0 min,  0.016 sec
+     SCC iter.                  ...        0 min,  0.015 sec
      gradient                   ...        0 min,  0.006 sec
  * total energy  :   -50.4792348 Eh     change       -0.1740288E-02 Eh
    gradient norm :     0.0476878 Eh/α   predicted    -0.3322381E-02 (  90.91%)
@@ -793,8 +793,8 @@ Using Lindh-Hessian (1995)
  248    -50.8318196 -0.164002E-04  0.365E-02    4.42       1.0  T
  249    -50.8318578 -0.382470E-04  0.173E-02    4.42       1.2  T
  250    -50.8318538  0.405490E-05  0.203E-02    4.42       1.0  T
-     SCC iter.                  ...        0 min,  0.347 sec
-     gradient                   ...        0 min,  0.007 sec
+     SCC iter.                  ...        0 min,  0.336 sec
+     gradient                   ...        0 min,  0.006 sec
 ================
  final structure:
 ================
@@ -945,14 +945,14 @@ R(CMA):  3.4471
                   HL-Gap            0.1603144 Eh            4.3624 eV
              Fermi-level           -0.4152535 Eh          -11.2996 eV
 
- SCC (total)                   0 d,  0 h,  0 min,  0.029 sec
- SCC setup                      ...        0 min,  0.000 sec (  1.699%)
- Dispersion                     ...        0 min,  0.000 sec (  0.297%)
- classical contributions        ...        0 min,  0.000 sec (  0.147%)
- integral evaluation            ...        0 min,  0.003 sec (  8.831%)
- iterations                     ...        0 min,  0.019 sec ( 65.230%)
- molecular gradient             ...        0 min,  0.007 sec ( 23.182%)
- printout                       ...        0 min,  0.000 sec (  0.588%)
+ SCC (total)                   0 d,  0 h,  0 min,  0.027 sec
+ SCC setup                      ...        0 min,  0.000 sec (  1.593%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.260%)
+ classical contributions        ...        0 min,  0.000 sec (  0.115%)
+ integral evaluation            ...        0 min,  0.002 sec (  8.326%)
+ iterations                     ...        0 min,  0.018 sec ( 66.833%)
+ molecular gradient             ...        0 min,  0.006 sec ( 22.306%)
+ printout                       ...        0 min,  0.000 sec (  0.531%)
 
          :::::::::::::::::::::::::::::::::::::::::::::::::::::
          ::                     SUMMARY                     ::
