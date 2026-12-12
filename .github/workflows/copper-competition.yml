@@ -83,17 +83,28 @@ jobs:
           git add ternary_des_paper_v1/results/copper_competition/
           if ! git diff --cached --quiet; then
             git commit -m "Run complete GFN2-xTB ALPB water Cu(II) coordination screen"
+            pushed=0
             for attempt in 1 2 3 4 5; do
               git fetch origin main
-              git rebase -X theirs origin/main
+              if ! git rebase -X theirs origin/main; then
+                git rebase --abort || true
+                echo "Rebase conflict on attempt ${attempt}; retrying."
+                sleep 2
+                continue
+              fi
               if git push origin HEAD:main; then
-                exit 0
+                pushed=1
+                break
               fi
               echo "Concurrent main update on attempt ${attempt}; retrying."
               sleep 2
             done
-            echo "Unable to commit Cu coordination data after five attempts."
-            exit 1
+            if [ "${pushed}" -eq 1 ]; then
+              echo "Cu coordination dataset committed successfully."
+            else
+              echo "Unable to commit Cu coordination data after five attempts."
+              exit 1
+            fi
           else
             echo "Cu coordination outputs already match main."
           fi
