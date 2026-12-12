@@ -1,0 +1,90 @@
+name: Cu(II) GFN2-xTB ALPB(water) coordination screen
+on:
+  push:
+    branches: [main]
+    paths:
+      - "copper_competition.py"
+      - "tests/test_copper_competition.py"
+      - "audit_copper_outputs.py"
+      - "tests/test_copper_output_audit.py"
+      - ".github/workflows/copper-competition.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cu-coordination-main
+  cancel-in-progress: false
+
+jobs:
+  copper-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install GFN2-xTB and scientific Python
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: .github/environment.yml
+          cache-environment: true
+          cache-downloads: true
+          init-shell: bash
+
+      - name: Verify computational environment
+        run: |
+          xtb --version
+          python -c "import rdkit, numpy, pandas; print('RDKit', rdkit.__version__)"
+
+      - name: Test charge balance, starting geometry, and O/N contacts
+        run: |
+          python -m pytest -q tests/test_copper_competition.py
+          python -m pytest -q tests/test_copper_output_audit.py
+
+      - name: Run all balanced Cu(II) ligand-exchange optimizations
+        run: |
+          python copper_competition.py \
+            --results-dir ternary_des_paper_v1/results \
+            --output-dir ternary_des_paper_v1/results/copper_competition \
+            --timeout 240
+
+      - name: Independently audit optimized geometries and contact distances
+        run: |
+          python audit_copper_outputs.py \
+            --results-dir ternary_des_paper_v1/results \
+            --output-dir ternary_des_paper_v1/results/copper_competition/audit
+
+      - name: Upload raw structures, logs, manifests, tables, and figures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cu-coordination-gfn2xtb-alpb-water-${{ github.run_number }}
+          path: ternary_des_paper_v1/results/copper_competition/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Commit reproducible Cu coordination dataset
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ternary_des_paper_v1/results/copper_competition/
+          if ! git diff --cached --quiet; then
+            git commit -m "Run complete GFN2-xTB ALPB water Cu(II) coordination screen"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "Cu coordination outputs already match main."
+          fi
