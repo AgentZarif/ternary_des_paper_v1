@@ -4,8 +4,6 @@ on:
     paths:
       - "audit_copper_outputs.py"
       - "tests/test_copper_output_audit.py"
-      - "ternary_des_paper_v1/results/copper_competition/**"
-      - ".github/workflows/audit-copper.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -37,5 +35,15 @@ jobs:
           git add ternary_des_paper_v1/results/copper_competition/audit
           if ! git diff --cached --quiet; then
             git commit -m "Audit Cu coordination outputs and O/N contacts [skip ci]"
-            git push origin HEAD:main
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase -X theirs origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Concurrent main update on attempt ${attempt}; retrying."
+              sleep 2
+            done
+            echo "Unable to commit audit tables after five attempts."
+            exit 1
           fi
