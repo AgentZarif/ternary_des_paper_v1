@@ -104,10 +104,12 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A ternary_des_paper_v1/results/
-          # Independent workflow products are never staged for deletion or
-          # replacement by the base conformer pipeline.
-          git reset -- ternary_des_paper_v1/results/copper_competition/
-          git reset -- ternary_des_paper_v1/results/extended_research_analysis/
+          # The restore script has already recovered these independently
+          # managed result directories from the checkout or Git history.
+          # Stage them with the rest of results so an archive restored after an
+          # earlier deletion is re-added, never silently omitted.
+          test -s ternary_des_paper_v1/results/copper_competition/copper_competition_summary.json
+          test -s ternary_des_paper_v1/results/extended_research_analysis/extended_research_analysis_summary.json
           if git diff --cached --quiet; then
             echo 'No result changes to commit.'
           else
