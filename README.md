@@ -30,8 +30,8 @@ The headline best-site energies are minima across a set of candidate donor atoms
 
 Reproduce the analysis with:
 
-    python copper_site_selection_sensitivity.py \\
-      --input-csv ternary_des_paper_v1/results/copper_competition/copper_competition_all_donor_sites.csv \\
+    python copper_site_selection_sensitivity.py \
+      --input-csv ternary_des_paper_v1/results/copper_competition/copper_competition_all_donor_sites.csv \
       --output-dir ternary_des_paper_v1/results/copper_competition
 
 The generated `copper_site_selection_sensitivity.csv` contains per-microstate minimum, median, and maximum site energies; `copper_site_selection_sensitivity_summary.json` contains equal-microstate summary statistics.
