@@ -237,7 +237,9 @@ The coordination workflow evaluated 344 Cu-complex starting geometries (172 dono
 | Total accepted Cu–O/N contacts ≤2.60 Å | 587 | 188 |
 | Ligand Cu–O contacts ≤2.60 Å | 168 | 184 |
 | Ligand Cu–N contacts ≤2.60 Å | 8 | 4 |
-| Spectator-water Cu–O contacts ≤2.60 Å | 411 | 0 |\n| Median best-site ΔE across eligible microstates (kcal mol⁻¹) | −22.13 | −11.64 |\n| Eligible microstates contributing to median | 39 | 40 |
+| Spectator-water Cu–O contacts ≤2.60 Å | 411 | 0 |
+| Median best-site ΔE across eligible microstates (kcal mol⁻¹) | −22.13 | −11.64 |
+| Eligible microstates contributing to median | 39 | 40 |
 
 For each microstate, the best-site value is the lowest electronic substitution energy among the successful donor-site candidates for that microstate. The aqua median excludes neutral urea because none of its aqua donor-site optimizations converged; the chloride median includes all 40 microstates. The observed best-site ranges were −47.88 to +6.39 kcal mol⁻¹ for the aqua reaction and −35.05 to +5.86 kcal mol⁻¹ for the chloride reaction. The ranges and medians pool different molecular identities and formal-charge states and are descriptive summaries of the screened set, not a ranking of thermodynamic binding affinities.
 
