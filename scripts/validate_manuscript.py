@@ -162,8 +162,11 @@ try:
     def fmt(value: float) -> str:
         return f"{value:+.2f}".replace("-", "−")
 
-    if "https://doi.org/10.1021/acs.jctc.8b01176" not in text:
-        errors.append("GFN2-xTB reference DOI is missing or truncated")
+    exact_gfn2_reference_doi = "https://doi.org/10.1021/acs.jctc.8b01176."
+    if text.count(exact_gfn2_reference_doi) != 1:
+        errors.append("GFN2-xTB reference DOI must appear exactly once with the correct final digit")
+    if "https://doi.org/10.1021/acs.jctc.8b011766" in text:
+        errors.append("GFN2-xTB reference DOI contains a duplicated final digit")
     if "https://doi.org/10.1021/acs.jctc.8b0117 " in text:
         errors.append("GFN2-xTB reference DOI is missing its final digit")
 
