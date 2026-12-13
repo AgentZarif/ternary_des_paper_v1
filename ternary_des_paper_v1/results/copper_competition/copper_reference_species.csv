@@ -1,0 +1,5 @@
+job_id,charge,uhf,returncode,timed_out,normal_termination,geometry_converged,successful,energy_hartree,homo_lumo_gap_eV,elapsed_seconds,command,error
+reference_Cu_H2O4_2plus,2,1,0,False,True,True,True,-23.614071682475,9.405469593179,0.15308070182800293,"['xtb', 'input.xyz', '--gfn', '2', '--chrg', '2', '--uhf', '1', '--alpb', 'water', '--opt', 'normal']",
+reference_CuCl4_2minus,-2,1,0,False,True,True,True,-22.903781663446,11.660856023664,0.05849194526672363,"['xtb', 'input.xyz', '--gfn', '2', '--chrg', '-2', '--uhf', '1', '--alpb', 'water', '--opt', 'normal']",
+free_water,0,0,0,False,True,True,True,-5.085028033372,14.770216281469,0.017743587493896484,"['xtb', 'input.xyz', '--gfn', '2', '--chrg', '0', '--uhf', '0', '--alpb', 'water', '--opt', 'normal']",
+free_chloride,-1,0,0,False,True,True,True,-4.898861342172,14.471690011984,0.012323856353759766,"['xtb', 'input.xyz', '--gfn', '2', '--chrg', '-1', '--uhf', '0', '--alpb', 'water']",

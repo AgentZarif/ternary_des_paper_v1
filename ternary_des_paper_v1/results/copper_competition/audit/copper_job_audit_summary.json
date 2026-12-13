@@ -1,0 +1,26 @@
+{
+  "job_directories_found": 344,
+  "converged_jobs": 280,
+  "missing_optimized_xyz_jobs": 45,
+  "not_converged_jobs": 4,
+  "incomplete_log_jobs": 15,
+  "jobs_with_missing_homo_lumo_gap": 60,
+  "Cu_O_N_contacts_all_available_optimized_xyz_within_2p60A": {
+    "total": 838,
+    "O": 825,
+    "N": 13
+  },
+  "Cu_O_N_contacts_converged_jobs_within_2p60A": {
+    "total": 775,
+    "O": 763,
+    "N": 12
+  },
+  "Cu_O_N_contacts_nonconverged_or_incomplete_jobs_within_2p60A": {
+    "total": 63,
+    "O": 62,
+    "N": 1
+  },
+  "cutoff_A": 2.6,
+  "distance_method": "Euclidean distances recomputed from xTB optimized XYZ; all Cu atoms against every O and N atom",
+  "caveat": "Post-processing of committed outputs only; this audit does not establish global minima, solution speciation, or extraction performance."
+}
