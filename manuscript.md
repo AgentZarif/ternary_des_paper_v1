@@ -253,6 +253,8 @@ For each microstate, the best-site value is the lowest electronic substitution e
 
 The best-site statistic is an extreme-value summary. To test sensitivity to selecting one minimum from a variable number of candidate donor sites, we calculated the median substitution energy across successful retained sites within each microstate and then took the median of those 40 within-state medians. The family-level medians were −18.47 kcal mol⁻¹ for the aqua reference and −9.43 kcal mol⁻¹ for the chloride reference, compared with best-site medians of −22.04 and −11.64 kcal mol⁻¹. The median within-microstate median-minus-best gaps were +2.19 and +1.34 kcal mol⁻¹, respectively. The within-state median remained negative in 35/40 aqua microstates and 27/40 chloride microstates, compared with 38/40 and 29/40 for the minima. This quantifies the impact of the best-site selection rule; it does not produce an ensemble free energy or an experimentally meaningful population.
 
+\clearpage
+
 **Table 6.** Sensitivity of Cu(II) substitution-energy summaries to donor-site selection. All energies are electronic substitution energies in kcal mol⁻¹; each microstate contributes equally to family-level medians.
 
 | Quantity | Aqua-reference family | Chloride-reference family |
@@ -329,6 +331,8 @@ The work remains a computational pre-assessment rather than a demonstration of c
 ## Data and code availability
 
 The source code, tests, workflow definitions, calculation manifests, per-job metadata, input and optimized coordinates, raw xTB logs, CSV result tables, the Cu donor-site selection-sensitivity analysis, the exhaustive rarefaction and economic-boundary analysis, publication figures, and supplementary microstate tables are stored in the associated GitHub repository: `https://github.com/AgentZarif/ternary_des_paper_v1`. The original isolated-molecule GFN2-xTB calculation and the extended rarefaction/economic analysis are documented in the repository's Actions history. The latest fully completed and committed Cu(II) coordination screen is Actions run `49081258000`; its raw structures, logs, manifests, result tables, contact lists, and independent geometry-audit outputs are committed to `main` in commit `a01c1924c97d3fdea180e9c5044004f9ff0c11b8`. That screen used GFN2-xTB 6.7.1 with ALPB(water), processed 40 ligand microstates and 172 O/N donor-site candidates, and completed 285 of 344 candidate Cu-complex optimizations (138 aqua and 147 chloride). The independent post-processing audit distinguishes 285 converged jobs from 59 jobs that did not pass acceptance checks, and separates 785 contacts in accepted geometries from 64 contacts found in nonconverged or incomplete output files. The donor-site selection-sensitivity analysis is reproducible with `copper_site_selection_sensitivity.py`; the workflow generates `copper_site_selection_sensitivity.csv` and `copper_site_selection_sensitivity_summary.json` from the committed all-donor-sites table. The separate manuscript-build workflow validates the source and regenerates the PDF. The calculations report model ligand-exchange electronic energies, but no process-level extraction yield, experimental loading, or extraction free-energy prediction is included.
+
+\clearpage
 
 ## References
 
