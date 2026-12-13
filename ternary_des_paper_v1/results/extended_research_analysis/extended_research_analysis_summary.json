@@ -19,20 +19,20 @@
       "9": 3,
       "10": 1
     },
-    "median_runtime_seconds": 0.186,
-    "maximum_runtime_seconds": 1.159
+    "median_runtime_seconds": 0.098,
+    "maximum_runtime_seconds": 0.591
   },
   "rarefaction": {
     "method": "exhaustive enumeration of all k-subsets within each microstate",
     "states_used": 28,
     "states_omitted_as_singletons": 12,
     "primary_metric": "mean subset range / full observed within-state range",
-    "k2_median_recovery_pct": 48.19981030836752,
-    "k4_median_recovery_pct": 84.76617137666196,
-    "k6_median_recovery_pct": 96.67580792628263,
+    "k2_median_recovery_pct": 48.20175894333916,
+    "k4_median_recovery_pct": 84.74887428827962,
+    "k6_median_recovery_pct": 96.67580375396734,
     "k6_q25_q75_pct": [
-      87.52962314513715,
-      97.78890293027771
+      87.5296251565391,
+      97.77723729705731
     ],
     "caveat": "The denominator is the observed range of the generated sample, not a converged global conformational range."
   },
