@@ -24,6 +24,18 @@ The committed accepted-geometry contact table contains 785 Cu–O/N pairs within
 
 The calculations are a first-pass model screen, not a validation of GFN2-xTB accuracy for all Cu(II) coordination environments. ALPB(water) is not the DES matrix; the reference complexes are truncated; the calculations omit thermal/entropic corrections and do not model process selectivity, loading, or extraction yield.
 
+### Donor-site selection sensitivity
+
+The headline best-site energies are minima across a set of candidate donor atoms and can therefore depend on taking the most exothermic site. The companion analysis computes, for each ligand microstate, the median over successful donor-site calculations whose optimized selected Cu–donor distance is at most 2.80 Å, then summarizes those per-microstate medians with equal weighting. In the current dataset, the median of within-microstate site medians is −18.47 kcal mol⁻¹ for the aqua reference and −9.43 kcal mol⁻¹ for the chloride reference, versus best-site medians of −22.04 and −11.64 kcal mol⁻¹. These are descriptive sensitivity statistics, not ensemble free energies or solution populations.
+
+Reproduce the analysis with:
+
+    python copper_site_selection_sensitivity.py \\
+      --input-csv ternary_des_paper_v1/results/copper_competition/copper_competition_all_donor_sites.csv \\
+      --output-dir ternary_des_paper_v1/results/copper_competition
+
+The generated `copper_site_selection_sensitivity.csv` contains per-microstate minimum, median, and maximum site energies; `copper_site_selection_sensitivity_summary.json` contains equal-microstate summary statistics.
+
 ## Reproduce the extended analysis
 
 After restoring the committed results archive and installing the declared environment, run:
