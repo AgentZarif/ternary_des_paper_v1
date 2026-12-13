@@ -2,8 +2,10 @@
 """GFN2-xTB/ALPB(water) Cu(II) ligand-for-water and ligand-for-chloride screen.
 
 For each explicit ligand microstate, the lowest-energy sampled conformer is
-used. Every non-protonated O and non-amide N site is screened as a monodentate
-Cu(II) donor in four-coordinate aqua and chloride environments.
+used. Every O/N atom with non-positive formal charge is screened except N atoms
+directly conjugated to a carbonyl group. This includes neutral hydroxyl oxygen
+atoms that still carry hydrogen; those sites are not filtered by protonation
+state or steric accessibility.
 
 Balanced reactions:
  [Cu(H2O)4]2+ + L(q) -> [CuL(H2O)3](q+2) + H2O
