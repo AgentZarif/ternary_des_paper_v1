@@ -3,10 +3,11 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from rdkit import Chem
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from copper_competition import (
-    HARTREE_TO_KCAL_MOL, CU_DONOR_DISTANCE, cu_on_contacts, build_tetra_aqua_reference,
+    HARTREE_TO_KCAL_MOL, CU_DONOR_DISTANCE, cu_on_contacts, donor_atoms, build_tetra_aqua_reference,
     build_tetra_chloride_reference, tetrahedral_directions, water_atoms_at,
     write_xyz,
 )
@@ -88,3 +89,19 @@ def test_all_cu_o_and_cu_n_contacts_are_reported():
 
 def test_requested_starting_cu_donor_distance_is_2p05_angstrom():
     assert np.isclose(CU_DONOR_DISTANCE, 2.05)
+
+
+def test_hydroxyl_oxygen_is_included_as_candidate_donor():
+    mol = Chem.AddHs(Chem.MolFromSmiles("CO"))
+    hydroxyl_oxygen = next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "O")
+    assert hydroxyl_oxygen in donor_atoms(mol)
+
+
+def test_amide_n_is_excluded_but_carbonyl_o_is_retained():
+    mol = Chem.AddHs(Chem.MolFromSmiles("CC(=O)N"))
+    carbonyl_oxygen = next(a.GetIdx() for a in mol.GetAtoms()
+                           if a.GetSymbol() == "O" and a.GetTotalValence() == 2)
+    amide_nitrogen = next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "N")
+    donors = donor_atoms(mol)
+    assert carbonyl_oxygen in donors
+    assert amide_nitrogen not in donors
