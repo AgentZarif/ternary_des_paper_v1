@@ -225,7 +225,7 @@ try:
     glutaric_aqua_phrase = (
         "best sampled aqua-reference values were " +
         f"{glutaric_aqua_formatted[0]}, {glutaric_aqua_formatted[1]}, and {glutaric_aqua_formatted[2]} "
-        "kcal mol⁻¹ for the dianion, monoanion, and neutral structures, respectively."
+        "kcal mol⁻¹ for the dianion, monoanion, and neutral structures, respectively;"
     )
     glutaric_chloride_dianion = (
         "corresponding chloride-reference values were unavailable for the dianion"
