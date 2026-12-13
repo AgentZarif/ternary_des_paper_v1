@@ -78,33 +78,42 @@ jobs:
       - name: Commit reproducible Cu coordination dataset
         if: success()
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ternary_des_paper_v1/results/copper_competition/
-          if ! git diff --cached --quiet; then
-            git commit -m "Run complete GFN2-xTB ALPB water Cu(II) coordination screen"
-            pushed=0
-            for attempt in 1 2 3 4 5; do
-              git fetch origin main
-              if ! git rebase -X theirs origin/main; then
-                git rebase --abort || true
-                echo "Rebase conflict on attempt ${attempt}; retrying."
-                sleep 2
-                continue
-              fi
-              if git push origin HEAD:main; then
-                pushed=1
-                break
-              fi
-              echo "Concurrent main update on attempt ${attempt}; retrying."
-              sleep 2
-            done
-            if [ "${pushed}" -eq 1 ]; then
-              echo "Cu coordination dataset committed successfully."
-            else
-              echo "Unable to commit Cu coordination data after five attempts."
-              exit 1
+
+          # Keep the newly calculated Cu archive outside the working tree while
+          # rebasing onto the current main. The result tree may have been
+          # removed by another workflow's source-archive restoration.
+          result_backup="$(mktemp -d)"
+          cp -a ternary_des_paper_v1/results/copper_competition "$result_backup/copper_competition"
+
+          pushed=0
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B cu-results-update origin/main
+            rm -rf ternary_des_paper_v1/results/copper_competition
+            mkdir -p ternary_des_paper_v1/results
+            cp -a "$result_backup/copper_competition" ternary_des_paper_v1/results/copper_competition
+            git add -A ternary_des_paper_v1/results/copper_competition/
+            if git diff --cached --quiet; then
+              echo "Cu coordination outputs already match main."
+              pushed=1
+              break
             fi
+            git commit -m "Run complete GFN2-xTB ALPB water Cu(II) coordination screen"
+            if git push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            echo "Concurrent main update on attempt ${attempt}; rebuilding commit from latest main."
+            sleep 2
+          done
+
+          rm -rf "$result_backup"
+          if [ "$pushed" -eq 1 ]; then
+            echo "Cu coordination dataset committed successfully."
           else
-            echo "Cu coordination outputs already match main."
+            echo "Unable to commit Cu coordination data after five attempts."
+            exit 1
           fi
