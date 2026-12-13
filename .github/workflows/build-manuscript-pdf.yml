@@ -105,6 +105,9 @@ jobs:
           cp manuscript.pdf "$build_backup/manuscript.pdf"
           mkdir -p "$build_backup/extended_research_analysis"
           cp -a ternary_des_paper_v1/results/extended_research_analysis/*.png "$build_backup/extended_research_analysis/"
+          mkdir -p "$build_backup/copper_site_selection_sensitivity"
+          cp -a ternary_des_paper_v1/results/copper_competition/copper_site_selection_sensitivity.csv "$build_backup/copper_site_selection_sensitivity/"
+          cp -a ternary_des_paper_v1/results/copper_competition/copper_site_selection_sensitivity_summary.json "$build_backup/copper_site_selection_sensitivity/"
 
           pushed=0
           for attempt in 1 2 3 4 5; do
@@ -116,12 +119,13 @@ jobs:
             cp "$build_backup/manuscript.pdf" manuscript.pdf
             mkdir -p ternary_des_paper_v1/results/extended_research_analysis
             cp -a "$build_backup/extended_research_analysis/." ternary_des_paper_v1/results/extended_research_analysis/
+            cp -a "$build_backup/copper_site_selection_sensitivity/." ternary_des_paper_v1/results/copper_competition/
 
             git add manuscript.pdf ternary_des_paper_v1/results/extended_research_analysis/*.png \
               ternary_des_paper_v1/results/copper_competition/copper_site_selection_sensitivity.csv \
               ternary_des_paper_v1/results/copper_competition/copper_site_selection_sensitivity_summary.json
             if git diff --cached --quiet; then
-              echo "Compiled PDF and generated figures already match main."
+              echo "Compiled PDF, generated figures, and Cu sensitivity outputs already match main."
               pushed=1
               break
             fi
