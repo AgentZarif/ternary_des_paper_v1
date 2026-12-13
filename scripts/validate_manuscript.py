@@ -204,6 +204,45 @@ try:
     for row in exact_table_rows:
         if row not in text:
             errors.append(f"Table 5 is missing or mismatches current result row: {row}")
+
+    # Confirm the highlighted ligand-specific discussion values against the
+    # actual best-by-microstate result rows, including a missing result.
+    best_by_key = {(r["ligand"], r["state"]): r for r in best_rows}
+    glutaric_aqua = [best_by_key[("glutaric_acid", state)]["best_deltaE_aqua_exchange_kcal_mol"]
+                     for state in ("dianion", "monoanion", "neutral")]
+    glutaric_chloride = [best_by_key[("glutaric_acid", state)].get("best_deltaE_chloride_exchange_kcal_mol", "").strip()
+                         for state in ("dianion", "monoanion", "neutral")]
+    glycerol = best_by_key[("glycerol", "neutral")]
+    glutaric_aqua_phrase = (
+        "best sampled aqua-reference values were " +
+        ", ".join(fmt(float(x)) for x in glutaric_aqua) +
+        " kcal mol⁻¹ for the dianion, monoanion, and neutral structures, respectively."
+    )
+    glutaric_chloride_dianion = (
+        "corresponding chloride-reference values were unavailable for the dianion"
+        if not glutaric_chloride[0] else
+        f"corresponding chloride-reference values were {fmt(float(glutaric_chloride[0]))} kcal mol⁻¹ for the dianion"
+    )
+    if glutaric_chloride[1] and glutaric_chloride[2]:
+        glutaric_chloride_phrase = (
+            glutaric_chloride_dianion + ", " +
+            f"{fmt(float(glutaric_chloride[1]))} kcal mol⁻¹ for the monoanion, and " +
+            f"{fmt(float(glutaric_chloride[2]))} kcal mol⁻¹ for the neutral structure."
+        )
+    else:
+        glutaric_chloride_phrase = ""
+    glycerol_phrase = (
+        f"the best sampled values were {fmt(float(glycerol['best_deltaE_aqua_exchange_kcal_mol']))} kcal mol⁻¹ "
+        f"(aqua reference) and {fmt(float(glycerol['best_deltaE_chloride_exchange_kcal_mol']))} kcal mol⁻¹ "
+        "(chloride reference)."
+    )
+    for label, phrase in [
+        ("glutaric-acid aqua values", glutaric_aqua_phrase),
+        ("glutaric-acid chloride values", glutaric_chloride_phrase),
+        ("glycerol values", glycerol_phrase),
+    ]:
+        if phrase and phrase not in text:
+            errors.append(f"Discussion is missing current {label}: {phrase}")
     if len(contact_rows) != summary["contact_pairs_le_2p60A"]:
         errors.append("accepted contact CSV row count disagrees with calculation summary")
     if audit["Cu_O_N_contacts_converged_jobs_within_2p60A"]["total"] != summary["contact_pairs_le_2p60A"]:
