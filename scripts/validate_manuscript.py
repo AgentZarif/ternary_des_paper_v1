@@ -98,6 +98,7 @@ try:
         f'| Ligand Cu–N contacts ≤2.60 Å | {contact_expectations["aqua ligand N contacts"]} | {contact_expectations["chloride ligand N contacts"]} |',
         f'| Spectator-water Cu–O contacts ≤2.60 Å | {contact_expectations["aqua spectator O contacts"]} | 0 |',
         f'| Eligible microstates contributing to median | {len(aqua_values)} | {len(chloride_values)} |',
+        f'| Median best-site ΔE across eligible microstates (kcal mol⁻¹) | {fmt(statistics.median(aqua_values))} | {fmt(statistics.median(chloride_values))} |',
     ]
     for row in exact_table_rows:
         if row not in text:
