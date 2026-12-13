@@ -15,12 +15,12 @@ The exhaustive rarefaction analysis enumerates every subset of sizes k = 2,...,n
 
 ## Cu(II) coordination screen
 
-The latest recorded run is GitHub Actions run 49078087060:
-https://github.com/AgentZarif/ternary_des_paper_v1/actions/runs/49078087060
+The latest recorded completed run is GitHub Actions run 49080267143:
+https://github.com/AgentZarif/ternary_des_paper_v1/actions/runs/49080267143
 
-It used GFN2-xTB 6.7.1 with ALPB(water), Cu(II) doublet settings, and two separately charge-balanced ligand-exchange models. The screen processed 40 ligand microstates and 172 monodentate O/N donor-site candidates, giving 344 candidate complex optimizations. It accepted 137 aqua-family and 143 chloride-family optimizations (280 total). The independent audit found 45 jobs without an optimized XYZ file, 15 incomplete logs, and four unconverged jobs.
+It used GFN2-xTB 6.7.1 with ALPB(water), Cu(II) doublet settings, and two separately charge-balanced ligand-exchange models. The screen processed 40 ligand microstates and 172 monodentate O/N donor-site candidates, giving 344 candidate complex optimizations. It accepted 145 aqua-family and 148 chloride-family optimizations (293 total). The independent audit found 51 jobs without an optimized XYZ file; the remaining jobs passed the convergence and log checks.
 
-The committed accepted-geometry contact table contains 775 Cu–O/N pairs within 2.60 Å. An independent audit counts 838 pairs across all available optimized geometries, including 63 from jobs that did not pass the acceptance checks. Contact counts are repeated candidate-geometry observations, not unique complexes or experimental bond measurements.
+The committed accepted-geometry contact table contains 816 Cu–O/N pairs within 2.60 Å. An independent audit confirms all 816 contacts are from accepted geometries; jobs without optimized XYZ files contribute no contact geometry. Contact counts are repeated candidate-geometry observations, not unique complexes or experimental bond measurements.
 
 The calculations are a first-pass model screen, not a validation of GFN2-xTB accuracy for all Cu(II) coordination environments. ALPB(water) is not the DES matrix; the reference complexes are truncated; the calculations omit thermal/entropic corrections and do not model process selectivity, loading, or extraction yield.
 
