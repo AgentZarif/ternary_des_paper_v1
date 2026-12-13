@@ -56,6 +56,7 @@ jobs:
           python -m pytest -q tests/test_manuscript_validation.py
           test -s ternary_des_paper_v1/results/extended_research_analysis/conformer_sampling_rarefaction.png
           test -s ternary_des_paper_v1/results/extended_research_analysis/tea_sensitivity_full_range.png
+          test -s ternary_des_paper_v1/results/copper_competition/copper_substitution_energy_comparison.png
 
       - name: Compile PDF
         run: |
