@@ -88,6 +88,20 @@ try:
     for label, value in contact_expectations.items():
         if str(value) not in text:
             errors.append(f"manuscript is missing current {label}: {value}")
+
+    # Check exact rendered rows in Table 5, not merely the presence of numbers elsewhere.
+    exact_table_rows = [
+        "| Candidate donor-site optimizations | 172 | 172 |",
+        f'| Converged complex optimizations | {summary["successful_aqua_complexes"]} | {summary["successful_chloride_complexes"]} |',
+        f'| Total accepted Cu–O/N contacts ≤2.60 Å | {contact_expectations["aqua accepted contact pairs"]} | {contact_expectations["chloride accepted contact pairs"]} |',
+        f'| Ligand Cu–O contacts ≤2.60 Å | {contact_expectations["aqua ligand O contacts"]} | {contact_expectations["chloride ligand O contacts"]} |',
+        f'| Ligand Cu–N contacts ≤2.60 Å | {contact_expectations["aqua ligand N contacts"]} | {contact_expectations["chloride ligand N contacts"]} |',
+        f'| Spectator-water Cu–O contacts ≤2.60 Å | {contact_expectations["aqua spectator O contacts"]} | 0 |',
+        f'| Eligible microstates contributing to median | {len(aqua_values)} | {len(chloride_values)} |',
+    ]
+    for row in exact_table_rows:
+        if row not in text:
+            errors.append(f"Table 5 is missing or mismatches current result row: {row}")
     if len(contact_rows) != summary["contact_pairs_le_2p60A"]:
         errors.append("accepted contact CSV row count disagrees with calculation summary")
     if audit["Cu_O_N_contacts_converged_jobs_within_2p60A"]["total"] != summary["contact_pairs_le_2p60A"]:
