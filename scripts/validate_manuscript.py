@@ -36,6 +36,103 @@ if "copper_substitution_energy_comparison.png" not in text:
 if not (root / "ternary_des_paper_v1" / "results" / "copper_competition" / "copper_substitution_energy_comparison.png").is_file():
     errors.append("Cu substitution-energy figure file is missing")
 
+# Reconcile the original conformer, rarefaction, and economic results as well.
+results_root = root / "ternary_des_paper_v1" / "results"
+try:
+    paper_summary = json.loads((results_root / "paper_analysis" / "paper_analysis_summary.json").read_text(encoding="utf-8"))
+    extended_summary = json.loads((results_root / "extended_research_analysis" / "extended_research_analysis_summary.json").read_text(encoding="utf-8"))
+    with (results_root / "extended_research_analysis" / "conformer_sampling_rarefaction.csv").open(newline="", encoding="utf-8") as f:
+        rarefaction_rows = {int(r["subset_size_k"]): r for r in csv.DictReader(f)}
+    with (results_root / "extended_research_analysis" / "economic_feasibility_sensitivity_grid.csv").open(newline="", encoding="utf-8") as f:
+        economic_grid = list(csv.DictReader(f))
+    with (results_root / "paper_analysis" / "microstate_summary.csv").open(newline="", encoding="utf-8") as f:
+        microstate_rows = list(csv.DictReader(f))
+
+    audit0 = paper_summary["xTB_raw_output_audit"]
+    if audit0["jobs_passing_raw_output_checks"] != paper_summary["optimization_count"]:
+        errors.append("paper-analysis audit and optimization count disagree")
+    if paper_summary["optimization_count"] != extended_summary["dataset_audit"]["job_count"]:
+        errors.append("paper-analysis and extended-analysis conformer job counts disagree")
+    if paper_summary["ligand_count"] != extended_summary["dataset_audit"]["ligand_identity_count"]:
+        errors.append("paper-analysis and extended-analysis ligand counts disagree")
+    if paper_summary["microstate_count"] != extended_summary["dataset_audit"]["microstate_count"]:
+        errors.append("paper-analysis and extended-analysis microstate counts disagree")
+
+    # Exact table values are derived from the corresponding machine-readable result files.
+    total_subsets = sum(int(r["total_subsets_enumerated"]) for r in rarefaction_rows.values())
+    if total_subsets != 5207:
+        errors.append(f"rarefaction CSV subset total changed: {total_subsets}")
+    for k in (2, 4, 6, 7):
+        row = rarefaction_rows[k]
+        states = int(row["microstates_in_summary"])
+        subsets = int(row["total_subsets_enumerated"])
+        median_pct = 100.0 * float(row["median_state_recovery"])
+        q25_pct = 100.0 * float(row["q25_state_recovery"])
+        q75_pct = 100.0 * float(row["q75_state_recovery"])
+        n90 = int(row["microstates_with_mean_recovery_ge_90pct"])
+        expected_row = (
+            f"| {k} | {states} | {subsets:,} | {median_pct:.1f}% | "
+            f"{q25_pct:.1f}–{q75_pct:.1f}% | {n90}/{states} |"
+        )
+        if expected_row not in text:
+            errors.append(f"Table 2 is missing or mismatches current rarefaction row: {expected_row}")
+
+    span = paper_summary
+    span_phrase = (
+        f"median observed span was {span['energy_span_median_kcal_mol']:.2f} kcal mol⁻¹, "
+        f"the 75th percentile was {span['energy_span_q75_kcal_mol']:.2f} kcal mol⁻¹, "
+        f"the 90th percentile was {span['energy_span_q90_kcal_mol']:.2f} kcal mol⁻¹, "
+        f"and the maximum was {span['energy_span_max_kcal_mol']:.2f} kcal mol⁻¹"
+    )
+    if span_phrase not in text:
+        errors.append("within-state energy-span statistics do not match paper_analysis_summary.json")
+
+    econ = extended_summary["economic_feasibility"]
+    if len(economic_grid) != econ["sensitivity_grid_cases"]:
+        errors.append("economic sensitivity CSV row count disagrees with extended summary")
+    finite_cycles = [int(float(r["break_even_cycles"])) for r in economic_grid
+                     if r.get("break_even_possible", "").lower() == "true" and r.get("break_even_cycles", "").strip()]
+    impossible = sum(r.get("break_even_possible", "").lower() != "true" for r in economic_grid)
+    if len(finite_cycles) != econ["finite_break_even_cases"] or impossible != econ["no_finite_break_even_cases"]:
+        errors.append("economic sensitivity CSV finite/no-finite counts disagree with extended summary")
+    if finite_cycles and max(finite_cycles) != econ["maximum_finite_cycle_threshold"]:
+        errors.append("maximum finite reuse-cycle threshold disagrees with extended summary")
+
+    cost_phrase = (
+        f"fresh-medium cost was {econ['fresh_medium_cost_usd_per_kg']:.4f} USD kg⁻¹"
+    )
+    capacity_phrase = (
+        f"notional capacity was {econ['bookkeeping_capacity_g_cu_per_kg_medium']:.3f} g Cu kg⁻¹ medium"
+    )
+    if cost_phrase not in text:
+        errors.append("fresh-medium cost in manuscript does not match economic summary")
+    if capacity_phrase not in text:
+        errors.append("bookkeeping Cu capacity in manuscript does not match economic summary")
+    if f"{econ['minimum_loading_at_5pct_loss_g_per_kg']:.2f}" not in text:
+        errors.append("5%-loss minimum loading threshold does not match economic summary")
+    if f"{econ['minimum_loading_at_8pct_loss_g_per_kg']:.2f}" not in text:
+        errors.append("8%-loss minimum loading threshold does not match economic summary")
+    grid_phrase = (
+        f"Across the {econ['sensitivity_grid_cases']} combinations in the loading-loss grid, "
+        f"{econ['finite_break_even_cases']} have a finite break-even reuse count and "
+        f"{econ['no_finite_break_even_cases']} do not"
+    )
+    if grid_phrase not in text:
+        errors.append("economic sensitivity counts in manuscript do not match extended summary")
+
+    figure_paths = [
+        "paper_analysis/figures/within_state_energy_spans.png",
+        "extended_research_analysis/conformer_sampling_rarefaction.png",
+        "extended_research_analysis/tea_sensitivity_full_range.png",
+        "tea_cost_scenarios.png",
+        "copper_competition/copper_substitution_energy_comparison.png",
+    ]
+    for rel in figure_paths:
+        if not (results_root / rel).is_file():
+            errors.append(f"required manuscript figure is missing: {rel}")
+except Exception as exc:
+    errors.append(f"could not reconcile manuscript against conformer/economic datasets: {exc}")
+
 data_dir = root / "ternary_des_paper_v1" / "results" / "copper_competition"
 try:
     summary = json.loads((data_dir / "copper_competition_summary.json").read_text(encoding="utf-8"))
