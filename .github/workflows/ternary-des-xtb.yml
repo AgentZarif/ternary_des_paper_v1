@@ -35,6 +35,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install xTB and scientific Python environment
@@ -102,7 +103,11 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add ternary_des_paper_v1/results/
+          git add -A ternary_des_paper_v1/results/
+          # Independent workflow products are never staged for deletion or
+          # replacement by the base conformer pipeline.
+          git reset -- ternary_des_paper_v1/results/copper_competition/
+          git reset -- ternary_des_paper_v1/results/extended_research_analysis/
           if git diff --cached --quiet; then
             echo 'No result changes to commit.'
           else
