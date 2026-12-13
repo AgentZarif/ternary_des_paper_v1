@@ -350,8 +350,11 @@ def optimize_copper_screen(
         [WATER_OH * math.cos(math.radians(WATER_HOH_DEG)),
          WATER_OH * math.sin(math.radians(WATER_HOH_DEG)), 0.0],
     ])
+    # Optimize isolated water with the same GFN2-xTB/ALPB(water) setup used
+    # for the other molecular reference species before using its energy in
+    # the balanced aqua-substitution reaction.
     free_water = run_xtb_job(xtb, "free_water", ["O", "H", "H"], water_xyz,
-                             0, 0, job_root, False, timeout)
+                             0, 0, job_root, True, timeout)
     free_cl = run_xtb_job(xtb, "free_chloride", ["Cl"], np.zeros((1, 3)),
                           -1, 0, job_root, False, timeout)
     refs = [ref_a, ref_c, free_water, free_cl]
