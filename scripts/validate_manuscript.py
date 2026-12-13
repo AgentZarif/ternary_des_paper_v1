@@ -162,6 +162,11 @@ try:
     def fmt(value: float) -> str:
         return f"{value:+.2f}".replace("-", "−")
 
+    if "https://doi.org/10.1021/acs.jctc.8b01176" not in text:
+        errors.append("GFN2-xTB reference DOI is missing or truncated")
+    if "https://doi.org/10.1021/acs.jctc.8b0117 " in text:
+        errors.append("GFN2-xTB reference DOI is missing its final digit")
+
     expected = [
         f'{summary["successful_aqua_complexes"]}/172',
         f'{summary["successful_chloride_complexes"]}/172',
