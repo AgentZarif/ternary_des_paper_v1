@@ -54,8 +54,8 @@ jobs:
 
       - name: Run Cu donor-site selection sensitivity analysis
         run: |
-          python copper_site_selection_sensitivity.py \\
-            --input-csv ternary_des_paper_v1/results/copper_competition/copper_competition_all_donor_sites.csv \\
+          python copper_site_selection_sensitivity.py \
+            --input-csv ternary_des_paper_v1/results/copper_competition/copper_competition_all_donor_sites.csv \
             --output-dir ternary_des_paper_v1/results/copper_competition
 
       - name: Validate manuscript source
@@ -117,8 +117,8 @@ jobs:
             mkdir -p ternary_des_paper_v1/results/extended_research_analysis
             cp -a "$build_backup/extended_research_analysis/." ternary_des_paper_v1/results/extended_research_analysis/
 
-            git add manuscript.pdf ternary_des_paper_v1/results/extended_research_analysis/*.png \\
-              ternary_des_paper_v1/results/copper_competition/copper_site_selection_sensitivity.csv \\
+            git add manuscript.pdf ternary_des_paper_v1/results/extended_research_analysis/*.png \
+              ternary_des_paper_v1/results/copper_competition/copper_site_selection_sensitivity.csv \
               ternary_des_paper_v1/results/copper_competition/copper_site_selection_sensitivity_summary.json
             if git diff --cached --quiet; then
               echo "Compiled PDF and generated figures already match main."
