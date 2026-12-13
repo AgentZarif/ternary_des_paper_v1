@@ -216,25 +216,25 @@ The asymptotic condition provides a more direct way to interpret the grid. At th
 | 45.000 | 71.46 | <10.50% | Yes | Yes |
 | 92.411 | 34.80 | <21.55% | Yes | Yes |
 
-\\clearpage
+\clearpage
 
 ![Full-range reuse-cycle sensitivity over loading and loss assumptions](ternary_des_paper_v1/results/extended_research_analysis/tea_sensitivity_full_range.png)
 
 Minimum reuse cycles required to reach the illustrative 9.00 USD kg⁻¹ Cu benchmark across the loading-utilization and inventory-loss grid. The colour scale is logarithmic because finite thresholds range from 5 to 8,586 cycles. The loading-utilization denominator is the glutaric-acid-based bookkeeping ceiling defined in Section 2.5; crosses indicate cases with no finite threshold.
 
-\\clearpage
+\clearpage
 
 ![Conditional reuse-cost trajectories](ternary_des_paper_v1/results/tea_cost_scenarios.png)
 
 Modelled solvent-plus-variable-OPEX cost as a function of reuse cycles for the five cases in Table 3. Both axes are logarithmic; the dashed horizontal line is the illustrative copper-price benchmark. Scenario E approaches an asymptote above the benchmark, while the other scenarios cross it at the cycle counts listed in Table 3.
 
-\\clearpage
+\clearpage
 
 ### 3.5. Cu(II) coordination and balanced substitution energies
 
 The coordination workflow evaluated 344 Cu-complex starting geometries (172 donor-site candidates in each of the aqua and chloride reference families). It converged 145/172 aqua complexes and 148/172 chloride complexes, for 293/344 accepted complex optimizations. All 40 free-ligand calculations and all four reference-species calculations completed successfully. An independent audit of all 344 complex job directories classified 293 as converged and 51 as lacking an optimized XYZ file; no jobs had incomplete logs or were explicitly unconverged. It found 816 Cu–O/N pairs within 2.60 Å in all available optimized-coordinate files, all from accepted converged jobs. The accepted-contact total comprises 619 pairs in the aqua family (176 ligand-donor Cu–O contacts, eight ligand-donor Cu–N contacts, and 435 spectator-water Cu–O contacts) and 197 in the chloride family (192 ligand-donor Cu–O contacts and five ligand-donor Cu–N contacts). These are repeated candidate-geometry contacts, not unique complexes or experimental bond observations. The independent audit is a file- and geometry-integrity check, not validation of the electronic-structure method.
 
-\\clearpage
+\clearpage
 
 **Table 5.** Summary of the Cu(II) ligand-exchange screen. Contact counts aggregate repeated donor-site candidate optimizations and must not be interpreted as counts of unique complexes or experimentally observed bonds.
 
