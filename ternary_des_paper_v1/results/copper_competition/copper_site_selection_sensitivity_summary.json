@@ -1,0 +1,33 @@
+{
+  "input_rows": 172,
+  "retention_criterion_A": 2.8,
+  "inclusion": "successful optimization and selected Cu-donor distance <= 2.8 \u00c5",
+  "aggregation": "calculate donor-site statistics within each ligand microstate, then give every microstate equal weight in family-level medians",
+  "families": {
+    "aqua": {
+      "microstates": 40,
+      "accepted_retained_donor_site_optimizations": 136,
+      "median_best_site_energy_kcal_mol": -22.04084636430173,
+      "median_of_within_microstate_site_medians_kcal_mol": -18.468578827567015,
+      "median_within_microstate_median_minus_best_kcal_mol": 2.187146476260663,
+      "median_retained_donor_sites_per_microstate": 3.0,
+      "microstates_with_negative_best_site_energy": 38,
+      "microstates_with_negative_within_microstate_median": 35
+    },
+    "chloride": {
+      "microstates": 40,
+      "accepted_retained_donor_site_optimizations": 132,
+      "median_best_site_energy_kcal_mol": -11.636067487543611,
+      "median_of_within_microstate_site_medians_kcal_mol": -9.426643839960853,
+      "median_within_microstate_median_minus_best_kcal_mol": 1.3411903530599147,
+      "median_retained_donor_sites_per_microstate": 3.0,
+      "microstates_with_negative_best_site_energy": 29,
+      "microstates_with_negative_within_microstate_median": 27
+    }
+  },
+  "limitations": [
+    "The within-microstate median is a descriptive site-selection sensitivity statistic, not a Boltzmann-weighted ensemble or free energy.",
+    "The 2.8 \u00c5 retention threshold is a pipeline screening criterion, not a universal coordination-bond definition.",
+    "The candidate sites share the same input ligand microstate and are not independent experimental observations."
+  ]
+}
