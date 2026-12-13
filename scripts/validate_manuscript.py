@@ -213,10 +213,11 @@ try:
     glutaric_chloride = [best_by_key[("glutaric_acid", state)].get("best_deltaE_chloride_exchange_kcal_mol", "").strip()
                          for state in ("dianion", "monoanion", "neutral")]
     glycerol = best_by_key[("glycerol", "neutral")]
+    glutaric_aqua_formatted = [fmt(float(x)) for x in glutaric_aqua]
     glutaric_aqua_phrase = (
         "best sampled aqua-reference values were " +
-        ", ".join(fmt(float(x)) for x in glutaric_aqua) +
-        " kcal mol⁻¹ for the dianion, monoanion, and neutral structures, respectively."
+        f"{glutaric_aqua_formatted[0]}, {glutaric_aqua_formatted[1]}, and {glutaric_aqua_formatted[2]} "
+        "kcal mol⁻¹ for the dianion, monoanion, and neutral structures, respectively."
     )
     glutaric_chloride_dianion = (
         "corresponding chloride-reference values were unavailable for the dianion"
