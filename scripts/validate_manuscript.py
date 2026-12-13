@@ -31,6 +31,10 @@ if "189 geometries" not in text:
     errors.append("original 189-conformer dataset reference missing")
 if "5,207" not in text:
     errors.append("original rarefaction dataset reference missing")
+if "copper_substitution_energy_comparison.png" not in text:
+    errors.append("Cu substitution-energy figure is not embedded")
+if not (root / "ternary_des_paper_v1" / "results" / "copper_competition" / "copper_substitution_energy_comparison.png").is_file():
+    errors.append("Cu substitution-energy figure file is missing")
 
 data_dir = root / "ternary_des_paper_v1" / "results" / "copper_competition"
 try:
