@@ -84,20 +84,48 @@ jobs:
 
       - name: Commit compiled PDF
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add manuscript.pdf ternary_des_paper_v1/results/extended_research_analysis/*.png
-          if ! git diff --cached --quiet; then
+
+          # Preserve the exact tested PDF and the regenerated figures outside
+          # the checkout, then publish them from a fresh snapshot of main.
+          build_backup="$(mktemp -d)"
+          cp manuscript.pdf "$build_backup/manuscript.pdf"
+          mkdir -p "$build_backup/extended_research_analysis"
+          cp -a ternary_des_paper_v1/results/extended_research_analysis/*.png "$build_backup/extended_research_analysis/"
+
+          pushed=0
+          for attempt in 1 2 3 4 5; do
+            git reset --hard
+            git clean -fd
+            git fetch origin main
+            git checkout -B manuscript-build-update origin/main
+
+            cp "$build_backup/manuscript.pdf" manuscript.pdf
+            mkdir -p ternary_des_paper_v1/results/extended_research_analysis
+            cp -a "$build_backup/extended_research_analysis/." ternary_des_paper_v1/results/extended_research_analysis/
+
+            git add manuscript.pdf ternary_des_paper_v1/results/extended_research_analysis/*.png
+            if git diff --cached --quiet; then
+              echo "Compiled PDF and generated figures already match main."
+              pushed=1
+              break
+            fi
+
             git commit -m "Build updated computational chemistry manuscript PDF"
-            for attempt in 1 2 3 4 5; do
-              git fetch origin main
-              git rebase origin/main
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Push race on attempt ${attempt}; retrying from latest main."
-              sleep 2
-            done
-            echo "Unable to push PDF build commit after five attempts."
+            if git push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            echo "Concurrent main update on attempt ${attempt}; rebuilding PDF commit from latest main."
+            sleep 2
+          done
+
+          rm -rf "$build_backup"
+          if [ "$pushed" -eq 1 ]; then
+            echo "Compiled manuscript PDF committed successfully."
+          else
+            echo "Unable to publish manuscript PDF after five attempts."
             exit 1
           fi
