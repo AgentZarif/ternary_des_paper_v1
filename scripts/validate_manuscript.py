@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import statistics
 import sys
 from pathlib import Path
@@ -141,6 +142,13 @@ try:
         best_rows = list(csv.DictReader(f))
     with (data_dir / "copper_ON_contacts_le_2p60A.csv").open(newline="", encoding="utf-8") as f:
         contact_rows = list(csv.DictReader(f))
+    with (data_dir / "copper_competition_all_donor_sites.csv").open(newline="", encoding="utf-8") as f:
+        donor_site_rows = list(csv.DictReader(f))
+    with (data_dir / "copper_site_selection_sensitivity.csv").open(newline="", encoding="utf-8") as f:
+        site_sensitivity_rows = list(csv.DictReader(f))
+    site_sensitivity_summary = json.loads(
+        (data_dir / "copper_site_selection_sensitivity_summary.json").read_text(encoding="utf-8")
+    )
 
     aqua_values = [float(r["best_deltaE_aqua_exchange_kcal_mol"]) for r in best_rows
                    if r.get("best_deltaE_aqua_exchange_kcal_mol", "").strip()]
@@ -248,6 +256,102 @@ try:
         errors.append("accepted contact CSV row count disagrees with calculation summary")
     if audit["Cu_O_N_contacts_converged_jobs_within_2p60A"]["total"] != summary["contact_pairs_le_2p60A"]:
         errors.append("independent audit and calculation summary disagree on accepted contacts")
+
+    # Independently recompute the retained donor-site sensitivity analysis from
+    # the raw all-donor-sites table. This prevents the generated summary and
+    # Table 6 from drifting away from the calculation-level CSV.
+    model_columns = {
+        "aqua": ("aqua_successful", "aqua_site_retained_2p8A", "deltaE_aqua_exchange_kcal_mol"),
+        "chloride": ("chloride_successful", "chloride_site_retained_2p8A", "deltaE_chloride_exchange_kcal_mol"),
+    }
+    selection_expected: dict[str, dict[str, float | int]] = {}
+    recomputed_site_rows: dict[tuple[str, str, str], list[float]] = {}
+    for model, (success_col, retained_col, energy_col) in model_columns.items():
+        for row in donor_site_rows:
+            if row[success_col].strip().lower() != "true":
+                continue
+            if row[retained_col].strip().lower() != "true":
+                continue
+            raw_energy = row.get(energy_col, "").strip()
+            if not raw_energy:
+                continue
+            energy = float(raw_energy)
+            if not math.isfinite(energy):
+                errors.append(f"non-finite retained Cu donor-site energy in {model} dataset")
+                continue
+            key = (model, row["ligand"], row["state"])
+            recomputed_site_rows.setdefault(key, []).append(energy)
+
+    generated_rows = {
+        (row["model"], row["ligand"], row["state"]): row
+        for row in site_sensitivity_rows
+    }
+    if len(generated_rows) != len(site_sensitivity_rows):
+        errors.append("Cu site-selection sensitivity CSV contains duplicate microstate rows")
+    if set(generated_rows) != set(recomputed_site_rows):
+        errors.append("Cu site-selection sensitivity CSV microstate keys disagree with raw donor-site data")
+
+    for (model, ligand, state), values in recomputed_site_rows.items():
+        generated = generated_rows.get((model, ligand, state))
+        if generated is None:
+            continue
+        expected_values = {
+            "accepted_retained_donor_site_count": len(values),
+            "best_deltaE_kcal_mol": min(values),
+            "median_deltaE_kcal_mol": statistics.median(values),
+            "worst_deltaE_kcal_mol": max(values),
+            "median_minus_best_kcal_mol": statistics.median(values) - min(values),
+        }
+        for column, expected_value in expected_values.items():
+            actual_value = float(generated[column])
+            if isinstance(expected_value, int):
+                if int(actual_value) != expected_value:
+                    errors.append(f"Cu site-selection CSV {column} mismatch for {model}/{ligand}/{state}")
+            elif not math.isclose(actual_value, float(expected_value), rel_tol=1e-9, abs_tol=1e-8):
+                errors.append(f"Cu site-selection CSV {column} mismatch for {model}/{ligand}/{state}")
+
+    for model in ("aqua", "chloride"):
+        records = [
+            (key, values) for key, values in recomputed_site_rows.items()
+            if key[0] == model
+        ]
+        best_values = [min(values) for _, values in records]
+        within_state_medians = [statistics.median(values) for _, values in records]
+        paired_gaps = [statistics.median(values) - min(values) for _, values in records]
+        counts = [len(values) for _, values in records]
+        family_summary = site_sensitivity_summary["families"][model]
+        computed = {
+            "microstates": len(records),
+            "accepted_retained_donor_site_optimizations": sum(counts),
+            "median_best_site_energy_kcal_mol": statistics.median(best_values),
+            "median_of_within_microstate_site_medians_kcal_mol": statistics.median(within_state_medians),
+            "median_within_microstate_median_minus_best_kcal_mol": statistics.median(paired_gaps),
+            "microstates_with_negative_best_site_energy": sum(value < 0 for value in best_values),
+            "microstates_with_negative_within_microstate_median": sum(value < 0 for value in within_state_medians),
+        }
+        selection_expected[model] = computed
+        for key, expected_value in computed.items():
+            actual_value = family_summary[key]
+            if isinstance(expected_value, int):
+                if int(actual_value) != expected_value:
+                    errors.append(f"Cu site-selection summary {model}/{key} disagrees with raw donor-site data")
+            elif not math.isclose(float(actual_value), float(expected_value), rel_tol=1e-9, abs_tol=1e-8):
+                errors.append(f"Cu site-selection summary {model}/{key} disagrees with raw donor-site data")
+
+    aqua_sel = selection_expected.get("aqua", {})
+    chloride_sel = selection_expected.get("chloride", {})
+    if aqua_sel and chloride_sel:
+        selection_table_rows = [
+            f'| Successful retained donor-site optimizations (Cu–donor ≤2.80 Å) | {aqua_sel["accepted_retained_donor_site_optimizations"]} | {chloride_sel["accepted_retained_donor_site_optimizations"]} |',
+            f'| Median best-site ΔE across microstates | {fmt(float(aqua_sel["median_best_site_energy_kcal_mol"]))} | {fmt(float(chloride_sel["median_best_site_energy_kcal_mol"]))} |',
+            f'| Median of within-microstate site medians | {fmt(float(aqua_sel["median_of_within_microstate_site_medians_kcal_mol"]))} | {fmt(float(chloride_sel["median_of_within_microstate_site_medians_kcal_mol"]))} |',
+            f'| Median within-microstate (median − best) | {fmt(float(aqua_sel["median_within_microstate_median_minus_best_kcal_mol"]))} | {fmt(float(chloride_sel["median_within_microstate_median_minus_best_kcal_mol"]))} |',
+            f'| Microstates with negative best-site energy | {aqua_sel["microstates_with_negative_best_site_energy"]}/40 | {chloride_sel["microstates_with_negative_best_site_energy"]}/40 |',
+            f'| Microstates with negative within-state site median | {aqua_sel["microstates_with_negative_within_microstate_median"]}/40 | {chloride_sel["microstates_with_negative_within_microstate_median"]}/40 |',
+        ]
+        for row in selection_table_rows:
+            if row not in text:
+                errors.append(f"Table 6 is missing or mismatches current donor-site sensitivity row: {row}")
 except Exception as exc:
     errors.append(f"could not reconcile manuscript against committed Cu dataset: {exc}")
 
